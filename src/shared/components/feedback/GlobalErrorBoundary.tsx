@@ -1,0 +1,56 @@
+import type { ErrorInfo, PropsWithChildren } from 'react';
+import { Component } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
+
+import Button from '@mui/material/Button';
+
+import { ROUTE_PATHS } from '@app/routes/routePaths';
+import { ErrorFallback } from '@shared/components/feedback/ErrorFallback';
+
+interface GlobalErrorBoundaryState {
+  error: Error | null;
+}
+
+export class GlobalErrorBoundary extends Component<PropsWithChildren, GlobalErrorBoundaryState> {
+  public constructor(props: PropsWithChildren) {
+    super(props);
+    this.state = {
+      error: null
+    };
+  }
+
+  public static getDerivedStateFromError(error: Error): GlobalErrorBoundaryState {
+    return {
+      error
+    };
+  }
+
+  public componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+    if (import.meta.env.DEV) {
+      // eslint-disable-next-line no-console
+      console.error('GlobalErrorBoundary caught error', error, errorInfo);
+    }
+  }
+
+  private readonly handleRetry = (): void => {
+    this.setState({ error: null });
+  };
+
+  public render(): JSX.Element {
+    if (this.state.error) {
+      return (
+        <ErrorFallback
+          error={this.state.error}
+          onRetry={this.handleRetry}
+          action={
+            <Button component={RouterLink} to={ROUTE_PATHS.documents} variant="outlined">
+              Home
+            </Button>
+          }
+        />
+      );
+    }
+
+    return <>{this.props.children}</>;
+  }
+}
