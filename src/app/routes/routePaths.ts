@@ -1,6 +1,10 @@
 export const ROUTE_PATHS = {
   root: '/',
   login: '/auth/login',
+  register: '/auth/register',
+  forgotPassword: '/auth/forgot-password',
+  resetPassword: '/auth/reset-password',
+  profile: '/profile',
   unauthorized: '/unauthorized',
   documents: '/documents',
   contradictionAnalysis: '/contradiction-analysis',

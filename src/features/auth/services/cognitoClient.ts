@@ -15,14 +15,15 @@ const mapSessionToTokens = async (): Promise<CognitoTokens | null> => {
     return null;
   }
 
-  const { accessToken, refreshToken, idToken } = session.tokens;
+  const { accessToken, idToken } = session.tokens;
+  const refreshToken = (session.tokens as any).refreshToken;
 
   return {
     accessToken: accessToken.toString(),
     refreshToken: refreshToken?.toString() ?? '',
     idToken: idToken?.toString() ?? '',
     tokenType: 'Bearer',
-    expiresAt: new Date(accessToken.payload.exp * 1000).toISOString()
+    expiresAt: new Date((accessToken.payload.exp ?? Math.floor(Date.now() / 1000) + 3600) * 1000).toISOString()
   };
 };
 
@@ -33,14 +34,15 @@ const mapFreshSessionToTokens = async (): Promise<CognitoTokens | null> => {
     return null;
   }
 
-  const { accessToken, refreshToken, idToken } = session.tokens;
+  const { accessToken, idToken } = session.tokens;
+  const refreshToken = (session.tokens as any).refreshToken;
 
   return {
     accessToken: accessToken.toString(),
     refreshToken: refreshToken?.toString() ?? '',
     idToken: idToken?.toString() ?? '',
     tokenType: 'Bearer',
-    expiresAt: new Date(accessToken.payload.exp * 1000).toISOString()
+    expiresAt: new Date((accessToken.payload.exp ?? Math.floor(Date.now() / 1000) + 3600) * 1000).toISOString()
   };
 };
 

@@ -66,7 +66,7 @@ export const ToastProvider = ({ children }: PropsWithChildren): JSX.Element => {
       <Snackbar
         key={currentToast?.id}
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-        autoHideDuration={currentToast?.options.autoHideDurationMs}
+        autoHideDuration={currentToast?.options.autoHideDurationMs ?? null}
         onClose={handleClose}
         open={Boolean(currentToast)}
       >

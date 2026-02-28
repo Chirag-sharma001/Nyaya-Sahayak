@@ -8,7 +8,7 @@ const booleanFromString = z
 const envSchema = z.object({
   VITE_APP_ENV: z.enum(['development', 'staging', 'production']).default('development'),
   VITE_PORT: z.coerce.number().int().positive().default(5173),
-  VITE_API_BASE_URL: z.string().url(),
+  VITE_API_BASE_URL: z.string().default('/api'),
   VITE_ENABLE_MSW: booleanFromString,
   VITE_GENERATE_SOURCEMAP: booleanFromString,
   VITE_AWS_REGION: z.string().default(''),

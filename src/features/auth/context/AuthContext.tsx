@@ -13,7 +13,7 @@ import type {
   User
 } from '@features/auth/types/auth.types';
 
-interface AuthContextValue {
+export interface AuthContextValue {
   user: User | null;
   tokens: AuthTokens | null;
   isAuthenticated: boolean;
@@ -33,6 +33,7 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const refreshTimerRef = useRef<number | null>(null);
+  const refreshAccessTokenRef = useRef<() => Promise<string | null>>(async () => null);
 
   const clearRefreshTimer = useCallback((): void => {
     if (refreshTimerRef.current !== null) {
@@ -61,11 +62,11 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
 
       refreshTimerRef.current = window.setTimeout(() => {
         void (async () => {
-          await refreshAccessToken();
+          await refreshAccessTokenRef.current();
         })();
       }, refreshInMs);
     },
-    [clearRefreshTimer, refreshAccessToken]
+    [clearRefreshTimer]
   );
 
   const refreshAccessToken = useCallback(async (): Promise<string | null> => {
@@ -101,6 +102,10 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
       return null;
     }
   }, [clearSessionState, scheduleTokenRefresh]);
+
+  useEffect(() => {
+    refreshAccessTokenRef.current = refreshAccessToken;
+  }, [refreshAccessToken]);
 
   useEffect(() => {
     configureApiClientAuth({

@@ -10,6 +10,10 @@ import { Role } from '@features/auth/types/auth.types';
 import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
 
 const LoginPage = lazy(async () => import('@features/auth/pages/LoginPage'));
+const RegisterPage = lazy(async () => import('@features/auth/pages/RegisterPage'));
+const ForgotPasswordPage = lazy(async () => import('@features/auth/pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(async () => import('@features/auth/pages/ResetPasswordPage'));
+const ProfilePage = lazy(async () => import('@features/auth/pages/ProfilePage'));
 const UnauthorizedPage = lazy(async () => import('@features/auth/pages/UnauthorizedPage'));
 const DocumentManagementPage = lazy(
   async () => import('@features/document-management/pages/DocumentManagementPage')
@@ -30,6 +34,9 @@ export const AppRouter = (): JSX.Element => {
         <Routes>
           <Route element={<AuthLayout />}>
             <Route path={ROUTE_PATHS.login} element={<LoginPage />} />
+            <Route path={ROUTE_PATHS.register} element={<RegisterPage />} />
+            <Route path={ROUTE_PATHS.forgotPassword} element={<ForgotPasswordPage />} />
+            <Route path={ROUTE_PATHS.resetPassword} element={<ResetPasswordPage />} />
           </Route>
 
           <Route path={ROUTE_PATHS.unauthorized} element={<UnauthorizedPage />} />
@@ -42,6 +49,7 @@ export const AppRouter = (): JSX.Element => {
             }
           >
             <Route path={ROUTE_PATHS.root} element={<Navigate replace to={ROUTE_PATHS.documents} />} />
+            <Route path={ROUTE_PATHS.profile} element={<ProfilePage />} />
             <Route path={ROUTE_PATHS.documents} element={<DocumentManagementPage />} />
             <Route
               path={ROUTE_PATHS.contradictionAnalysis}

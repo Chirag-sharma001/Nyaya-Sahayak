@@ -25,7 +25,7 @@ export class GlobalErrorBoundary extends Component<PropsWithChildren, GlobalErro
     };
   }
 
-  public componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+  public override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     if (import.meta.env.DEV) {
       // eslint-disable-next-line no-console
       console.error('GlobalErrorBoundary caught error', error, errorInfo);
@@ -36,7 +36,7 @@ export class GlobalErrorBoundary extends Component<PropsWithChildren, GlobalErro
     this.setState({ error: null });
   };
 
-  public render(): JSX.Element {
+  public override render(): JSX.Element {
     if (this.state.error) {
       return (
         <ErrorFallback

@@ -19,10 +19,9 @@ export const configureAmplify = (): void => {
       Cognito: {
         userPoolId: env.AWS_USER_POOL_ID,
         userPoolClientId: env.AWS_USER_POOL_CLIENT_ID,
-        identityPoolId: env.AWS_IDENTITY_POOL_ID || undefined,
+        identityPoolId: env.AWS_IDENTITY_POOL_ID || '',
         signUpVerificationMethod: 'code'
-      },
-      region: env.AWS_REGION
+      }
     }
   });
 

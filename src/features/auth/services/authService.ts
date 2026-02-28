@@ -10,6 +10,10 @@ import type {
   AuthTokens,
   LoginRequest,
   RegisterRequest,
+  ForgotPasswordRequest,
+  ResetPasswordRequest,
+  UpdateProfileRequest,
+  ChangePasswordRequest,
   User
 } from '@features/auth/types/auth.types';
 
@@ -18,7 +22,11 @@ const AUTH_ENDPOINTS = {
   register: '/auth/register',
   logout: '/auth/logout',
   refreshToken: '/auth/refresh-token',
-  currentUser: '/auth/me'
+  currentUser: '/auth/me',
+  forgotPassword: '/auth/forgot-password',
+  resetPassword: '/auth/reset-password',
+  updateProfile: '/auth/profile',
+  changePassword: '/auth/change-password'
 } as const;
 
 export class AuthServiceError extends Error {
@@ -141,6 +149,46 @@ export const authService = {
       const response = await apiClient.get<ApiResponse<{ user: User }>>(AUTH_ENDPOINTS.currentUser);
 
       return unwrapResponse(response.data).user;
+    } catch (error: unknown) {
+      throw normalizeError(error);
+    }
+  },
+
+  forgotPassword: async (payload: ForgotPasswordRequest): Promise<void> => {
+    try {
+      await apiClient.post(AUTH_ENDPOINTS.forgotPassword, payload, {
+        skipAuthRefresh: true
+      });
+    } catch (error: unknown) {
+      throw normalizeError(error);
+    }
+  },
+
+  resetPassword: async (payload: ResetPasswordRequest): Promise<void> => {
+    try {
+      await apiClient.post(AUTH_ENDPOINTS.resetPassword, payload, {
+        skipAuthRefresh: true
+      });
+    } catch (error: unknown) {
+      throw normalizeError(error);
+    }
+  },
+
+  updateProfile: async (payload: UpdateProfileRequest): Promise<User> => {
+    try {
+      const response = await apiClient.put<ApiResponse<{ user: User }>>(
+        AUTH_ENDPOINTS.updateProfile,
+        payload
+      );
+      return unwrapResponse(response.data).user;
+    } catch (error: unknown) {
+      throw normalizeError(error);
+    }
+  },
+
+  changePassword: async (payload: ChangePasswordRequest): Promise<void> => {
+    try {
+      await apiClient.post(AUTH_ENDPOINTS.changePassword, payload);
     } catch (error: unknown) {
       throw normalizeError(error);
     }

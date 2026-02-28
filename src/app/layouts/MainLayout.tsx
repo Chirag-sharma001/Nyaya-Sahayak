@@ -7,6 +7,7 @@ import GavelOutlinedIcon from '@mui/icons-material/GavelOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import TranslateOutlinedIcon from '@mui/icons-material/TranslateOutlined';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -100,6 +101,17 @@ export const MainLayout = (): JSX.Element => {
             <Button onClick={toggleMode} color="inherit" sx={{ textTransform: 'none' }}>
               {mode === 'light' ? 'Dark Mode' : 'Light Mode'}
             </Button>
+          </Tooltip>
+
+          <Tooltip title="Profile">
+            <IconButton
+              component={RouterLink}
+              to={ROUTE_PATHS.profile}
+              aria-label="Profile"
+              color="inherit"
+            >
+              <AccountCircleIcon />
+            </IconButton>
           </Tooltip>
 
           <Tooltip title="Logout">

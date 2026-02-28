@@ -67,7 +67,7 @@ export const handlers = [
       firstName: payload.firstName,
       lastName: payload.lastName,
       role: payload.role,
-      organization: payload.organization
+      organization: payload.organization ?? ''
     };
 
     return HttpResponse.json({
@@ -129,5 +129,39 @@ export const handlers = [
   http.post('*/auth/logout', async () => {
     await delay(200);
     return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.post('*/auth/forgot-password', async () => {
+    await delay(LATENCY_MS);
+    return HttpResponse.json({
+      message: 'Password reset instructions sent.'
+    });
+  }),
+
+  http.post('*/auth/reset-password', async () => {
+    await delay(LATENCY_MS);
+    return HttpResponse.json({
+      message: 'Password reset successfully.'
+    });
+  }),
+
+  http.put('*/auth/profile', async ({ request }) => {
+    await delay(LATENCY_MS);
+    const body = await request.json() as Record<string, string>;
+
+    return HttpResponse.json({
+      message: 'Profile updated successfully.',
+      user: {
+        ...mockUser,
+        ...body
+      }
+    });
+  }),
+
+  http.post('*/auth/change-password', async () => {
+    await delay(LATENCY_MS);
+    return HttpResponse.json({
+      message: 'Password changed successfully.'
+    });
   })
 ];
