@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     Box,
@@ -68,6 +68,15 @@ export const AnalysisRequestForm: React.FC<AnalysisRequestFormProps> = ({ select
     const [notes, setNotes] = useState<string>('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [hasTriedSubmit, setHasTriedSubmit] = useState(false);
+    const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, []);
 
     const docCount = selectedDocs.length;
     const isValidCount = docCount >= 2;
@@ -93,7 +102,7 @@ export const AnalysisRequestForm: React.FC<AnalysisRequestFormProps> = ({ select
         // Simulate server processing (2-3 seconds)
         const delay = Math.floor(Math.random() * (3000 - 2000 + 1)) + 2000;
 
-        setTimeout(() => {
+        timeoutRef.current = setTimeout(() => {
             const mockReport = generateMockReport(selectedDocs);
             setIsSubmitting(false);
 

@@ -28,6 +28,7 @@ const ContradictionAnalysisReportPage = lazy(
   async () => import('@features/contradiction-analysis/pages/ContradictionAnalysisReportPage')
 );
 const LegalResearchPage = lazy(async () => import('@features/legal-research/pages/LegalResearchPage'));
+const LegalCaseDetailsPage = lazy(async () => import('@features/legal-research/pages/LegalCaseDetailsPage'));
 const DraftGenerationPage = lazy(
   async () => import('@features/draft-generation/pages/DraftGenerationPage')
 );
@@ -117,6 +118,14 @@ export const AppRouter = (): JSX.Element => {
               element={
                 <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
                   <LegalResearchPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={ROUTE_PATHS.legalResearchCase}
+              element={
+                <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
+                  <LegalCaseDetailsPage />
                 </ProtectedRoute>
               }
             />

@@ -1,27 +1,36 @@
-import React, { useState } from 'react';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+
+import DownloadIcon from '@mui/icons-material/Download';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import Box from '@mui/material/Box';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
-import Link from '@mui/material/Link';
 import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import Link from '@mui/material/Link';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import Box from '@mui/material/Box';
-import CircularProgress from '@mui/material/CircularProgress';
-import { useLocation, Link as RouterLink } from 'react-router-dom';
-
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import DownloadIcon from '@mui/icons-material/Download';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate, Link as RouterLink } from 'react-router-dom';
 
-import { ContradictionReport } from '../types/analysis.types';
-import { ContradictionReportViewer } from '../components/ContradictionReportViewer';
 import { ROUTE_PATHS } from '../../../app/routes/routePaths';
+import { ContradictionReportViewer } from '../components/ContradictionReportViewer';
 
-export const ContradictionAnalysisReportPage = (): JSX.Element => {
+import type { ContradictionReport } from '../types/analysis.types';
+
+export const ContradictionAnalysisReportPage = (): React.JSX.Element => {
     const location = useLocation();
-    const report = location.state?.report as ContradictionReport | undefined;
+    const navigate = useNavigate();
+    const locationState = location.state as { report?: ContradictionReport } | null;
+    const report = locationState?.report;
+
+    useEffect(() => {
+        if (!report) {
+            navigate(ROUTE_PATHS.contradictionAnalysis, { replace: true });
+        }
+    }, [report, navigate]);
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [isExporting, setIsExporting] = useState(false);
@@ -41,9 +50,9 @@ export const ContradictionAnalysisReportPage = (): JSX.Element => {
 
         const timestamp = new Date().toISOString();
         const exportData = {
+            ...report,
             generatedAt: timestamp,
-            generatedBy: "System User",
-            ...report
+            generatedBy: "System User"
         };
 
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
@@ -84,21 +93,38 @@ export const ContradictionAnalysisReportPage = (): JSX.Element => {
             input.removeChild(headerDiv);
 
             const pdf = new jsPDF('p', 'mm', 'a4');
-            const pdfWidth = pdf.internal.pageSize.getWidth();
-            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
-            // Handle multiple pages if height > a4 height
-            let heightLeft = pdfHeight;
-            let position = 0;
+            const pageWidth = pdf.internal.pageSize.getWidth();
             const pageHeight = pdf.internal.pageSize.getHeight();
 
-            pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight);
+            const imgWidth = pageWidth;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = 0;
+
+            pdf.addImage(
+                imgData,
+                'PNG',
+                0,
+                position,
+                imgWidth,
+                imgHeight
+            );
+
             heightLeft -= pageHeight;
 
-            while (heightLeft >= 0) {
-                position = heightLeft - pdfHeight;
+            while (heightLeft > 0) {
+                position = heightLeft - imgHeight;
                 pdf.addPage();
-                pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight);
+                pdf.addImage(
+                    imgData,
+                    'PNG',
+                    0,
+                    position,
+                    imgWidth,
+                    imgHeight
+                );
                 heightLeft -= pageHeight;
             }
 
@@ -164,7 +190,7 @@ export const ContradictionAnalysisReportPage = (): JSX.Element => {
                         Analysis Report
                     </Typography>
                     <Typography variant="subtitle1" color="text.secondary">
-                        Report ID: {report?.reportId || 'Pending'}
+                        Report ID: {report?.reportId ?? 'Pending'}
                     </Typography>
                 </div>
 

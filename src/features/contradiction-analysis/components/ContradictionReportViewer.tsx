@@ -1,36 +1,36 @@
-import React, { useMemo, useState, useRef, useEffect } from 'react';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
-import Chip from '@mui/material/Chip';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import Accordion from '@mui/material/Accordion';
-import AccordionSummary from '@mui/material/AccordionSummary';
+/* eslint-disable @typescript-eslint/no-deprecated */
 import AccordionDetails from '@mui/material/AccordionDetails';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import Collapse from '@mui/material/Collapse';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Grid';
-import Tooltip from '@mui/material/Tooltip';
-import Collapse from '@mui/material/Collapse';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-
-import { ContradictionReport, Contradiction, Evidence } from '../types/analysis.types';
+import type { ContradictionReport, Contradiction, Evidence } from '../types/analysis.types';
 
 interface ContradictionReportViewerProps {
   report: ContradictionReport;
@@ -57,15 +57,16 @@ const severityIcons = {
 // Sub-component for individual evidence block to handle expand/collapse state independently
 const EvidenceBlock: React.FC<{ ev: Evidence, severity: string, index: number }> = ({ ev, severity, index }) => {
   const [expanded, setExpanded] = useState(false);
+  const navigate = useNavigate();
   const bgColorMap = bgColors as Record<string, string>;
-  const activeBgColor = bgColorMap[severity] || 'grey.50';
+  const activeBgColor = bgColorMap[severity] ?? 'grey.50';
   const headerColor = severity === 'critical' ? 'error' : severity === 'moderate' ? 'warning' : 'success';
 
   // Mock full context generation based on the snippet
   const fullContextMock = `(Expanded Context) ... preceding information from the document which provides additional framing. ${ev.text} Subsequent statements that follow the quoted text to give a complete picture of the discussion ...`;
 
   const handleGoToSource = () => {
-    alert(`Navigating to Document ID: ${ev.documentId}, Page: ${ev.pageNumber}`);
+    navigate(`/documents/${ev.documentId}`, { state: { pageNumber: ev.pageNumber } });
   };
 
   return (
@@ -87,7 +88,7 @@ const EvidenceBlock: React.FC<{ ev: Evidence, severity: string, index: number }>
           <Tooltip title={`Source document ID: ${ev.documentId}`} placement="top-start">
             <Chip
               icon={<ReceiptLongIcon />}
-              label={`Doc ${index + 1}`}
+              label={`Doc ${String(index + 1)}`}
               size="small"
               color={headerColor}
               variant="filled"
@@ -107,7 +108,7 @@ const EvidenceBlock: React.FC<{ ev: Evidence, severity: string, index: number }>
           </Button>
         </Stack>
 
-        <Tooltip title={`Located on page ${ev.pageNumber}, lines ${ev.lineNumbers.join(', ')}`} placement="top-end">
+        <Tooltip title={`Located on page ${String(ev.pageNumber)}, lines ${ev.lineNumbers.join(', ')}`} placement="top-end">
           <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary', bgcolor: 'background.paper', px: 1, py: 0.5, borderRadius: 1, border: '1px solid', borderColor: 'divider' }}>
             Pg {ev.pageNumber} • Ln {ev.lineNumbers.join(', ')}
           </Typography>
@@ -129,7 +130,7 @@ const EvidenceBlock: React.FC<{ ev: Evidence, severity: string, index: number }>
       <Button
         size="small"
         color={headerColor}
-        onClick={() => setExpanded(!expanded)}
+        onClick={() => { setExpanded(!expanded); }}
         endIcon={expanded ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
         sx={{ alignSelf: 'flex-start', mt: 'auto' }}
       >
@@ -143,6 +144,12 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
   const { contradictions } = report;
   const [activeId, setActiveId] = useState<string | null>(null);
 
+  const contradictionMap = useMemo(() => {
+    const map = new Map<string, Contradiction>();
+    contradictions.forEach(c => map.set(c.contradictionId, c));
+    return map;
+  }, [contradictions]);
+
   const groupedContradictions = useMemo(() => {
     const groups = {
       critical: [] as Contradiction[],
@@ -151,9 +158,7 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
     };
 
     contradictions.forEach((c) => {
-      if (groups[c.severity]) {
-        groups[c.severity].push(c);
-      }
+      groups[c.severity].push(c);
     });
 
     return groups;
@@ -178,15 +183,17 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
   const handleNextPrev = (currentId: string, direction: 'next' | 'prev') => {
     const currentIndex = allOrderedIds.indexOf(currentId);
     if (direction === 'next' && currentIndex < allOrderedIds.length - 1) {
-      scrollToId(allOrderedIds[currentIndex + 1]);
+      const nextId = allOrderedIds[currentIndex + 1];
+      if (nextId) scrollToId(nextId);
     } else if (direction === 'prev' && currentIndex > 0) {
-      scrollToId(allOrderedIds[currentIndex - 1]);
+      const prevId = allOrderedIds[currentIndex - 1];
+      if (prevId) scrollToId(prevId);
     }
   };
 
   const totalCount = contradictions.length;
 
-  if (!report || contradictions.length === 0) {
+  if (contradictions.length === 0) {
     return (
       <Paper sx={{ p: 4, textAlign: 'center' }}>
         <Typography variant="h6" color="text.secondary">
@@ -225,7 +232,7 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
                     {c.description}
                   </Typography>
                   <Chip
-                    label={`Confidence: ${(c.confidence * 100).toFixed(0)}%`}
+                    label={`Confidence: ${String(c.confidence)}%`}
                     size="small"
                     variant="outlined"
                     color={color}
@@ -248,7 +255,7 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
                     size="small"
                     startIcon={<ArrowUpwardIcon />}
                     disabled={allOrderedIds.indexOf(c.contradictionId) === 0}
-                    onClick={() => handleNextPrev(c.contradictionId, 'prev')}
+                    onClick={() => { handleNextPrev(c.contradictionId, 'prev'); }}
                   >
                     Previous
                   </Button>
@@ -256,7 +263,7 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
                     size="small"
                     endIcon={<ArrowDownwardIcon />}
                     disabled={allOrderedIds.indexOf(c.contradictionId) === allOrderedIds.length - 1}
-                    onClick={() => handleNextPrev(c.contradictionId, 'next')}
+                    onClick={() => { handleNextPrev(c.contradictionId, 'next'); }}
                   >
                     Next
                   </Button>
@@ -282,21 +289,21 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
               Summary
             </Typography>
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
-              <Chip label={`Total: ${totalCount}`} size="small" />
+              <Chip label={`Total: ${String(totalCount)}`} size="small" />
               <Chip
-                label={`${groupedContradictions.critical.length}`}
+                label={String(groupedContradictions.critical.length)}
                 color="error"
                 size="small"
                 variant={groupedContradictions.critical.length > 0 ? "filled" : "outlined"}
               />
               <Chip
-                label={`${groupedContradictions.moderate.length}`}
+                label={String(groupedContradictions.moderate.length)}
                 color="warning"
                 size="small"
                 variant={groupedContradictions.moderate.length > 0 ? "filled" : "outlined"}
               />
               <Chip
-                label={`${groupedContradictions.minor.length}`}
+                label={String(groupedContradictions.minor.length)}
                 color="success"
                 size="small"
                 variant={groupedContradictions.minor.length > 0 ? "filled" : "outlined"}
@@ -312,11 +319,12 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
               </Typography>
             }>
               {allOrderedIds.map((id, index) => {
-                const c = contradictions.find(item => item.contradictionId === id)!;
+                const c = contradictionMap.get(id);
+                if (!c) return null;
                 return (
                   <ListItem key={id} disablePadding>
                     <ListItemButton
-                      onClick={() => scrollToId(id)}
+                      onClick={() => { scrollToId(id); }}
                       selected={activeId === id}
                       sx={{ pl: 2 }}
                     >
@@ -324,7 +332,7 @@ export const ContradictionReportViewer: React.FC<ContradictionReportViewerProps>
                         {severityIcons[c.severity]}
                       </ListItemIcon>
                       <ListItemText
-                        primary={`Contradiction ${index + 1}`}
+                        primary={`Contradiction ${String(index + 1)}`}
                         secondary={c.severity.charAt(0).toUpperCase() + c.severity.slice(1)}
                         primaryTypographyProps={{ variant: 'body2', fontWeight: activeId === id ? 600 : 400 }}
                         secondaryTypographyProps={{ variant: 'caption' }}

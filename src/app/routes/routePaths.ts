@@ -10,6 +10,7 @@ export const ROUTE_PATHS = {
   documentDetail: '/documents/:documentId',
   contradictionAnalysis: '/contradiction-analysis',
   legalResearch: '/legal-research',
+  legalResearchCase: '/legal-research/case/:caseId',
   draftGeneration: '/draft-generation',
   translation: '/translation',
   contradictionAnalysisReport: '/analysis/report'
