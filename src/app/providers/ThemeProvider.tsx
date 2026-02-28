@@ -1,10 +1,11 @@
-import type { PropsWithChildren } from 'react';
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider as MuiThemeProvider, createTheme, responsiveFontSizes } from '@mui/material/styles';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
 import { storage } from '@shared/utils/storage';
+
+import type { PropsWithChildren } from 'react';
 
 type ThemeMode = 'light' | 'dark';
 

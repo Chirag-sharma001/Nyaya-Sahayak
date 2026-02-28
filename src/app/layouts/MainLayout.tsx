@@ -1,13 +1,11 @@
-import { useMemo } from 'react';
-import { Link as RouterLink, Outlet, useNavigate } from 'react-router-dom';
 
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import AutoAwesomeMotionIcon from '@mui/icons-material/AutoAwesomeMotion';
 import GavelOutlinedIcon from '@mui/icons-material/GavelOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import TranslateOutlinedIcon from '@mui/icons-material/TranslateOutlined';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -17,11 +15,15 @@ import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
+import { useMemo } from 'react';
+import { Link as RouterLink, Outlet, useNavigate } from 'react-router-dom';
 
 import { useThemeMode } from '@app/providers/ThemeProvider';
 import { useToast } from '@app/providers/ToastProvider';
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
 import { useAuth } from '@features/auth/hooks/useAuth';
+
 import { getErrorMessage } from '@shared/utils/error';
 
 interface NavItem {

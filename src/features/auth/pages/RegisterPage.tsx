@@ -1,11 +1,12 @@
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { Link as RouterLink } from 'react-router-dom';
+
+import { ROUTE_PATHS } from '@app/routes/routePaths';
 
 import { RegisterForm } from '@features/auth/components/RegisterForm';
-import { ROUTE_PATHS } from '@app/routes/routePaths';
-import { Link as RouterLink } from 'react-router-dom';
-import Link from '@mui/material/Link';
-import Box from '@mui/material/Box';
 
 const RegisterPage = (): JSX.Element => {
     return (

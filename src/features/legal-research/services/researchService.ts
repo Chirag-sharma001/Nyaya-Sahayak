@@ -4,6 +4,7 @@ import type {
   ResearchRequest,
   UpdateResearchRequest
 } from '@features/legal-research/types/research.types';
+
 import { apiClient } from '@shared/api/axios';
 import type { PaginatedResponse } from '@shared/api/pagination.types';
 import { mapUnknownErrorToServiceError, type ServiceError } from '@shared/api/serviceError';

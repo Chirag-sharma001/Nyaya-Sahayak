@@ -1,11 +1,13 @@
-import type { ErrorInfo, PropsWithChildren } from 'react';
+import Button from '@mui/material/Button';
 import { Component } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
-import Button from '@mui/material/Button';
 
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
 import { ErrorFallback } from '@shared/components/feedback/ErrorFallback';
+
+import type { ErrorInfo, PropsWithChildren } from 'react';
 
 interface GlobalErrorBoundaryState {
   error: Error | null;
@@ -27,7 +29,7 @@ export class GlobalErrorBoundary extends Component<PropsWithChildren, GlobalErro
 
   public override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
+       
       console.error('GlobalErrorBoundary caught error', error, errorInfo);
     }
   }

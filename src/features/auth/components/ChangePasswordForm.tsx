@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
@@ -8,12 +6,14 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import { useState } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 
-import { authService, AuthServiceError } from '@features/auth/services/authService';
 import {
     changePasswordSchema,
     type ChangePasswordFormValues
 } from '@features/auth/schemas/change-password.schema';
+import { authService, AuthServiceError } from '@features/auth/services/authService';
 
 export const ChangePasswordForm = (): JSX.Element => {
     const [errorMessage, setErrorMessage] = useState<string | null>(null);

@@ -1,8 +1,11 @@
 import axios from 'axios';
-import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
+
 
 import { env } from '@app/config/env';
+
 import { ApiClientError, type ApiErrorBody } from '@shared/api/types';
+
+import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
 declare module 'axios' {
   interface InternalAxiosRequestConfig {

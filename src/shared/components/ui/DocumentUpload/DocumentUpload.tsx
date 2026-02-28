@@ -1,5 +1,9 @@
-import React, { useCallback, useState } from 'react';
-import { useDropzone, FileRejection, DropEvent } from 'react-dropzone';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import DeleteIcon from '@mui/icons-material/Delete';
+import ImageIcon from '@mui/icons-material/Image';
+import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import {
     Box,
     Typography,
@@ -11,12 +15,10 @@ import {
     LinearProgress,
     Paper
 } from '@mui/material';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
-import ImageIcon from '@mui/icons-material/Image';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
-import DeleteIcon from '@mui/icons-material/Delete';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import React, { useCallback, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
+
+import type { FileRejection, DropEvent } from 'react-dropzone';
 
 export interface DocumentUploadProps {
     onFilesChange?: (files: UploadableFile[]) => void;
@@ -155,7 +157,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
                             variant="outlined"
                             sx={{ mb: 1, p: 2, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                             secondaryAction={
-                                <IconButton edge="end" aria-label="delete" onClick={(e) => removeFile(fileObj.id, e)}>
+                                <IconButton edge="end" aria-label="delete" onClick={(e) => { removeFile(fileObj.id, e); }}>
                                     <DeleteIcon />
                                 </IconButton>
                             }

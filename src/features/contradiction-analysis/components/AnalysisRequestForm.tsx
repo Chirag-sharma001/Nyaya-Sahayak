@@ -1,5 +1,3 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
     Box,
     Card,
@@ -16,9 +14,13 @@ import {
     CircularProgress,
     Divider,
 } from '@mui/material';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import { ROUTE_PATHS } from '../../../app/routes/routePaths';
-import { DocumentData } from '../../../app/routes/AppRouter';
-import { ContradictionReport } from '../types/analysis.types';
+
+import type { DocumentData } from '../../../app/routes/AppRouter';
+import type { ContradictionReport } from '../types/analysis.types';
 
 interface AnalysisRequestFormProps {
     selectedDocs: DocumentData[];
@@ -29,12 +31,12 @@ const generateMockReport = (docs: DocumentData[]): ContradictionReport => {
     const docIds = docs.map((d) => d.documentId);
     const count = Math.floor(Math.random() * (7 - 3 + 1)) + 3; // 3 to 7
 
-    const severities: Array<'critical' | 'moderate' | 'minor'> = ['critical', 'moderate', 'minor'];
+    const severities: ('critical' | 'moderate' | 'minor')[] = ['critical', 'moderate', 'minor'];
 
     const contradictions = Array.from({ length: count }).map((_, i) => {
         return {
             contradictionId: `c-${i + 1}-${Date.now()}`,
-            severity: severities[Math.floor(Math.random() * severities.length)] as 'critical' | 'moderate' | 'minor',
+            severity: severities[Math.floor(Math.random() * severities.length)]!,
             description: `Inconsistent statement detected regarding timeline of events. The sequence described varies between the selected documents.`,
             confidence: Math.floor(Math.random() * (98 - 70 + 1)) + 70, // 70 to 98
             evidence: [
@@ -128,7 +130,7 @@ export const AnalysisRequestForm: React.FC<AnalysisRequestFormProps> = ({ select
                             <Select
                                 value={analysisType}
                                 label="Analysis Type"
-                                onChange={(e) => setAnalysisType(e.target.value)}
+                                onChange={(e) => { setAnalysisType(e.target.value); }}
                                 disabled={!isValidCount || isSubmitting}
                             >
                                 <MenuItem value="witness_vs_police">Witness vs Police Statement</MenuItem>
@@ -144,7 +146,7 @@ export const AnalysisRequestForm: React.FC<AnalysisRequestFormProps> = ({ select
                             rows={4}
                             placeholder="Add additional context or analysis instructions..."
                             value={notes}
-                            onChange={(e) => setNotes(e.target.value)}
+                            onChange={(e) => { setNotes(e.target.value); }}
                             disabled={!isValidCount || isSubmitting}
                             fullWidth
                         />

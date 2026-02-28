@@ -1,8 +1,5 @@
 import axios from 'axios';
 
-import { apiClient } from '@shared/api/axios';
-import { ApiClientError } from '@shared/api/types';
-
 import type {
   ApiError,
   ApiResponse,
@@ -16,6 +13,10 @@ import type {
   ChangePasswordRequest,
   User
 } from '@features/auth/types/auth.types';
+
+import { apiClient } from '@shared/api/axios';
+import { ApiClientError } from '@shared/api/types';
+
 
 const AUTH_ENDPOINTS = {
   login: '/auth/login',

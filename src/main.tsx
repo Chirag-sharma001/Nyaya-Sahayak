@@ -20,7 +20,7 @@ const enableMocking = async (): Promise<void> => {
     });
   } catch (error) {
     if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
+       
       console.warn('MSW failed to initialize. Run `npm run msw:init` if needed.', error);
     }
   }

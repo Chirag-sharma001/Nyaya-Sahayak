@@ -1,10 +1,13 @@
-import type { PropsWithChildren } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
 import { useAuth } from '@features/auth/hooks/useAuth';
 import type { Role } from '@features/auth/types/auth.types';
+
 import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
+
+import type { PropsWithChildren } from 'react';
 
 interface ProtectedRouteProps extends PropsWithChildren {
   allowedRoles?: Role[];

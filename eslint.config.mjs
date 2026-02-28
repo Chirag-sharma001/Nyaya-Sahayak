@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['coverage', 'dist', 'node_modules', 'public/mockServiceWorker.js']
+    ignores: ['coverage', 'dist', 'node_modules', 'public/mockServiceWorker.js', 'eslint.config.mjs']
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,

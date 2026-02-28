@@ -1,11 +1,13 @@
-import { useState } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { DocumentData } from '@app/routes/AppRouter';
-import { DocumentSelector } from '../components/DocumentSelector';
+import { useState } from 'react';
+
+import type { DocumentData } from '@app/routes/AppRouter';
+
 import { AnalysisRequestForm } from '../components/AnalysisRequestForm';
+import { DocumentSelector } from '../components/DocumentSelector';
 
 interface ContradictionAnalysisPageProps {
   documents: DocumentData[];

@@ -1,7 +1,4 @@
 
-import { useState } from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
-import { useLocation, useNavigate } from 'react-router-dom';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
@@ -10,13 +7,17 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import { useState } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { ROUTE_PATHS } from '@app/routes/routePaths';
-import { authService, AuthServiceError } from '@features/auth/services/authService';
+
 import {
     resetPasswordSchema,
     type ResetPasswordFormValues
 } from '@features/auth/schemas/reset-password.schema';
+import { authService, AuthServiceError } from '@features/auth/services/authService';
 
 interface LocationState {
     email?: string;

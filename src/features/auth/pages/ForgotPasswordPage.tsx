@@ -1,11 +1,12 @@
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Link from '@mui/material/Link';
-import Box from '@mui/material/Box';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { ForgotPasswordForm } from '@features/auth/components/ForgotPasswordForm';
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
+import { ForgotPasswordForm } from '@features/auth/components/ForgotPasswordForm';
 
 const ForgotPasswordPage = (): JSX.Element => {
     return (

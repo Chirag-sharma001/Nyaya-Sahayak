@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import { useEffect } from 'react';
 
-import { ProfileForm } from '@features/auth/components/ProfileForm';
 import { ChangePasswordForm } from '@features/auth/components/ChangePasswordForm';
+import { ProfileForm } from '@features/auth/components/ProfileForm';
 import { UsageStatsCard } from '@features/auth/components/UsageStatsCard';
 
 const ProfilePage = (): JSX.Element => {

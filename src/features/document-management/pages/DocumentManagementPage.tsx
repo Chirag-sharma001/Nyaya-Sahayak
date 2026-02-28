@@ -2,9 +2,12 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+
+import type { DocumentData } from '@app/routes/AppRouter';
+
 import { DocumentUpload } from '@shared/components/ui/DocumentUpload';
+
 import { DocumentList } from '../components/DocumentList';
-import { DocumentData } from '@app/routes/AppRouter';
 
 interface DocumentManagementPageProps {
   documents: DocumentData[];
@@ -28,7 +31,7 @@ const DocumentManagementPage = ({ documents, setDocuments }: DocumentManagementP
           <Typography variant="h6" gutterBottom>
             Upload New Documents
           </Typography>
-          <DocumentUpload onFilesChange={(files) => console.log('Files staged for upload:', files)} />
+          <DocumentUpload onFilesChange={(files) => { console.log('Files staged for upload:', files); }} />
         </CardContent>
       </Card>
 

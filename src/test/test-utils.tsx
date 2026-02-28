@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
@@ -6,7 +5,10 @@ import { MemoryRouter } from 'react-router-dom';
 
 import { AppThemeProvider } from '@app/providers/ThemeProvider';
 import { ToastProvider } from '@app/providers/ToastProvider';
+
 import { AuthProvider } from '@features/auth/context/AuthContext';
+
+import type { ReactElement } from 'react';
 
 interface RenderOptions {
   route?: string;

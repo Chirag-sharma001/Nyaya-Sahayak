@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import PersonIcon from '@mui/icons-material/Person';
+import PersonRemoveIcon from '@mui/icons-material/PersonRemove';
 import {
     Dialog,
     DialogTitle,
@@ -23,8 +24,7 @@ import {
     Divider,
     Stack
 } from '@mui/material';
-import PersonIcon from '@mui/icons-material/Person';
-import PersonRemoveIcon from '@mui/icons-material/PersonRemove';
+import React, { useState, useMemo } from 'react';
 
 export interface SharedUser {
     userId: string;
@@ -147,7 +147,7 @@ export const DocumentShareModal: React.FC<DocumentShareModalProps> = ({
                                 options={unselectedUsers}
                                 getOptionLabel={(option) => option.name}
                                 value={selectedUser}
-                                onChange={(_event, newValue) => setSelectedUser(newValue)}
+                                onChange={(_event, newValue) => { setSelectedUser(newValue); }}
                                 renderInput={(params) => <TextField {...params} placeholder="Search users by name..." />}
                                 sx={{ flexGrow: 1 }}
                                 disabled={isPendingDeletion}
@@ -155,7 +155,7 @@ export const DocumentShareModal: React.FC<DocumentShareModalProps> = ({
                             <Select
                                 size="small"
                                 value={selectedRole}
-                                onChange={(e) => setSelectedRole(e.target.value as 'viewer' | 'editor')}
+                                onChange={(e) => { setSelectedRole(e.target.value as 'viewer' | 'editor'); }}
                                 sx={{ width: 120 }}
                                 disabled={isPendingDeletion}
                             >
@@ -224,7 +224,7 @@ export const DocumentShareModal: React.FC<DocumentShareModalProps> = ({
                                                 aria-label="remove access"
                                                 size="small"
                                                 color="error"
-                                                onClick={() => handleRemoveUser(user.userId)}
+                                                onClick={() => { handleRemoveUser(user.userId); }}
                                                 disabled={isPendingDeletion}
                                             >
                                                 <PersonRemoveIcon fontSize="small" />
@@ -246,7 +246,7 @@ export const DocumentShareModal: React.FC<DocumentShareModalProps> = ({
             <Snackbar
                 open={!!toastMessage}
                 autoHideDuration={3000}
-                onClose={() => setToastMessage(null)}
+                onClose={() => { setToastMessage(null); }}
                 message={toastMessage}
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
             />

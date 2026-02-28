@@ -1,4 +1,3 @@
-import React, { useState, useMemo } from 'react';
 import {
     Box,
     Card,
@@ -21,8 +20,11 @@ import {
     Button,
     Alert,
 } from '@mui/material';
-import { DocumentData } from '@app/routes/AppRouter';
 import CircularProgress from '@mui/material/CircularProgress';
+import React, { useState, useMemo } from 'react';
+
+import type { DocumentData } from '@app/routes/AppRouter';
+
 
 interface DocumentSelectorProps {
     documents: DocumentData[];
@@ -138,7 +140,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
                         <Select
                             value={typeFilter}
                             label="Document Type"
-                            onChange={(e) => setTypeFilter(e.target.value)}
+                            onChange={(e) => { setTypeFilter(e.target.value); }}
                         >
                             <MenuItem value="all">All Types</MenuItem>
                             <MenuItem value="FIR">FIR</MenuItem>
@@ -207,7 +209,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
                                         >
                                             <TableRow
                                                 hover
-                                                onClick={() => handleCheckboxClick(doc)}
+                                                onClick={() => { handleCheckboxClick(doc); }}
                                                 role="checkbox"
                                                 aria-checked={isItemSelected}
                                                 tabIndex={-1}

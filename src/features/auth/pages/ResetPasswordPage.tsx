@@ -1,11 +1,12 @@
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Link from '@mui/material/Link';
-import Box from '@mui/material/Box';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { ResetPasswordForm } from '@features/auth/components/ResetPasswordForm';
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
+import { ResetPasswordForm } from '@features/auth/components/ResetPasswordForm';
 
 const ResetPasswordPage = (): JSX.Element => {
     return (

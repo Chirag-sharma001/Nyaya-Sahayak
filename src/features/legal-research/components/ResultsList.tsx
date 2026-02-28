@@ -3,16 +3,17 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
+import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Checkbox from '@mui/material/Checkbox';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import React, { useState } from 'react';
 
-import type { LegalCase } from '../types';
 import { CitationDisplay } from './CitationDisplay';
+
+import type { LegalCase } from '../types';
 
 interface ResultsListProps {
     results: LegalCase[];

@@ -1,7 +1,5 @@
-import type { PropsWithChildren } from 'react';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
-import { configureApiClientAuth } from '@shared/api/axios';
 
 import { authService, AuthServiceError } from '@features/auth/services/authService';
 import { cognitoClient } from '@features/auth/services/cognitoClient';
@@ -12,6 +10,10 @@ import type {
   RegisterRequest,
   User
 } from '@features/auth/types/auth.types';
+
+import { configureApiClientAuth } from '@shared/api/axios';
+
+import type { PropsWithChildren } from 'react';
 
 export interface AuthContextValue {
   user: User | null;

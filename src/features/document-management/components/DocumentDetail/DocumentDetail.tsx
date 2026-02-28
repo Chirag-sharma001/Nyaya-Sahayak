@@ -1,4 +1,10 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import DeleteIcon from '@mui/icons-material/Delete';
+import DescriptionIcon from '@mui/icons-material/Description';
+import DownloadIcon from '@mui/icons-material/Download';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import RestoreIcon from '@mui/icons-material/Restore';
+import ShareIcon from '@mui/icons-material/Share';
 import {
     Box,
     Card,
@@ -20,15 +26,14 @@ import {
     DialogActions,
     Snackbar
 } from '@mui/material';
-import DownloadIcon from '@mui/icons-material/Download';
-import ShareIcon from '@mui/icons-material/Share';
-import DeleteIcon from '@mui/icons-material/Delete';
-import DescriptionIcon from '@mui/icons-material/Description';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
-import RestoreIcon from '@mui/icons-material/Restore';
-import { DocumentShareModal, SharedUser } from './DocumentShareModal';
-import { DocumentData } from '@app/routes/AppRouter';
+import React, { useMemo, useState, useEffect } from 'react';
+
+
+import type { DocumentData } from '@app/routes/AppRouter';
+
+import { DocumentShareModal } from './DocumentShareModal';
+
+import type { SharedUser } from './DocumentShareModal';
 
 export interface DocumentDetailProps {
     documentId: string;
@@ -260,7 +265,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
                     variant="outlined"
                     startIcon={<ShareIcon />}
                     disabled={isPendingDeletion}
-                    onClick={() => setIsShareModalOpen(true)}
+                    onClick={() => { setIsShareModalOpen(true); }}
                 >
                     Share...
                 </Button>
@@ -269,7 +274,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
                     color="error"
                     startIcon={<DeleteIcon />}
                     disabled={isPendingDeletion}
-                    onClick={() => setIsDeleteDialogOpen(true)}
+                    onClick={() => { setIsDeleteDialogOpen(true); }}
                 >
                     Delete
                 </Button>
@@ -277,7 +282,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
                     variant="contained"
                     startIcon={<DownloadIcon />}
                     disabled={isPendingDeletion}
-                    onClick={() => console.log('Download clicked for', effectiveDocument.documentId)}
+                    onClick={() => { console.log('Download clicked for', effectiveDocument.documentId); }}
                 >
                     Download Original
                 </Button>
@@ -286,7 +291,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
             {/* SHARE DOCUMENT MODAL */}
             <DocumentShareModal
                 open={isShareModalOpen}
-                onClose={() => setIsShareModalOpen(false)}
+                onClose={() => { setIsShareModalOpen(false); }}
                 documentName={effectiveDocument.fileName}
                 ownerId={effectiveDocument.ownerId}
                 isPendingDeletion={isPendingDeletion}
@@ -297,7 +302,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
             {/* DELETE CONFIRMATION MODAL */}
             <Dialog
                 open={isDeleteDialogOpen}
-                onClose={() => setIsDeleteDialogOpen(false)}
+                onClose={() => { setIsDeleteDialogOpen(false); }}
                 aria-labelledby="alert-dialog-title"
                 aria-describedby="alert-dialog-description"
             >
@@ -315,7 +320,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions sx={{ p: 2, pt: 0 }}>
-                    <Button onClick={() => setIsDeleteDialogOpen(false)} color="inherit">Cancel</Button>
+                    <Button onClick={() => { setIsDeleteDialogOpen(false); }} color="inherit">Cancel</Button>
                     <Button onClick={handleConfirmDelete} color="error" variant="contained" autoFocus>
                         Confirm Delete
                     </Button>
@@ -326,7 +331,7 @@ export const DocumentDetail: React.FC<DocumentDetailProps> = ({ documentId, docu
             <Snackbar
                 open={!!toastMessage}
                 autoHideDuration={4000}
-                onClose={() => setToastMessage(null)}
+                onClose={() => { setToastMessage(null); }}
                 message={toastMessage}
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
             />

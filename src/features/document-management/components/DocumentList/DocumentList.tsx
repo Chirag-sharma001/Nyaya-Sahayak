@@ -1,16 +1,20 @@
-import React, { useState, useMemo } from 'react';
+import DeleteIcon from '@mui/icons-material/Delete';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import SearchIcon from '@mui/icons-material/Search';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import {
     Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
     TablePagination, TableSortLabel, Paper, Checkbox, IconButton, Typography,
     Chip, TextField, MenuItem, Select, InputAdornment, Stack, Tooltip, CircularProgress,
-    Toolbar, SelectChangeEvent
+    Toolbar
 } from '@mui/material';
-import SearchIcon from '@mui/icons-material/Search';
-import DeleteIcon from '@mui/icons-material/Delete';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import FilterListIcon from '@mui/icons-material/FilterList';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DocumentData } from '@app/routes/AppRouter';
+
+import type { DocumentData } from '@app/routes/AppRouter';
+
+import type { SelectChangeEvent
+} from '@mui/material';
 
 type Order = 'asc' | 'desc';
 type OrderBy = 'fileName' | 'uploadedAt';
@@ -103,7 +107,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
         setPage(0);
     };
 
-    const isSelected = (id: string) => selected.indexOf(id) !== -1;
+    const isSelected = (id: string) => selected.includes(id);
 
     const filteredAndSortedData = useMemo(() => {
         let result = [...documents];
@@ -157,7 +161,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                             size="small"
                             placeholder="Search by file name..."
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => { setSearchQuery(e.target.value); }}
                             InputProps={{
                                 startAdornment: (
                                     <InputAdornment position="start">
@@ -171,7 +175,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                         <Select
                             size="small"
                             value={statusFilter}
-                            onChange={(e: SelectChangeEvent) => setStatusFilter(e.target.value as string)}
+                            onChange={(e: SelectChangeEvent) => { setStatusFilter(e.target.value); }}
                             displayEmpty
                             startAdornment={
                                 <InputAdornment position="start">
@@ -214,7 +218,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                                     <TableSortLabel
                                         active={orderBy === 'fileName'}
                                         direction={orderBy === 'fileName' ? order : 'asc'}
-                                        onClick={() => handleRequestSort('fileName')}
+                                        onClick={() => { handleRequestSort('fileName'); }}
                                     >
                                         File Name
                                     </TableSortLabel>
@@ -224,7 +228,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                                     <TableSortLabel
                                         active={orderBy === 'uploadedAt'}
                                         direction={orderBy === 'uploadedAt' ? order : 'asc'}
-                                        onClick={() => handleRequestSort('uploadedAt')}
+                                        onClick={() => { handleRequestSort('uploadedAt'); }}
                                     >
                                         Uploaded At
                                     </TableSortLabel>
@@ -242,7 +246,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                                 return (
                                     <TableRow
                                         hover
-                                        onClick={() => handleRowClick(row.documentId)}
+                                        onClick={() => { handleRowClick(row.documentId); }}
                                         role="checkbox"
                                         aria-checked={isItemSelected}
                                         tabIndex={-1}
@@ -254,7 +258,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                                             <Checkbox
                                                 color="primary"
                                                 checked={isItemSelected}
-                                                onClick={(event) => handleClickCheckbox(event, row.documentId)}
+                                                onClick={(event) => { handleClickCheckbox(event, row.documentId); }}
                                                 inputProps={{ 'aria-labelledby': labelId }}
                                             />
                                         </TableCell>

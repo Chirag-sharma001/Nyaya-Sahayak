@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { expect, describe, it } from 'vitest';
+
 import { ContradictionReportViewer } from './ContradictionReportViewer';
-import { ContradictionReport } from '../types/analysis.types';
+
+import type { ContradictionReport } from '../types/analysis.types';
+
 
 const mockReport: ContradictionReport = {
     reportId: 'rep-001',

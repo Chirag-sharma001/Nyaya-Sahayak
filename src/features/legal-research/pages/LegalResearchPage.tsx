@@ -1,9 +1,9 @@
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import Chip from '@mui/material/Chip';
 import Collapse from '@mui/material/Collapse';
 import Pagination from '@mui/material/Pagination';
-import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import React, { useState, useMemo, useEffect } from 'react';
@@ -13,6 +13,7 @@ import { ExportResultsPanel } from '../components/ExportResultsPanel';
 import { ResultsList } from '../components/ResultsList';
 import { SearchBar } from '../components/SearchBar';
 import { MOCK_LEGAL_CASES } from '../data/mockCases';
+
 import type { AdvancedSearchFilters, LegalCase } from '../types';
 
 const initialFilters: AdvancedSearchFilters = {
@@ -160,7 +161,7 @@ const LegalResearchPage = (): JSX.Element => {
             selectedCases={selectedCaseObjects}
             isExporting={isExporting}
             setIsExporting={setIsExporting}
-            onClearSelection={() => setSelectedResults([])}
+            onClearSelection={() => { setSelectedResults([]); }}
           />
 
           <ResultsList

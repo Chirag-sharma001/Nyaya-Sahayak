@@ -6,6 +6,7 @@ import type {
   DocumentUploadSession,
   UpdateDocumentRequest
 } from '@features/document-management/types/document.types';
+
 import { apiClient } from '@shared/api/axios';
 import type { PaginatedResponse } from '@shared/api/pagination.types';
 import { mapUnknownErrorToServiceError, type ServiceError } from '@shared/api/serviceError';

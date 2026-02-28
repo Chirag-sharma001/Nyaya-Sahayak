@@ -24,10 +24,10 @@ export interface TranslateRequest {
   sourceLanguage: string;
   targetLanguage: string;
   sourceText: string;
-  glossaryTerms?: Array<{
+  glossaryTerms?: {
     source: string;
     target: string;
-  }>;
+  }[];
 }
 
 export interface TranslationListQuery extends PaginationQuery {

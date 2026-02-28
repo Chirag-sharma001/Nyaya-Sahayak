@@ -1,7 +1,8 @@
 import { fetchAuthSession, signIn, signOut } from 'aws-amplify/auth';
 
-import { env } from '@app/config/env';
 import { isAmplifyAuthEnabled } from '@app/config/amplify';
+import { env } from '@app/config/env';
+
 import type { AuthTokens } from '@features/auth/types/auth.types';
 
 interface CognitoTokens extends AuthTokens {

@@ -1,4 +1,5 @@
 import type { Role } from '@features/auth/types/auth.types';
+
 import type { PaginationQuery } from '@shared/api/pagination.types';
 
 export enum DocumentStatus {

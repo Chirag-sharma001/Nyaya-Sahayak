@@ -1,5 +1,3 @@
-import { useState, useEffect } from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
@@ -8,10 +6,12 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import { useState, useEffect } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 
 import { useAuthContext } from '@features/auth/context/AuthContext';
-import { authService, AuthServiceError } from '@features/auth/services/authService';
 import { profileSchema, type ProfileFormValues } from '@features/auth/schemas/profile.schema';
+import { authService, AuthServiceError } from '@features/auth/services/authService';
 import { Role } from '@features/auth/types/auth.types';
 
 export const ProfileForm = (): JSX.Element => {

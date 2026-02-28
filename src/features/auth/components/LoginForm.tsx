@@ -1,7 +1,3 @@
-import type { SubmitHandler } from 'react-hook-form';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useLocation, useNavigate } from 'react-router-dom';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
@@ -12,14 +8,20 @@ import CircularProgress from '@mui/material/CircularProgress';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
 import { useAuth } from '@features/auth/hooks/useAuth';
-import { AuthServiceError } from '@features/auth/services/authService';
 import {
   loginSchema,
   type LoginFormValues
 } from '@features/auth/schemas/login.schema';
+import { AuthServiceError } from '@features/auth/services/authService';
+
+import type { SubmitHandler } from 'react-hook-form';
 
 interface LoginLocationState {
   from?: string;

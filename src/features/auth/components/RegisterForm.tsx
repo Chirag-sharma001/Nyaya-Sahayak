@@ -1,7 +1,3 @@
-import type { SubmitHandler } from 'react';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Alert from '@mui/material/Alert';
@@ -15,14 +11,18 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import { useState } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
 import { useAuth } from '@features/auth/hooks/useAuth';
-import { AuthServiceError } from '@features/auth/services/authService';
 import {
     registerSchema,
     type RegisterFormValues
 } from '@features/auth/schemas/register.schema';
+import { AuthServiceError } from '@features/auth/services/authService';
 import { Role } from '@features/auth/types/auth.types';
 
 export const RegisterForm = (): JSX.Element => {

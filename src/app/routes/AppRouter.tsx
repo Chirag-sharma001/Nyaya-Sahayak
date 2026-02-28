@@ -6,7 +6,9 @@ import { MainLayout } from '@app/layouts/MainLayout';
 import { NotFoundPage } from '@app/routes/NotFoundPage';
 import { ProtectedRoute } from '@app/routes/ProtectedRoute';
 import { ROUTE_PATHS } from '@app/routes/routePaths';
+
 import { Role } from '@features/auth/types/auth.types';
+
 import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
 
 const LoginPage = lazy(async () => import('@features/auth/pages/LoginPage'));

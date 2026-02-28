@@ -1,9 +1,11 @@
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { Box, Typography, Breadcrumbs, Link as MuiLink } from '@mui/material';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+
+import type { DocumentData } from '@app/routes/AppRouter';
+
 import { DocumentDetail } from '../components/DocumentDetail';
-import { DocumentData } from '@app/routes/AppRouter';
 
 interface DocumentDetailPageProps {
     documents: DocumentData[];
@@ -34,7 +36,7 @@ const DocumentDetailPage = ({ documents, setDocuments }: DocumentDetailPageProps
                 <MuiLink
                     component="button"
                     variant="body2"
-                    onClick={() => navigate('/documents')}
+                    onClick={() => { navigate('/documents'); }}
                     sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer', color: 'primary.main', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
                 >
                     <ArrowBackIcon fontSize="small" sx={{ mr: 0.5 }} /> Back to List

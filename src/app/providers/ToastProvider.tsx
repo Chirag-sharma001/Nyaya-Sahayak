@@ -1,8 +1,9 @@
-import type { PropsWithChildren, SyntheticEvent } from 'react';
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 
 import Alert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+
+import type { PropsWithChildren, SyntheticEvent } from 'react';
 
 export type ToastSeverity = 'success' | 'error' | 'warning' | 'info';
 
