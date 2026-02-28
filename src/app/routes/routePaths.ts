@@ -7,8 +7,10 @@ export const ROUTE_PATHS = {
   profile: '/profile',
   unauthorized: '/unauthorized',
   documents: '/documents',
+  documentDetail: '/documents/:documentId',
   contradictionAnalysis: '/contradiction-analysis',
   legalResearch: '/legal-research',
   draftGeneration: '/draft-generation',
-  translation: '/translation'
+  translation: '/translation',
+  contradictionAnalysisReport: '/analysis/report'
 } as const;
