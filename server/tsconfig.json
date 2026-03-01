@@ -2,25 +2,30 @@
     "compilerOptions": {
         "target": "ES2022",
         "module": "CommonJS",
-        "rootDir": "./src",
         "outDir": "./dist",
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
         "strict": true,
+        "strictNullChecks": true,
+        "noImplicitAny": true,
         "skipLibCheck": true,
         "resolveJsonModule": true,
         "baseUrl": ".",
         "paths": {
-            "@/*": [
-                "src/*"
-            ]
+            "@/*": ["src/*"],
+            "@nyaya/shared": ["packages/shared/src/index.ts"],
+            "@nyaya/shared/*": ["packages/shared/src/*"],
+            "@nyaya/infrastructure/*": ["packages/infrastructure/*"],
+            "@nyaya/lambda-functions/*": ["packages/lambda-functions/*"]
         }
     },
     "include": [
-        "src/**/*"
+        "src/**/*",
+        "packages/**/*"
     ],
     "exclude": [
         "node_modules",
+        "dist",
         "**/*.test.ts"
     ]
 }
