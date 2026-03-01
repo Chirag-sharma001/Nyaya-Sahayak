@@ -58,14 +58,15 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
     };
 
     const getFormattedCitation = (citation: Citation) => {
+        const dateStr = citation.date || '';
         switch (formatStyle) {
             case 'Bluebook':
-                return `${citation.title}, ${citation.court} (${citation.date.substring(0, 4)})`;
+                return `${citation.title}, ${citation.court} (${dateStr.substring(0, 4)})`;
             case 'OSCOLA':
-                return `${citation.title} [${citation.date.substring(0, 4)}] ${citation.court}`;
+                return `${citation.title} [${dateStr.substring(0, 4)}] ${citation.court}`;
             case 'Standard':
             default:
-                return `**${citation.title}** (${citation.court}, ${citation.date})`;
+                return `**${citation.title}** (${citation.court}, ${dateStr})`;
         }
     };
 
@@ -95,10 +96,10 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
             // Add new
             const newCitation: Citation = {
                 id: `cit-${Date.now()}`,
-                title: editingCitation.title,
-                court: editingCitation.court || 'Unknown Court',
-                date: editingCitation.date || new Date().toISOString().split('T')[0],
-                summary: editingCitation.summary || '',
+                title: editingCitation.title!,
+                court: editingCitation.court ?? 'Unknown Court',
+                date: (editingCitation.date ?? new Date().toISOString().split('T')[0]) as string,
+                summary: editingCitation.summary ?? '',
                 isVerified: false
             };
             onUpdateCitations([newCitation, ...citations]);
@@ -162,7 +163,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                                 )}
                                             </Typography>
                                             <Typography variant="caption" color="text.secondary">
-                                                {citation.court} • {citation.date.substring(0, 4)}
+                                                {citation.court} • {(citation.date || '').substring(0, 4)}
                                             </Typography>
                                         </Box>
                                         <IconButton

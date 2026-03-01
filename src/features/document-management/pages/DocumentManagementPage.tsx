@@ -1,11 +1,11 @@
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import React from 'react';
 
 import type { DocumentData } from '@app/routes/AppRouter';
 
 import { DocumentUpload } from '@shared/components/ui/DocumentUpload';
+import { AppCard } from '../../../components/ui';
 
 import { DocumentList } from '../components/DocumentList';
 
@@ -26,26 +26,17 @@ const DocumentManagementPage = ({ documents, setDocuments }: DocumentManagementP
         </Typography>
       </Stack>
 
-      <Card>
-        <CardContent sx={{ p: 4 }}>
-          <Typography variant="h6" gutterBottom>
-            Upload New Documents
-          </Typography>
-          <DocumentUpload onFilesChange={(files) => { console.log('Files staged for upload:', files); }} />
-        </CardContent>
-      </Card>
+      <AppCard title="Upload New Documents">
+        <DocumentUpload onFilesChange={(files) => { console.log('Files staged for upload:', files); }} />
+      </AppCard>
 
       <DocumentList documents={documents} setDocuments={setDocuments} />
 
-      <Card>
-        <CardContent>
-          <Typography variant="h6">Foundation Ready</Typography>
-          <Typography color="text.secondary" variant="body2">
-            This module scaffold is wired for typed API integration, React Query caching, and
-            MSW-driven contract-first development.
-          </Typography>
-        </CardContent>
-      </Card>
+      <AppCard title="Foundation Ready">
+        <Typography color="text.secondary" variant="body2">
+          This module scaffold is wired for typed API integration, React Query caching, and MSW-driven contract-first development.
+        </Typography>
+      </AppCard>
     </Stack>
   );
 };

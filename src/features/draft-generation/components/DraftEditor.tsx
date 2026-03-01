@@ -334,66 +334,65 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
                     />
                 </Grid>
             </Grid>
-        </Grid >
 
-            {/* Version History Dialog */ }
-            < Dialog
-    open = { historyDialogOpen }
-    onClose = {() => setHistoryDialogOpen(false)}
-fullWidth
-maxWidth = "sm"
-    >
-            <DialogTitle>Version History</DialogTitle>
-            <DialogContent dividers>
-                {versions.length === 0 ? (
-                    <Typography color="text.secondary" align="center" sx={{ py: 3 }}>
-                        No versions saved yet.
-                    </Typography>
-                ) : (
-                    <List disablePadding>
-                        {versions.map((v, index) => (
-                            <React.Fragment key={v.id}>
-                                <ListItem disablePadding>
-                                    <ListItemButton onClick={() => handleRestoreVersion(v.content)}>
-                                        <ListItemText 
-                                            primary={`Version ${versions.length - index}`}
-                                            secondary={`Saved on ${v.timestamp.toLocaleDateString()} at ${v.timestamp.toLocaleTimeString()}`}
-                                        />
-                                        <Button size="small" variant="outlined">Restore</Button>
-                                    </ListItemButton>
-                                </ListItem>
-                                {index < versions.length - 1 && <Divider />}
-                            </React.Fragment>
-                        ))}
-                    </List>
-                )}
-            </DialogContent>
-        </Dialog >
+            {/* Version History Dialog */}
+            <Dialog
+                open={historyDialogOpen}
+                onClose={() => setHistoryDialogOpen(false)}
+                fullWidth
+                maxWidth="sm"
+            >
+                <DialogTitle>Version History</DialogTitle>
+                <DialogContent dividers>
+                    {versions.length === 0 ? (
+                        <Typography color="text.secondary" align="center" sx={{ py: 3 }}>
+                            No versions saved yet.
+                        </Typography>
+                    ) : (
+                        <List disablePadding>
+                            {versions.map((v, index) => (
+                                <React.Fragment key={v.id}>
+                                    <ListItem disablePadding>
+                                        <ListItemButton onClick={() => handleRestoreVersion(v.content)}>
+                                            <ListItemText
+                                                primary={`Version ${versions.length - index}`}
+                                                secondary={`Saved on ${v.timestamp.toLocaleDateString()} at ${v.timestamp.toLocaleTimeString()}`}
+                                            />
+                                            <Button size="small" variant="outlined">Restore</Button>
+                                        </ListItemButton>
+                                    </ListItem>
+                                    {index < versions.length - 1 && <Divider />}
+                                </React.Fragment>
+                            ))}
+                        </List>
+                    )}
+                </DialogContent>
+            </Dialog>
 
-    {/* Export Menu */ }
-    < Menu
-anchorEl = { exportAnchorEl }
-open = { Boolean(exportAnchorEl) }
-onClose = {() => setExportAnchorEl(null)}
-        >
-            <MenuItem onClick={handleExportPdf}>
-                Export as .PDF
-            </MenuItem>
-            <MenuItem onClick={handleExportWord}>
-                Export as .DOCX
-            </MenuItem>
-            <Divider />
-            <MenuItem onClick={() => { setExportAnchorEl(null); window.print(); }}>
-                Print Preview
-            </MenuItem>
-        </Menu >
+            {/* Export Menu */}
+            <Menu
+                anchorEl={exportAnchorEl}
+                open={Boolean(exportAnchorEl)}
+                onClose={() => setExportAnchorEl(null)}
+            >
+                <MenuItem onClick={handleExportPdf}>
+                    Export as .PDF
+                </MenuItem>
+                <MenuItem onClick={handleExportWord}>
+                    Export as .DOCX
+                </MenuItem>
+                <Divider />
+                <MenuItem onClick={() => { setExportAnchorEl(null); window.print(); }}>
+                    Print Preview
+                </MenuItem>
+            </Menu>
 
-    {/* Export Progress Snackbar */ }
-    < Snackbar open = { isExporting } anchorOrigin = {{ vertical: 'bottom', horizontal: 'center' }}>
-        <Alert icon={<CircularProgress size={20} />} severity="info" sx={{ width: '100%', alignItems: 'center' }}>
-            Generating document... Please wait.
-        </Alert>
-        </Snackbar >
+            {/* Export Progress Snackbar */}
+            <Snackbar open={isExporting} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
+                <Alert icon={<CircularProgress size={20} />} severity="info" sx={{ width: '100%', alignItems: 'center' }}>
+                    Generating document... Please wait.
+                </Alert>
+            </Snackbar>
         </>
     );
 };
