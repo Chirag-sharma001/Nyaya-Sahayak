@@ -15,6 +15,7 @@ import {
     SelectChangeEvent,
 } from '@mui/material';
 import ClearIcon from '@mui/icons-material/Clear';
+import { ContextualHelp } from '@shared/components/accessibility';
 
 // Mock list of existing user documents for the selector
 const MOCK_DOCUMENTS = [
@@ -67,9 +68,16 @@ export const TranslationInput: React.FC<TranslationInputProps> = ({
             <CardContent>
                 <Stack spacing={2}>
                     <Stack direction="row" spacing={2} alignItems="center">
-                        <Typography variant="h6" sx={{ flexGrow: 1 }}>
-                            Input Source
-                        </Typography>
+                        <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+                            <Typography variant="h6">
+                                Input Source
+                            </Typography>
+                            <ContextualHelp
+                                title="Translation Input"
+                                description="Choose between typing/pasting raw text manually, or selecting one of your pre-existing documents to translate its entire content."
+                                iconSize="small"
+                            />
+                        </Box>
                         <Button
                             variant={inputType === 'text' ? 'contained' : 'outlined'}
                             size="small"

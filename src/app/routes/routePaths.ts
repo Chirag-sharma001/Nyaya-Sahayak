@@ -13,5 +13,6 @@ export const ROUTE_PATHS = {
   legalResearchCase: '/legal-research/case/:caseId',
   draftGeneration: '/draft-generation',
   translation: '/translation',
-  contradictionAnalysisReport: '/analysis/report'
+  contradictionAnalysisReport: '/analysis/report',
+  help: '/help'
 } as const;

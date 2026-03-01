@@ -11,6 +11,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { useState, useEffect } from 'react';
 
+import { ContextualHelp } from '../../../shared/components/accessibility';
 import { MOCK_LEGAL_SUGGESTIONS } from '../data/mockSuggestions';
 
 interface SearchBarProps {
@@ -109,6 +110,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                                             <InputAdornment position="end">
                                                 <IconButton
                                                     size="small"
+                                                    aria-label="Clear search query"
                                                     onClick={() => {
                                                         onQueryChange('');
                                                         setOpen(false);
@@ -125,17 +127,23 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                         />
                     )}
                 />
-                <FormControlLabel
-                    control={
-                        <Switch
-                            checked={advancedEnabled}
-                            onChange={(e) => { onAdvancedToggle(e.target.checked); }}
-                            color="primary"
-                        />
-                    }
-                    label="Advanced Search"
-                    sx={{ whiteSpace: 'nowrap' }}
-                />
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <FormControlLabel
+                        control={
+                            <Switch
+                                checked={advancedEnabled}
+                                onChange={(e) => { onAdvancedToggle(e.target.checked); }}
+                                color="primary"
+                            />
+                        }
+                        label="Advanced Search"
+                        sx={{ whiteSpace: 'nowrap', mr: 0 }}
+                    />
+                    <ContextualHelp
+                        title="Advanced Search"
+                        description="Enable advanced search to use exact match phrases (with quotes), boolean operators (AND, OR, NOT), and proximity searches."
+                    />
+                </Box>
             </Box>
             <Typography variant="caption" color="text.secondary" sx={{ ml: 1, display: 'block' }}>
                 Try searching for a case name (e.g. "Kesavananda Bharati"), sections (e.g. "IPC 302", "BNS 103"), or topics.

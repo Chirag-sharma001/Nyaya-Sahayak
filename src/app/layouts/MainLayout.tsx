@@ -1,4 +1,3 @@
-
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import AutoAwesomeMotionIcon from '@mui/icons-material/AutoAwesomeMotion';
@@ -6,6 +5,7 @@ import GavelOutlinedIcon from '@mui/icons-material/GavelOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import TranslateOutlinedIcon from '@mui/icons-material/TranslateOutlined';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -15,7 +15,7 @@ import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link as RouterLink, Outlet, useNavigate } from 'react-router-dom';
 
 import { useThemeMode } from '@app/providers/ThemeProvider';
@@ -25,6 +25,8 @@ import { ROUTE_PATHS } from '@app/routes/routePaths';
 import { useAuth } from '@features/auth/hooks/useAuth';
 
 import { getErrorMessage } from '@shared/utils/error';
+import { SkipNav, KeyboardHelpModal } from '@shared/components/accessibility';
+import { useKeyboardShortcuts, Shortcut } from '@shared/hooks/useKeyboardShortcuts';
 
 interface NavItem {
   icon: JSX.Element;
@@ -41,7 +43,8 @@ const navItems: NavItem[] = [
   },
   { icon: <MenuBookOutlinedIcon />, label: 'Legal Research', path: ROUTE_PATHS.legalResearch },
   { icon: <GavelOutlinedIcon />, label: 'Draft Generation', path: ROUTE_PATHS.draftGeneration },
-  { icon: <TranslateOutlinedIcon />, label: 'Translation', path: ROUTE_PATHS.translation }
+  { icon: <TranslateOutlinedIcon />, label: 'Translation', path: ROUTE_PATHS.translation },
+  { icon: <HelpOutlineIcon />, label: 'Help Center', path: ROUTE_PATHS.help }
 ];
 
 export const MainLayout = (): JSX.Element => {
@@ -54,6 +57,22 @@ export const MainLayout = (): JSX.Element => {
     () => (mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'),
     [mode]
   );
+
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  const shortcuts: Array<Shortcut> = useMemo(() => [
+    { key: '?', shiftKey: true, description: 'Show keyboard shortcuts help', action: () => setHelpOpen(true) },
+    { key: 'd', altKey: true, description: 'Go to Documents', action: () => navigate(ROUTE_PATHS.documents) },
+    { key: 'a', altKey: true, description: 'Go to Contradictions', action: () => navigate(ROUTE_PATHS.contradictionAnalysis) },
+    { key: 'r', altKey: true, description: 'Go to Legal Research', action: () => navigate(ROUTE_PATHS.legalResearch) },
+    { key: 'g', altKey: true, description: 'Go to Draft Generation', action: () => navigate(ROUTE_PATHS.draftGeneration) },
+    { key: 't', altKey: true, description: 'Go to Translation', action: () => navigate(ROUTE_PATHS.translation) },
+    { key: 'h', altKey: true, description: 'Go to Help Center', action: () => navigate(ROUTE_PATHS.help) },
+    { key: 'l', altKey: true, description: 'Toggle Light/Dark Mode', action: toggleMode },
+    { key: 'p', altKey: true, description: 'Go to Profile', action: () => navigate(ROUTE_PATHS.profile) },
+  ], [navigate, toggleMode]);
+
+  useKeyboardShortcuts(shortcuts);
 
   const handleLogout = async (): Promise<void> => {
     try {
@@ -68,9 +87,7 @@ export const MainLayout = (): JSX.Element => {
 
   return (
     <Box sx={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
+      <SkipNav />
 
       <AppBar position="sticky" elevation={0} color="transparent" sx={{ backdropFilter: 'blur(8px)' }}>
         <Toolbar sx={{ gap: 2, py: 1 }}>
@@ -150,11 +167,17 @@ export const MainLayout = (): JSX.Element => {
         </Box>
       </AppBar>
 
-      <Box component="main" id="main-content" sx={{ flex: 1, py: 4 }}>
+      <Box component="main" id="main-content" role="main" sx={{ flex: 1, py: 4 }}>
         <Container maxWidth="xl">
           <Outlet />
         </Container>
       </Box>
+
+      <KeyboardHelpModal
+        open={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        shortcuts={shortcuts}
+      />
     </Box>
   );
 };

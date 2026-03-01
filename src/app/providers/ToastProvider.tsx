@@ -1,4 +1,3 @@
-
 import Alert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
@@ -72,6 +71,7 @@ export const ToastProvider = ({ children }: PropsWithChildren): JSX.Element => {
         open={Boolean(currentToast)}
       >
         <Alert
+          aria-live="polite"
           elevation={6}
           onClose={handleClose}
           severity={currentToast?.options.severity ?? 'info'}

@@ -5,8 +5,21 @@ import { App } from '@app/App';
 import { configureAmplify } from '@app/config/amplify';
 import { env } from '@app/config/env';
 import { AppProviders } from '@app/providers/AppProviders';
+import { GlobalErrorBoundary } from '@shared/components/error';
 
 import '@styles/global.css';
+
+// Register service worker for PWA offline support
+import { registerSW } from 'virtual:pwa-register';
+
+registerSW({
+  onNeedRefresh() {
+    console.log('New content available, please refresh.');
+  },
+  onOfflineReady() {
+    console.log('App is ready to work offline.');
+  },
+});
 
 const enableMocking = async (): Promise<void> => {
   if (!import.meta.env.DEV || !env.ENABLE_MSW) {
@@ -20,7 +33,7 @@ const enableMocking = async (): Promise<void> => {
     });
   } catch (error) {
     if (import.meta.env.DEV) {
-       
+
       console.warn('MSW failed to initialize. Run `npm run msw:init` if needed.', error);
     }
   }
@@ -37,9 +50,11 @@ const bootstrap = async (): Promise<void> => {
 
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-      <AppProviders>
-        <App />
-      </AppProviders>
+      <GlobalErrorBoundary>
+        <AppProviders>
+          <App />
+        </AppProviders>
+      </GlobalErrorBoundary>
     </React.StrictMode>
   );
 };

@@ -241,18 +241,18 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
                         <Box sx={{ p: 1, borderBottom: 1, borderColor: 'divider', bgcolor: 'background.paper', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <Stack direction="row" spacing={1}>
                                 <Tooltip title="Bold (**text**)">
-                                    <IconButton onClick={() => insertFormatting('**', '**')} size="small">
+                                    <IconButton aria-label="Format bold" onClick={() => insertFormatting('**', '**')} size="small">
                                         <FormatBoldIcon />
                                     </IconButton>
                                 </Tooltip>
                                 <Tooltip title="Italic (*text*)">
-                                    <IconButton onClick={() => insertFormatting('*', '*')} size="small">
+                                    <IconButton aria-label="Format italic" onClick={() => insertFormatting('*', '*')} size="small">
                                         <FormatItalicIcon />
                                     </IconButton>
                                 </Tooltip>
                                 <Divider orientation="vertical" flexItem />
                                 <Tooltip title="Heading (# Header)">
-                                    <IconButton onClick={() => insertFormatting('# ')} size="small">
+                                    <IconButton aria-label="Format heading" onClick={() => insertFormatting('# ')} size="small">
                                         <TitleIcon />
                                     </IconButton>
                                 </Tooltip>
@@ -262,6 +262,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
                                 <Tooltip title="Version History">
                                     <span>
                                         <IconButton
+                                            aria-label="View version history"
                                             color="primary"
                                             onClick={() => setHistoryDialogOpen(true)}
                                             disabled={versions.length === 0}

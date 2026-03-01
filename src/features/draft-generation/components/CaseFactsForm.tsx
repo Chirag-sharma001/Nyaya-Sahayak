@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { ContextualHelp } from '../../../shared/components/accessibility';
 import { caseFactsSchema } from '../schemas/caseFacts.schema';
 
 import type { CaseFactsFormValues } from '../schemas/caseFacts.schema';
@@ -68,9 +69,15 @@ export const CaseFactsForm: React.FC<CaseFactsFormProps> = ({ onSave, onSubmit, 
                 <CardContent>
                     <Grid container spacing={3}>
                         <Grid item xs={12} md={6}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
+                                <Typography variant="caption" color="text.secondary">Petitioner Name *</Typography>
+                                <ContextualHelp
+                                    title="Petitioner"
+                                    description="The person or entity filing the petition or initiating the lawsuit."
+                                />
+                            </Box>
                             <TextField
                                 {...register('petitionerName')}
-                                label="Petitioner Name"
                                 fullWidth
                                 required
                                 error={!!errors.petitionerName}
@@ -130,9 +137,15 @@ export const CaseFactsForm: React.FC<CaseFactsFormProps> = ({ onSave, onSubmit, 
                 <CardContent>
                     <Grid container spacing={3}>
                         <Grid item xs={12}>
-                            <Typography variant="subtitle2" gutterBottom>
-                                Facts Description
-                            </Typography>
+                            <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
+                                <Typography variant="subtitle2">
+                                    Facts Description
+                                </Typography>
+                                <ContextualHelp
+                                    title="Case Facts"
+                                    description="Provide a concise, chronological breakdown of the key facts leading up to this case. Be as detailed as necessary to support your prayer for relief."
+                                />
+                            </Box>
                             <TextField
                                 {...register('factsDescription')}
                                 fullWidth
@@ -140,14 +153,20 @@ export const CaseFactsForm: React.FC<CaseFactsFormProps> = ({ onSave, onSubmit, 
                                 rows={6}
                                 required
                                 error={!!errors.factsDescription}
-                                helperText={errors.factsDescription?.message || "Provide a detailed description of the facts of the case"}
+                                helperText={errors.factsDescription?.message}
                                 placeholder="Start typing the case facts here..."
                             />
                         </Grid>
                         <Grid item xs={12}>
-                            <Typography variant="subtitle2" gutterBottom>
-                                Relief Sought
-                            </Typography>
+                            <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
+                                <Typography variant="subtitle2">
+                                    Relief Sought
+                                </Typography>
+                                <ContextualHelp
+                                    title="Prayer / Relief"
+                                    description="Explicitly state what you are asking the court to grant in conclusion to the drafted document."
+                                />
+                            </Box>
                             <TextField
                                 {...register('reliefSought')}
                                 fullWidth
@@ -155,14 +174,13 @@ export const CaseFactsForm: React.FC<CaseFactsFormProps> = ({ onSave, onSubmit, 
                                 rows={3}
                                 required
                                 error={!!errors.reliefSought}
-                                helperText={errors.reliefSought?.message || "Specify the relief or prayer sought from the court"}
+                                helperText={errors.reliefSought?.message}
                                 placeholder="e.g., Grant interim bail to the applicant..."
                             />
                         </Grid>
                     </Grid>
                 </CardContent>
             </Card>
-
             <Stack direction="row" spacing={2} justifyContent="flex-end">
                 {onCancel && (
                     <Button variant="outlined" color="inherit" onClick={onCancel}>
@@ -192,7 +210,7 @@ export const CaseFactsForm: React.FC<CaseFactsFormProps> = ({ onSave, onSubmit, 
                     Draft saved successfully!
                 </Alert>
             </Snackbar>
-        </Box>
+        </Box >
     );
 };
 

@@ -10,6 +10,7 @@ import { ROUTE_PATHS } from '@app/routes/routePaths';
 import { Role } from '@features/auth/types/auth.types';
 
 import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
+import { FeatureErrorBoundary } from '@shared/components/error';
 
 const LoginPage = lazy(async () => import('@features/auth/pages/LoginPage'));
 const RegisterPage = lazy(async () => import('@features/auth/pages/RegisterPage'));
@@ -35,6 +36,7 @@ const DraftGenerationPage = lazy(
   async () => import('@features/draft-generation/pages/DraftGenerationPage')
 );
 const TranslationPage = lazy(async () => import('@features/translation/pages/TranslationPage'));
+const HelpCenterPage = lazy(async () => import('@features/help/pages/HelpCenterPage'));
 
 // Define types and initial mock data for the UI-level Document Simulation
 export interface SharedUser {
@@ -100,26 +102,44 @@ export const AppRouter = (): JSX.Element => {
 
             <Route
               path={ROUTE_PATHS.documents}
-              element={<DocumentManagementPage documents={documents} setDocuments={setDocuments} />}
+              element={
+                <FeatureErrorBoundary featureName="Document Management">
+                  <DocumentManagementPage documents={documents} setDocuments={setDocuments} />
+                </FeatureErrorBoundary>
+              }
             />
             <Route
               path={ROUTE_PATHS.documentDetail}
-              element={<DocumentDetailPage documents={documents} setDocuments={setDocuments} />}
+              element={
+                <FeatureErrorBoundary featureName="Document Details">
+                  <DocumentDetailPage documents={documents} setDocuments={setDocuments} />
+                </FeatureErrorBoundary>
+              }
             />
 
             <Route
               path={ROUTE_PATHS.contradictionAnalysis}
-              element={<ContradictionAnalysisPage documents={documents} />}
+              element={
+                <FeatureErrorBoundary featureName="Contradiction Analysis">
+                  <ContradictionAnalysisPage documents={documents} />
+                </FeatureErrorBoundary>
+              }
             />
             <Route
               path={ROUTE_PATHS.contradictionAnalysisReport}
-              element={<ContradictionAnalysisReportPage />}
+              element={
+                <FeatureErrorBoundary featureName="Analysis Report">
+                  <ContradictionAnalysisReportPage />
+                </FeatureErrorBoundary>
+              }
             />
             <Route
               path={ROUTE_PATHS.legalResearch}
               element={
                 <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
-                  <LegalResearchPage />
+                  <FeatureErrorBoundary featureName="Legal Research">
+                    <LegalResearchPage />
+                  </FeatureErrorBoundary>
                 </ProtectedRoute>
               }
             />
@@ -127,12 +147,36 @@ export const AppRouter = (): JSX.Element => {
               path={ROUTE_PATHS.legalResearchCase}
               element={
                 <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
-                  <LegalCaseDetailsPage />
+                  <FeatureErrorBoundary featureName="Case Details">
+                    <LegalCaseDetailsPage />
+                  </FeatureErrorBoundary>
                 </ProtectedRoute>
               }
             />
-            <Route path={ROUTE_PATHS.draftGeneration} element={<DraftGenerationPage />} />
-            <Route path={ROUTE_PATHS.translation} element={<TranslationPage />} />
+            <Route
+              path={ROUTE_PATHS.draftGeneration}
+              element={
+                <FeatureErrorBoundary featureName="Draft Generation">
+                  <DraftGenerationPage />
+                </FeatureErrorBoundary>
+              }
+            />
+            <Route
+              path={ROUTE_PATHS.translation}
+              element={
+                <FeatureErrorBoundary featureName="Translation">
+                  <TranslationPage />
+                </FeatureErrorBoundary>
+              }
+            />
+            <Route
+              path={ROUTE_PATHS.help}
+              element={
+                <FeatureErrorBoundary featureName="Help Center">
+                  <HelpCenterPage />
+                </FeatureErrorBoundary>
+              }
+            />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

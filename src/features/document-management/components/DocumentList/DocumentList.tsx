@@ -123,12 +123,12 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
             renderCell: (row: DocumentData) => (
                 <Stack direction="row" spacing={1} justifyContent="flex-end">
                     <Tooltip title="View Document">
-                        <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/documents/${row.documentId}`); }}>
+                        <IconButton aria-label="View document" size="small" onClick={(e) => { e.stopPropagation(); navigate(`/documents/${row.documentId}`); }}>
                             <VisibilityIcon fontSize="small" />
                         </IconButton>
                     </Tooltip>
                     <Tooltip title="Delete">
-                        <IconButton size="small" color="error" disabled={row.status === 'pendingDeletion'} onClick={(e) => { e.stopPropagation(); console.log('Delete', row.documentId); }}>
+                        <IconButton aria-label="Delete document" size="small" color="error" disabled={row.status === 'pendingDeletion'} onClick={(e) => { e.stopPropagation(); console.log('Delete', row.documentId); }}>
                             <DeleteIcon fontSize="small" />
                         </IconButton>
                     </Tooltip>

@@ -116,7 +116,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                         Citations ({citations.length})
                     </Typography>
                     <Tooltip title="Add New Citation">
-                        <IconButton onClick={() => handleOpenEdit()} color="primary" size="small">
+                        <IconButton aria-label="Add new citation" onClick={() => handleOpenEdit()} color="primary" size="small">
                             <AddIcon />
                         </IconButton>
                     </Tooltip>
@@ -167,6 +167,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                             </Typography>
                                         </Box>
                                         <IconButton
+                                            aria-label="Toggle citation details"
                                             size="small"
                                             onClick={() => handleToggleExpand(citation.id)}
                                             sx={{ transform: expandedId === citation.id ? 'rotate(180deg)' : 'none', transition: '0.2s' }}
