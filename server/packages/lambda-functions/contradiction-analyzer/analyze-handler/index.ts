@@ -15,7 +15,7 @@ export const handler = async (event: AnalyzeRequest, context: Context) => {
     // Mock contradiction detection for now
     const contradictions: Contradiction[] = [
       {
-        contradictionId: `${context.requestId}-1`,
+        contradictionId: `${context.awsRequestId}-1`,
         type: 'timestamp',
         severity: 'critical',
         statement1: {
@@ -37,7 +37,7 @@ export const handler = async (event: AnalyzeRequest, context: Context) => {
     ];
 
     const report: ContradictionReport = {
-      reportId: context.requestId,
+      reportId: context.awsRequestId,
       documentIds: event.documentIds,
       contradictions,
       generatedAt: new Date().toISOString(),

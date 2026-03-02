@@ -3,7 +3,7 @@ import { ExtractedText, PageContent, formatSuccessResponse, formatErrorResponse,
 
 export const handler = async (event: S3Event, context: Context) => {
   try {
-    logger.info('Processing document with Textract', { requestId: context.requestId });
+    logger.info('Processing document with Textract', { requestId: context.awsRequestId });
 
     const record = event.Records[0];
     const bucket = record.s3.bucket.name;
@@ -14,7 +14,7 @@ export const handler = async (event: S3Event, context: Context) => {
 
     // Mock extracted text for now
     const extractedText: ExtractedText = {
-      documentId: context.requestId,
+      documentId: context.awsRequestId,
       fullText: 'Mock extracted text content',
       pages: [
         {

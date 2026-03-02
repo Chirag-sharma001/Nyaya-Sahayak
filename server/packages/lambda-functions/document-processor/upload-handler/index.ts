@@ -3,7 +3,7 @@ import { DocumentMetadata, validateFileType, validateFileSize, formatSuccessResp
 
 export const handler = async (event: S3Event, context: Context) => {
   try {
-    logger.info('Processing document upload', { requestId: context.requestId });
+    logger.info('Processing document upload', { requestId: context.awsRequestId });
 
     const record = event.Records[0];
     const bucket = record.s3.bucket.name;
@@ -24,7 +24,7 @@ export const handler = async (event: S3Event, context: Context) => {
 
     // Generate document metadata
     const metadata: DocumentMetadata = {
-      documentId: context.requestId,
+      documentId: context.awsRequestId,
       fileName: key.split('/').pop() || key,
       fileType: key.endsWith('.pdf') ? 'pdf' : key.match(/\.(jpg|jpeg|png)$/i) ? 'image' : 'docx',
       fileSize: size,

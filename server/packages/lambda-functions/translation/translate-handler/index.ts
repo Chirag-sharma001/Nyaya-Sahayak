@@ -11,7 +11,7 @@ export const handler = async (event: TranslationRequest, context: Context) => {
     // TODO: Use AWS Translate with legal terminology after credits arrive
 
     const translatedDoc: TranslatedDocument = {
-      translationId: context.requestId,
+      translationId: context.awsRequestId,
       documentId: event.documentId,
       sourceLanguage: event.sourceLanguage,
       targetLanguage: event.targetLanguage,

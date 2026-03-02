@@ -1,0 +1,106 @@
+version: '3.8'
+
+services:
+  # LocalStack — emulates AWS services locally
+  localstack:
+    image: localstack/localstack:latest
+    container_name: nyaya-localstack
+    ports:
+      - '4566:4566'       # LocalStack Gateway (unified endpoint)
+      - '4510-4559:4510-4559' # External service ports range
+    environment:
+      - SERVICES=s3,dynamodb,lambda,apigateway,iam,sts,cloudwatch,logs
+      - DEBUG=0
+      - DATA_DIR=/tmp/localstack/data
+      - LAMBDA_EXECUTOR=docker-reuse
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - AWS_DEFAULT_REGION=ap-south-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - HOSTNAME_EXTERNAL=localhost
+      - PERSISTENCE=1
+    volumes:
+      - './localstack-data:/tmp/localstack'
+      - '/var/run/docker.sock:/var/run/docker.sock'
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:4566/_localstack/health']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - nyaya-test-net
+
+  # OpenSearch — local vector search engine (replaces AWS OpenSearch Serverless)
+  opensearch:
+    image: opensearchproject/opensearch:2.11.1
+    container_name: nyaya-opensearch
+    ports:
+      - '9200:9200'
+      - '9600:9600' # Performance Analyzer
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m'
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - 'opensearch-data:/usr/share/opensearch/data'
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9200/_cluster/health']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - nyaya-test-net
+
+  # OpenSearch Dashboards — optional UI for inspecting indexes
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.11.1
+    container_name: nyaya-opensearch-dashboards
+    ports:
+      - '5601:5601'
+    environment:
+      - OPENSEARCH_HOSTS=http://opensearch:9200
+      - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    networks:
+      - nyaya-test-net
+    profiles:
+      - ui # Only start with: docker-compose --profile ui up
+
+  # LocalStack Init — runs setup scripts after LocalStack is healthy
+  localstack-init:
+    image: amazon/aws-cli:latest
+    container_name: nyaya-localstack-init
+    depends_on:
+      localstack:
+        condition: service_healthy
+    environment:
+      - AWS_DEFAULT_REGION=ap-south-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+    volumes:
+      - './scripts/localstack-init:/scripts'
+    entrypoint: ['/bin/sh', '/scripts/init.sh']
+    networks:
+      - nyaya-test-net
+
+volumes:
+  opensearch-data:
+    driver: local
+
+networks:
+  nyaya-test-net:
+    driver: bridge

@@ -11,8 +11,13 @@
     "build": "tsc",
     "start": "node dist/app.js",
     "test": "jest",
+    "test:unit": "jest --config jest.config.js",
+    "test:integration": "dotenv -e .env.test -- jest --config jest.integration.config.js",
     "lint": "eslint . --ext .ts",
-    "format": "prettier --write \"**/*.{ts,json,md}\""
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "docker:up": "docker-compose up -d --wait",
+    "docker:down": "docker-compose down -v",
+    "docker:logs": "docker-compose logs -f"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -22,6 +27,11 @@
     "morgan": "^1.10.0"
   },
   "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/client-sqs": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "@types/aws-lambda": "^8.10.161",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
     "@types/jest": "^29.5.12",
@@ -29,12 +39,13 @@
     "@types/node": "^20.0.0",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
+    "dotenv-cli": "^7.0.0",
     "eslint": "^8.0.0",
-    "prettier": "^3.0.0",
+    "fast-check": "^3.0.0",
     "jest": "^29.0.0",
+    "prettier": "^3.0.0",
     "ts-jest": "^29.0.0",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.0.0",
-    "fast-check": "^3.0.0"
+    "typescript": "^5.0.0"
   }
 }

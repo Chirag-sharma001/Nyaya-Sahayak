@@ -10,7 +10,8 @@ export interface LogEntry {
   message: string;
   timestamp: string;
   context?: Record<string, any>;
-  error?: Error;
+  // we allow either a real Error object or a plain serializable shape
+  error?: Error | { message: string; stack?: string };
 }
 
 class Logger {

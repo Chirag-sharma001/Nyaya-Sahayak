@@ -8,7 +8,7 @@ export const handler = async (event: DraftRequest, context: Context) => {
     // TODO: Use Bedrock to generate draft with citations
 
     const draft: GeneratedDraft = {
-      draftId: context.requestId,
+      draftId: context.awsRequestId,
       documentType: event.documentType,
       content: 'Mock generated legal draft content',
       citations: ['AIR 2023 SC 1234'],
