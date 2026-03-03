@@ -1,29 +1,36 @@
 import * as cdk from 'aws-cdk-lib';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
+import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
-import * as s3n from 'aws-cdk-lib/aws-s3-notifications';
+import * as path from 'path';
 import { Construct } from 'constructs';
 
 interface ComputeStackProps extends cdk.StackProps {
   documentBucket: s3.Bucket;
   documentsTable: dynamodb.Table;
   usersTable: dynamodb.Table;
+  draftsTable: dynamodb.Table;
+  templatesTable: dynamodb.Table;
+  glossaryTable: dynamodb.Table;
 }
 
 export class ComputeStack extends cdk.Stack {
-  public readonly lambdaFunctions: { [key: string]: lambda.Function };
+  public readonly lambdaFunctions: { [key: string]: lambda.IFunction };
 
   constructor(scope: Construct, id: string, props: ComputeStackProps) {
     super(scope, id, props);
 
     this.lambdaFunctions = {};
 
+    const depsLockFilePath = path.join(__dirname, '../../../package-lock.json');
+
     // Upload Handler
-    const uploadHandler = new lambda.Function(this, 'UploadHandler', {
+    const uploadHandler = new NodejsFunction(this, 'UploadHandler', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('../../lambda-functions/document-processor/upload-handler'),
+      entry: path.join(__dirname, '../../lambda-functions/document-processor/upload-handler/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
       environment: {
         DOCUMENTS_TABLE: props.documentsTable.tableName,
         DOCUMENT_BUCKET: props.documentBucket.bucketName,
@@ -34,18 +41,15 @@ export class ComputeStack extends cdk.Stack {
 
     props.documentBucket.grantReadWrite(uploadHandler);
     props.documentsTable.grantReadWriteData(uploadHandler);
-    props.documentBucket.addEventNotification(
-      s3.EventType.OBJECT_CREATED,
-      new s3n.LambdaDestination(uploadHandler)
-    );
 
     this.lambdaFunctions['uploadHandler'] = uploadHandler;
 
     // Textract Processor
-    const textractProcessor = new lambda.Function(this, 'TextractProcessor', {
+    const textractProcessor = new NodejsFunction(this, 'TextractProcessor', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('../../lambda-functions/document-processor/textract-processor'),
+      entry: path.join(__dirname, '../../lambda-functions/document-processor/textract-processor/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
       timeout: cdk.Duration.minutes(5),
       memorySize: 1024,
     });
@@ -54,32 +58,40 @@ export class ComputeStack extends cdk.Stack {
     this.lambdaFunctions['textractProcessor'] = textractProcessor;
 
     // Contradiction Analyzer
-    const contradictionAnalyzer = new lambda.Function(this, 'ContradictionAnalyzer', {
+    const contradictionAnalyzer = new NodejsFunction(this, 'ContradictionAnalyzer', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('../../lambda-functions/contradiction-analyzer/analyze-handler'),
+      entry: path.join(__dirname, '../../lambda-functions/contradiction-analyzer/analyze-handler/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
       timeout: cdk.Duration.minutes(5),
       memorySize: 2048,
     });
 
     this.lambdaFunctions['contradictionAnalyzer'] = contradictionAnalyzer;
 
-    // Legal Research Handler
+    // Legal Research Handler (Python)
     const legalResearchHandler = new lambda.Function(this, 'LegalResearchHandler', {
-      runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('../../lambda-functions/legal-research/search-handler'),
-      timeout: cdk.Duration.seconds(30),
-      memorySize: 1024,
+      runtime: lambda.Runtime.PYTHON_3_10,
+      code: lambda.Code.fromAsset(path.join(__dirname, '../../lambda-functions/legal-research/search-handler')),
+      handler: 'lambda_function.lambda_handler',
+      timeout: cdk.Duration.minutes(2),
+      memorySize: 2048,
+      environment: {
+        KNOWLEDGE_BASE_ID: process.env.KNOWLEDGE_BASE_ID || '',
+        OPENSEARCH_COLLECTION_ARN: process.env.OPENSEARCH_COLLECTION_ARN || '',
+        OPENSEARCH_VECTOR_INDEX: process.env.OPENSEARCH_VECTOR_INDEX || 'nyaya-legal-index',
+        LEGAL_BUCKET_NAME: process.env.LEGAL_BUCKET_NAME || 'nyaya-legal-kb',
+      },
     });
 
     this.lambdaFunctions['legalResearchHandler'] = legalResearchHandler;
 
     // Draft Generator
-    const draftGenerator = new lambda.Function(this, 'DraftGenerator', {
+    const draftGenerator = new NodejsFunction(this, 'DraftGenerator', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('../../lambda-functions/draft-generator/draft-handler'),
+      entry: path.join(__dirname, '../../lambda-functions/draft-generator/draft-handler/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
       timeout: cdk.Duration.minutes(3),
       memorySize: 2048,
     });
@@ -87,14 +99,81 @@ export class ComputeStack extends cdk.Stack {
     this.lambdaFunctions['draftGenerator'] = draftGenerator;
 
     // Translation Handler
-    const translationHandler = new lambda.Function(this, 'TranslationHandler', {
+    const translationHandler = new NodejsFunction(this, 'TranslationHandler', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('../../lambda-functions/translation/translate-handler'),
+      entry: path.join(__dirname, '../../lambda-functions/translation/translate-handler/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
       timeout: cdk.Duration.minutes(2),
       memorySize: 1024,
     });
 
     this.lambdaFunctions['translationHandler'] = translationHandler;
+
+    // Draft Storage Handler
+    const draftStorageHandler = new NodejsFunction(this, 'DraftStorageHandler', {
+      runtime: lambda.Runtime.NODEJS_18_X,
+      entry: path.join(__dirname, '../../lambda-functions/draft-generator/draft-storage/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
+      environment: {
+        DRAFTS_TABLE: props.draftsTable.tableName,
+        DRAFTS_BUCKET: props.documentBucket.bucketName,
+      },
+      timeout: cdk.Duration.minutes(2),
+      memorySize: 512,
+    });
+
+    props.documentBucket.grantReadWrite(draftStorageHandler);
+    props.draftsTable.grantReadWriteData(draftStorageHandler);
+    this.lambdaFunctions['draftStorageHandler'] = draftStorageHandler;
+
+    // Template Manager Handler
+    const templateManagerHandler = new NodejsFunction(this, 'TemplateManagerHandler', {
+      runtime: lambda.Runtime.NODEJS_18_X,
+      entry: path.join(__dirname, '../../lambda-functions/draft-generator/template-manager/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
+      environment: {
+        TEMPLATES_TABLE: props.templatesTable.tableName,
+      },
+      timeout: cdk.Duration.minutes(1),
+      memorySize: 256,
+    });
+
+    props.templatesTable.grantReadData(templateManagerHandler);
+    this.lambdaFunctions['templateManagerHandler'] = templateManagerHandler;
+
+    // Glossary Manager Handler
+    const glossaryManagerHandler = new NodejsFunction(this, 'GlossaryManagerHandler', {
+      runtime: lambda.Runtime.NODEJS_18_X,
+      entry: path.join(__dirname, '../../lambda-functions/translation/glossary-manager/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
+      environment: {
+        GLOSSARY_TABLE: props.glossaryTable.tableName,
+      },
+      timeout: cdk.Duration.minutes(1),
+      memorySize: 256,
+    });
+
+    props.glossaryTable.grantReadData(glossaryManagerHandler);
+    this.lambdaFunctions['glossaryManagerHandler'] = glossaryManagerHandler;
+
+    // OpenSearch Indexer Handler
+    const opensearchIndexerHandler = new NodejsFunction(this, 'OpenSearchIndexerHandler', {
+      runtime: lambda.Runtime.NODEJS_18_X,
+      entry: path.join(__dirname, '../../lambda-functions/document-processor/opensearch-indexer/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
+      environment: {
+        DOCUMENTS_TABLE: props.documentsTable.tableName,
+      },
+      timeout: cdk.Duration.minutes(5),
+      memorySize: 512,
+    });
+
+    props.documentsTable.grantReadWriteData(opensearchIndexerHandler);
+    this.lambdaFunctions['opensearchIndexerHandler'] = opensearchIndexerHandler;
   }
 }

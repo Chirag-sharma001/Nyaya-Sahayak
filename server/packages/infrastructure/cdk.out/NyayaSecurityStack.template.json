@@ -1,0 +1,444 @@
+{
+ "Resources": {
+  "NyayaVPC773BDD52": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/Resource"
+   }
+  },
+  "NyayaVPCPublicSubnet1Subnet3171CF57": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet1/Subnet"
+   }
+  },
+  "NyayaVPCPublicSubnet1RouteTableD1A0820E": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet1/RouteTable"
+   }
+  },
+  "NyayaVPCPublicSubnet1RouteTableAssociation4F4A4A0D": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "NyayaVPCPublicSubnet1RouteTableD1A0820E"
+    },
+    "SubnetId": {
+     "Ref": "NyayaVPCPublicSubnet1Subnet3171CF57"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "NyayaVPCPublicSubnet1DefaultRoute88EDFA35": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "NyayaVPCIGW4E14C4DB"
+    },
+    "RouteTableId": {
+     "Ref": "NyayaVPCPublicSubnet1RouteTableD1A0820E"
+    }
+   },
+   "DependsOn": [
+    "NyayaVPCVPCGW097F5B4A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "NyayaVPCPublicSubnet1EIP82C7838B": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet1/EIP"
+   }
+  },
+  "NyayaVPCPublicSubnet1NATGateway1E73335B": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "NyayaVPCPublicSubnet1EIP82C7838B",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "NyayaVPCPublicSubnet1Subnet3171CF57"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "NyayaVPCPublicSubnet1DefaultRoute88EDFA35",
+    "NyayaVPCPublicSubnet1RouteTableAssociation4F4A4A0D"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet1/NATGateway"
+   }
+  },
+  "NyayaVPCPublicSubnet2SubnetF792FF0B": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet2/Subnet"
+   }
+  },
+  "NyayaVPCPublicSubnet2RouteTable2B581439": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet2/RouteTable"
+   }
+  },
+  "NyayaVPCPublicSubnet2RouteTableAssociation97C11CB4": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "NyayaVPCPublicSubnet2RouteTable2B581439"
+    },
+    "SubnetId": {
+     "Ref": "NyayaVPCPublicSubnet2SubnetF792FF0B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "NyayaVPCPublicSubnet2DefaultRouteA9C413B9": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "NyayaVPCIGW4E14C4DB"
+    },
+    "RouteTableId": {
+     "Ref": "NyayaVPCPublicSubnet2RouteTable2B581439"
+    }
+   },
+   "DependsOn": [
+    "NyayaVPCVPCGW097F5B4A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "NyayaVPCPrivateSubnet1Subnet937CA79E": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet1/Subnet"
+   }
+  },
+  "NyayaVPCPrivateSubnet1RouteTableA9FC4746": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet1/RouteTable"
+   }
+  },
+  "NyayaVPCPrivateSubnet1RouteTableAssociation88035C9C": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "NyayaVPCPrivateSubnet1RouteTableA9FC4746"
+    },
+    "SubnetId": {
+     "Ref": "NyayaVPCPrivateSubnet1Subnet937CA79E"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "NyayaVPCPrivateSubnet1DefaultRouteBBFF3997": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "NyayaVPCPublicSubnet1NATGateway1E73335B"
+    },
+    "RouteTableId": {
+     "Ref": "NyayaVPCPrivateSubnet1RouteTableA9FC4746"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "NyayaVPCPrivateSubnet2SubnetCD6709F2": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet2/Subnet"
+   }
+  },
+  "NyayaVPCPrivateSubnet2RouteTable939E348F": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet2/RouteTable"
+   }
+  },
+  "NyayaVPCPrivateSubnet2RouteTableAssociation3A444CEA": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "NyayaVPCPrivateSubnet2RouteTable939E348F"
+    },
+    "SubnetId": {
+     "Ref": "NyayaVPCPrivateSubnet2SubnetCD6709F2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "NyayaVPCPrivateSubnet2DefaultRouteFDE9C0BF": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "NyayaVPCPublicSubnet1NATGateway1E73335B"
+    },
+    "RouteTableId": {
+     "Ref": "NyayaVPCPrivateSubnet2RouteTable939E348F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "NyayaVPCIGW4E14C4DB": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "NyayaSecurityStack/NyayaVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/IGW"
+   }
+  },
+  "NyayaVPCVPCGW097F5B4A": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "NyayaVPCIGW4E14C4DB"
+    },
+    "VpcId": {
+     "Ref": "NyayaVPC773BDD52"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/NyayaVPC/VPCGW"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/0WOzQqDMBCEn8V7TGtoH0CkFC+taPFa1ril8ScRs1GK+O7FWvQ0Mx/DMIKLU8CPHozWl2XtN6rgU0YgawajfaIUfMo7yaKXzpOIJa5olMxcoZEWtrvUOMIHFA3ufGehtUYqIGX0Vl7MJU4WuQFdgXCED0t6NQDhPhxrwl7jVlif/FNIBPLdoqaZpWiN6+Vv9+6oczQzbUrklT0M4swFD7zKKuX3TpNqkaerfgFHdpYlAwEAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaSecurityStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "VpcId": {
+   "Value": {
+    "Ref": "NyayaVPC773BDD52"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

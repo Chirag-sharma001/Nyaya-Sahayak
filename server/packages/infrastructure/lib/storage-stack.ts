@@ -9,6 +9,9 @@ export class StorageStack extends cdk.Stack {
   public readonly documentsTable: dynamodb.Table;
   public readonly usersTable: dynamodb.Table;
   public readonly queryHistoryTable: dynamodb.Table;
+  public readonly draftsTable: dynamodb.Table;
+  public readonly templatesTable: dynamodb.Table;
+  public readonly glossaryTable: dynamodb.Table;
 
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
@@ -60,6 +63,44 @@ export class StorageStack extends cdk.Stack {
       partitionKey: { name: 'queryId', type: dynamodb.AttributeType.STRING },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
       timeToLiveAttribute: 'expiresAt',
+    });
+
+    // Drafts Table
+    this.draftsTable = new dynamodb.Table(this, 'DraftsTable', {
+      partitionKey: { name: 'draftId', type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      encryption: dynamodb.TableEncryption.CUSTOMER_MANAGED,
+      encryptionKey,
+      pointInTimeRecovery: true,
+    });
+
+    this.draftsTable.addGlobalSecondaryIndex({
+      indexName: 'DocumentTypeIndex',
+      partitionKey: { name: 'documentType', type: dynamodb.AttributeType.STRING },
+      sortKey: { name: 'generatedAt', type: dynamodb.AttributeType.STRING },
+    });
+
+    // Templates Table
+    this.templatesTable = new dynamodb.Table(this, 'TemplatesTable', {
+      partitionKey: { name: 'documentType', type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      encryption: dynamodb.TableEncryption.CUSTOMER_MANAGED,
+      encryptionKey,
+    });
+
+    // Glossary Table
+    this.glossaryTable = new dynamodb.Table(this, 'GlossaryTable', {
+      partitionKey: { name: 'sourceLanguage', type: dynamodb.AttributeType.STRING },
+      sortKey: { name: 'targetLanguage', type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      encryption: dynamodb.TableEncryption.CUSTOMER_MANAGED,
+      encryptionKey,
+    });
+
+    this.glossaryTable.addGlobalSecondaryIndex({
+      indexName: 'LanguageIndex',
+      partitionKey: { name: 'sourceLanguage', type: dynamodb.AttributeType.STRING },
+      sortKey: { name: 'targetLanguage', type: dynamodb.AttributeType.STRING },
     });
   }
 }

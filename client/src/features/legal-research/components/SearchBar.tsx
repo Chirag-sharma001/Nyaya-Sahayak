@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 import React, { useState, useEffect } from 'react';
 
 import { ContextualHelp } from '../../../shared/components/accessibility';
-import { MOCK_LEGAL_SUGGESTIONS } from '../data/mockSuggestions';
+// Remove mock suggestions import - will use real API suggestions when available
 
 interface SearchBarProps {
     query: string;
@@ -40,7 +40,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     // Derive options based on whether we have input
     const options: SearchOption[] = query.trim() === ''
         ? recentSearches.map(r => ({ label: r, type: 'recent' as const }))
-        : MOCK_LEGAL_SUGGESTIONS.map(s => ({ label: s, type: 'suggestion' as const }));
+        : []; // Remove mock suggestions - will implement real suggestions later
 
     const handleSearchSubmit = (searchQuery: string) => {
         const trimmed = searchQuery.trim();

@@ -5,7 +5,7 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { Construct } from 'constructs';
 
 interface ApiStackProps extends cdk.StackProps {
-  lambdaFunctions: { [key: string]: lambda.Function };
+  lambdaFunctions: { [key: string]: lambda.IFunction };
 }
 
 export class ApiStack extends cdk.Stack {

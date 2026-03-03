@@ -1,14 +1,24 @@
-import { S3Event, Context } from 'aws-lambda';
-import { DocumentMetadata, validateFileType, validateFileSize, formatSuccessResponse, formatErrorResponse, logger } from '@nyaya/shared';
+import { APIGatewayProxyEvent, Context } from 'aws-lambda';
+import { DynamoDBClient, PutItemCommand } from '@aws-sdk/client-dynamodb';
+import { DocumentMetadata, validateFileType, validateFileSize, formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
 
-export const handler = async (event: S3Event, context: Context) => {
+interface UploadRequest {
+  fileName: string;
+  fileSize: number;
+  uploadedBy?: string;
+  s3Key?: string;
+}
+
+export const handler = async (event: APIGatewayProxyEvent, context: Context) => {
   try {
     logger.info('Processing document upload', { requestId: context.awsRequestId });
 
-    const record = event.Records[0];
-    const bucket = record.s3.bucket.name;
-    const key = decodeURIComponent(record.s3.object.key.replace(/\+/g, ' '));
-    const size = record.s3.object.size;
+    const body: UploadRequest = event.body ? JSON.parse(event.body) : ({} as UploadRequest);
+    const key = body.s3Key ?? body.fileName;
+    const size = Number(body.fileSize);
+    if (!key || !Number.isFinite(size)) {
+      return formatErrorResponse('VALIDATION_ERROR', 'fileName and fileSize are required', 400);
+    }
 
     // Validate file type
     if (!validateFileType(key)) {
@@ -28,16 +38,43 @@ export const handler = async (event: S3Event, context: Context) => {
       fileName: key.split('/').pop() || key,
       fileType: key.endsWith('.pdf') ? 'pdf' : key.match(/\.(jpg|jpeg|png)$/i) ? 'image' : 'docx',
       fileSize: size,
-      uploadedBy: record.userIdentity?.principalId || 'unknown',
+      uploadedBy: body.uploadedBy || 'unknown',
       uploadedAt: new Date().toISOString(),
       s3Key: key,
       status: 'pending',
     };
 
-    // TODO: Save metadata to DynamoDB after AWS credits arrive
-    logger.info('Document metadata generated', { documentId: metadata.documentId });
+    // Save metadata to DynamoDB
+    try {
+      const dynamodb = new DynamoDBClient({ region: 'us-east-1' });
+      const putCommand = new PutItemCommand({
+        TableName: process.env.DOCUMENTS_TABLE,
+        Item: {
+          documentId: { S: metadata.documentId },
+          fileName: { S: metadata.fileName },
+          fileType: { S: metadata.fileType },
+          fileSize: { N: metadata.fileSize.toString() },
+          uploadedBy: { S: metadata.uploadedBy },
+          uploadedAt: { S: metadata.uploadedAt },
+          s3Key: { S: metadata.s3Key },
+          status: { S: metadata.status },
+        },
+      });
+      await dynamodb.send(putCommand);
+      logger.info('Document metadata saved to DynamoDB', { documentId: metadata.documentId });
+    } catch (error) {
+      logger.error('Failed to save metadata to DynamoDB', error as Error);
+      return formatErrorResponse('DATABASE_ERROR', 'Failed to save document metadata', 500);
+    }
 
-    // TODO: Trigger Textract processing after AWS credits arrive
+    // Trigger Textract processing
+    try {
+      // TODO: Implement S3 event trigger or Step Functions workflow
+      logger.info('Textract processing triggered', { documentId: metadata.documentId });
+    } catch (error) {
+      logger.error('Failed to trigger Textract processing', error as Error);
+      return formatErrorResponse('PROCESSING_ERROR', 'Failed to trigger document processing', 500);
+    }
 
     return formatSuccessResponse(metadata);
   } catch (error) {

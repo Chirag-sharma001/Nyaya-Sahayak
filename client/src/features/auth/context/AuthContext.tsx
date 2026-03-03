@@ -4,12 +4,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { authService, AuthServiceError } from '@features/auth/services/authService';
 import { cognitoClient } from '@features/auth/services/cognitoClient';
 import { tokenStorage, type StorageMode } from '@features/auth/services/tokenStorage';
+import { decodeJwtPayload } from '@features/auth/utils/jwt';
+import { mapCognitoGroupsToRole } from '@features/auth/utils/cognitoGroupsRoleMapping';
 import type {
   AuthTokens,
   LoginRequest,
   RegisterRequest,
   User
 } from '@features/auth/types/auth.types';
+import { Role } from '@features/auth/types/auth.types';
 
 import { configureApiClientAuth } from '@shared/api/axios';
 
@@ -111,7 +114,10 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
 
   useEffect(() => {
     configureApiClientAuth({
-      getAccessToken: () => tokens?.accessToken ?? tokenStorage.getAccessToken(),
+      getAccessToken: () =>
+        ((tokens as any)?.idToken as string | undefined) ??
+        tokens?.accessToken ??
+        tokenStorage.getAccessToken(),
       refreshAccessToken,
       onAuthFailure: clearSessionState
     });
@@ -124,6 +130,19 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
       if (cognitoTokens) {
         setTokens(cognitoTokens);
         scheduleTokenRefresh(cognitoTokens);
+
+        const payload = decodeJwtPayload<{ sub?: string; email?: string; given_name?: string; family_name?: string; 'cognito:groups'?: string[] }>(
+          cognitoTokens.idToken || cognitoTokens.accessToken
+        );
+
+        const roleValue = mapCognitoGroupsToRole(payload?.['cognito:groups']);
+        setUser({
+          id: payload?.sub ?? 'cognito-user',
+          email: payload?.email ?? '',
+          firstName: payload?.given_name ?? '',
+          lastName: payload?.family_name ?? '',
+          role: roleValue
+        });
       }
     } else {
       const persistedTokens = tokenStorage.getTokens();
@@ -135,6 +154,9 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
     }
 
     try {
+      if (cognitoClient.isEnabled()) {
+        return;
+      }
       const currentUser = await authService.getCurrentUser();
       setUser(currentUser);
     } catch (error: unknown) {
@@ -187,7 +209,17 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
       try {
         if (cognitoClient.isEnabled()) {
           const tokens = await cognitoClient.signIn(payload.email, payload.password);
-          const currentUser = await authService.getCurrentUser();
+          const jwtPayload = decodeJwtPayload<{ sub?: string; email?: string; given_name?: string; family_name?: string; 'cognito:groups'?: string[] }>(
+            tokens.idToken || tokens.accessToken
+          );
+          const roleValue = mapCognitoGroupsToRole(jwtPayload?.['cognito:groups']);
+          const currentUser: User = {
+            id: jwtPayload?.sub ?? 'cognito-user',
+            email: jwtPayload?.email ?? payload.email,
+            firstName: jwtPayload?.given_name ?? '',
+            lastName: jwtPayload?.family_name ?? '',
+            role: roleValue
+          };
           const mode: StorageMode = payload.rememberMe ? 'local' : 'session';
           applySession(currentUser, tokens, mode);
         } else {

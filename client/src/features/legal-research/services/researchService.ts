@@ -42,6 +42,39 @@ const normalizeResearchError = (error: unknown): ResearchServiceError => {
 
 const unwrap = <T>(response: ApiResponse<T>): T => response.data;
 
+// Define the search types locally since they're not in shared API types
+export interface SearchQuery {
+  query: string;
+  filters?: {
+    courts?: string[];
+    dateRange?: {
+      from: string;
+      to: string;
+    };
+    sections?: string[];
+    acts?: string[];
+  };
+  limit?: number;
+  offset?: number;
+}
+
+export interface SearchResult {
+  results: LegalDocument[];
+  total: number;
+  query: string;
+}
+
+export interface LegalDocument {
+  documentId: string;
+  title: string;
+  citation: string;
+  court: string;
+  date: string;
+  summary: string;
+  relevanceScore: number;
+  sections?: string[];
+}
+
 export const researchService = {
   list: async (query: ResearchListQuery = {}): Promise<PaginatedResponse<Research>> => {
     try {
@@ -70,14 +103,14 @@ export const researchService = {
     }
   },
 
-  run: async (payload: ResearchRequest): Promise<Research> => {
+  run: async (payload: SearchQuery): Promise<SearchResult> => {
     try {
-      const response = await apiClient.post<ApiResponse<{ research: Research }>>(
-        RESEARCH_ENDPOINTS.base,
+      const response = await apiClient.post<ApiResponse<SearchResult>>(
+        `${RESEARCH_ENDPOINTS.base}/search`,
         payload
       );
 
-      return unwrap(response.data).research;
+      return unwrap(response.data);
     } catch (error: unknown) {
       throw normalizeResearchError(error);
     }

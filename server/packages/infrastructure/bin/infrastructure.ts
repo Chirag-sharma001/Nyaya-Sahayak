@@ -23,6 +23,9 @@ const computeStack = new ComputeStack(app, 'NyayaComputeStack', {
   documentBucket: storageStack.documentBucket,
   documentsTable: storageStack.documentsTable,
   usersTable: storageStack.usersTable,
+  draftsTable: storageStack.draftsTable,
+  templatesTable: storageStack.templatesTable,
+  glossaryTable: storageStack.glossaryTable,
 });
 const apiStack = new ApiStack(app, 'NyayaAPIStack', {
   env,

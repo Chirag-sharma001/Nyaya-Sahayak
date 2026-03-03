@@ -1,20 +1,21 @@
-import { Context } from 'aws-lambda';
-import { TranslationRequest, TranslatedDocument, formatSuccessResponse, formatErrorResponse, logger } from '@nyaya/shared';
+import { APIGatewayProxyEvent, Context } from 'aws-lambda';
+import { TranslationRequest, TranslatedDocument, formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
 
-export const handler = async (event: TranslationRequest, context: Context) => {
+export const handler = async (event: APIGatewayProxyEvent, context: Context) => {
   try {
+    const body: TranslationRequest = event.body ? JSON.parse(event.body) : ({} as TranslationRequest);
     logger.info('Translating document', { 
-      documentId: event.documentId, 
-      targetLanguage: event.targetLanguage 
+      documentId: body.documentId, 
+      targetLanguage: body.targetLanguage 
     });
 
     // TODO: Use AWS Translate with legal terminology after credits arrive
 
     const translatedDoc: TranslatedDocument = {
       translationId: context.awsRequestId,
-      documentId: event.documentId,
-      sourceLanguage: event.sourceLanguage,
-      targetLanguage: event.targetLanguage,
+      documentId: body.documentId,
+      sourceLanguage: body.sourceLanguage ?? 'en',
+      targetLanguage: body.targetLanguage,
       translatedText: 'Mock translated text',
       translatedAt: new Date().toISOString(),
       glossaryTerms: [],

@@ -12,9 +12,10 @@ import { AdvancedFilters } from '../components/AdvancedFilters';
 import { ExportResultsPanel } from '../components/ExportResultsPanel';
 import { ResultsList } from '../components/ResultsList';
 import { SearchBar } from '../components/SearchBar';
-import { MOCK_LEGAL_CASES } from '../data/mockCases';
 
 import type { AdvancedSearchFilters, LegalCase } from '../types';
+import { researchService } from '../services/researchService';
+import type { SearchQuery } from '../services/researchService';
 
 const initialFilters: AdvancedSearchFilters = {
   court: 'All Courts',
@@ -33,6 +34,7 @@ const LegalResearchPage = (): JSX.Element => {
   const [page, setPage] = useState(1);
   const [selectedResults, setSelectedResults] = useState<string[]>([]);
   const [isExporting, setIsExporting] = useState(false);
+  const [results, setResults] = useState<LegalCase[]>([]);
   const ITEMS_PER_PAGE = 5;
 
   // Reset to first page whenever search criteria or filters change
@@ -43,54 +45,8 @@ const LegalResearchPage = (): JSX.Element => {
 
   const filteredResults = useMemo(() => {
     if (!hasSearched) return [];
-
-    let results = [...MOCK_LEGAL_CASES];
-
-    // 1. Query match
-    if (activeQuery.trim()) {
-      const q = activeQuery.toLowerCase();
-      results = results.filter(c =>
-        c.caseName.toLowerCase().includes(q) ||
-        c.summary.toLowerCase().includes(q) ||
-        c.fullText.toLowerCase().includes(q)
-      );
-    }
-
-    // 2. Court filter
-    if (filters.court && filters.court !== 'All Courts') {
-      results = results.filter(c => c.court === filters.court);
-    }
-
-    // 3. Date range filter
-    if (filters.dateRange.from) {
-      const fromDate = new Date(filters.dateRange.from).getTime();
-      results = results.filter(c => new Date(c.date).getTime() >= fromDate);
-    }
-    if (filters.dateRange.to) {
-      const toDate = new Date(filters.dateRange.to).getTime();
-      results = results.filter(c => new Date(c.date).getTime() <= toDate);
-    }
-
-    // 4. Sections filter (any intersection)
-    if (filters.sections.length > 0) {
-      results = results.filter(c =>
-        c.sections.some(sec => filters.sections.includes(sec))
-      );
-    }
-
-    // 5. Case type filter (exact match if multiple selected, matches if included)
-    if (filters.caseTypes.length > 0) {
-      results = results.filter(c => filters.caseTypes.includes(c.caseType));
-    }
-
-    // 6. Relevance Threshold
-    results = results.filter(c => c.relevanceScore >= filters.relevanceThreshold);
-
-    // Default sort: Relevance score descending
-    results.sort((a, b) => b.relevanceScore - a.relevanceScore);
-
     return results;
-  }, [hasSearched, activeQuery, filters]);
+  }, [hasSearched, results]);
 
   const totalPages = Math.ceil(filteredResults.length / ITEMS_PER_PAGE);
   const paginatedResults = filteredResults.slice(
@@ -103,6 +59,45 @@ const LegalResearchPage = (): JSX.Element => {
       setHasSearched(true);
       setActiveQuery(query);
       setPage(1); // Reset to first page on new search
+
+      void (async () => {
+        try {
+          const searchQuery: SearchQuery = {
+            query,
+            filters: {
+              courts: filters.court !== 'All Courts' ? [filters.court] : undefined,
+              dateRange: filters.dateRange.from && filters.dateRange.to ? {
+                from: filters.dateRange.from,
+                to: filters.dateRange.to
+              } : undefined,
+              sections: filters.sections.length > 0 ? filters.sections : undefined,
+              acts: filters.caseTypes.length > 0 ? filters.caseTypes : undefined
+            },
+            limit: 50,
+            offset: 0
+          };
+
+          const response = await researchService.run(searchQuery);
+
+          const mapped: LegalCase[] = response.results.map((d) => ({
+            id: String(d.documentId ?? crypto.randomUUID()),
+            caseName: String(d.title ?? 'Untitled'),
+            court: String(d.court ?? 'Unknown Court'),
+            date: String(d.date ?? new Date().toISOString().slice(0, 10)),
+            citation: String(d.citation ?? ''),
+            sections: Array.isArray(d.sections) ? d.sections.map(String) : [],
+            caseType: 'Criminal',
+            relevanceScore: Math.round(Number(d.relevanceScore ?? 0.5) * 100),
+            summary: String(d.summary ?? ''),
+            fullText: String(d.summary ?? '')
+          }));
+
+          setResults(mapped);
+        } catch (error) {
+          console.error('Research search failed:', error);
+          setResults([]);
+        }
+      })();
     }
   };
 
@@ -126,8 +121,8 @@ const LegalResearchPage = (): JSX.Element => {
   };
 
   const selectedCaseObjects = useMemo(() => {
-    return MOCK_LEGAL_CASES.filter(c => selectedResults.includes(c.id));
-  }, [selectedResults]);
+    return results.filter(c => selectedResults.includes(c.id));
+  }, [results, selectedResults]);
 
   return (
     <Stack spacing={2}>

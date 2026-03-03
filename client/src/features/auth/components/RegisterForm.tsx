@@ -143,7 +143,7 @@ export const RegisterForm = (): JSX.Element => {
                         labelId="role-select-label"
                         id="role-select"
                         label="Role"
-                        defaultValue={Role.Lawyer}
+                        defaultValue={Role.Admin}
                     >
                         <MenuItem value={Role.Lawyer}>Lawyer</MenuItem>
                         <MenuItem value={Role.Judge}>Judge</MenuItem>

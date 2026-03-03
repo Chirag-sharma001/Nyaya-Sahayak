@@ -1,13 +1,11 @@
-import { Context } from 'aws-lambda';
-import { ContradictionReport, Contradiction, formatSuccessResponse, formatErrorResponse, logger } from '@nyaya/shared';
+import { APIGatewayProxyEvent, Context } from 'aws-lambda';
+import { ContradictionReport, Contradiction, formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
 
-interface AnalyzeRequest {
-  documentIds: string[];
-}
-
-export const handler = async (event: AnalyzeRequest, context: Context) => {
+export const handler = async (event: APIGatewayProxyEvent, context: Context) => {
   try {
-    logger.info('Analyzing contradictions', { documentIds: event.documentIds });
+    const body = event.body ? JSON.parse(event.body) : {};
+    const documentIds: string[] = Array.isArray(body?.documentIds) ? body.documentIds : [];
+    logger.info('Analyzing contradictions', { documentIds });
 
     // TODO: Retrieve document chunks from OpenSearch
     // TODO: Use Bedrock to detect contradictions
@@ -20,13 +18,13 @@ export const handler = async (event: AnalyzeRequest, context: Context) => {
         severity: 'critical',
         statement1: {
           text: 'Incident occurred at 10:00 AM',
-          documentId: event.documentIds[0],
+          documentId: documentIds[0] ?? 'doc-1',
           pageNumber: 1,
           context: 'According to witness statement...',
         },
         statement2: {
           text: 'Incident occurred at 2:00 PM',
-          documentId: event.documentIds[1],
+          documentId: documentIds[1] ?? 'doc-2',
           pageNumber: 2,
           context: 'As per police report...',
         },
@@ -38,7 +36,7 @@ export const handler = async (event: AnalyzeRequest, context: Context) => {
 
     const report: ContradictionReport = {
       reportId: context.awsRequestId,
-      documentIds: event.documentIds,
+      documentIds,
       contradictions,
       generatedAt: new Date().toISOString(),
       summary: `Found ${contradictions.length} contradiction(s)`,

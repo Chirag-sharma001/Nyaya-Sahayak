@@ -1,15 +1,16 @@
-import { Context } from 'aws-lambda';
-import { DraftRequest, GeneratedDraft, formatSuccessResponse, formatErrorResponse, logger } from '@nyaya/shared';
+import { APIGatewayProxyEvent, Context } from 'aws-lambda';
+import { DraftRequest, GeneratedDraft, formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
 
-export const handler = async (event: DraftRequest, context: Context) => {
+export const handler = async (event: APIGatewayProxyEvent, context: Context) => {
   try {
-    logger.info('Generating legal draft', { documentType: event.documentType });
+    const body: DraftRequest = event.body ? JSON.parse(event.body) : ({} as DraftRequest);
+    logger.info('Generating legal draft', { documentType: body.documentType });
 
     // TODO: Use Bedrock to generate draft with citations
 
     const draft: GeneratedDraft = {
       draftId: context.awsRequestId,
-      documentType: event.documentType,
+      documentType: body.documentType,
       content: 'Mock generated legal draft content',
       citations: ['AIR 2023 SC 1234'],
       generatedAt: new Date().toISOString(),
