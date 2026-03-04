@@ -3,6 +3,7 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as kms from 'aws-cdk-lib/aws-kms';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import { Construct } from 'constructs';
+import { CorsRule } from 'aws-cdk-lib/aws-s3';
 
 export class StorageStack extends cdk.Stack {
   public readonly documentBucket: s3.Bucket;
@@ -36,6 +37,20 @@ export class StorageStack extends cdk.Stack {
         },
       ],
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      cors: [
+        {
+          allowedHeaders: ['*'],
+          allowedMethods: [s3.HttpMethods.PUT, s3.HttpMethods.GET, s3.HttpMethods.HEAD],
+          allowedOrigins: [
+            'http://localhost:5173',
+            'http://127.0.0.1:5173',
+            'http://127.0.0.1:50761',
+            'https://your-production-domain.com',
+          ],
+          exposedHeaders: ['ETag'],
+          maxAge: 3000,
+        } as CorsRule,
+      ],
     });
 
     this.documentsTable = new dynamodb.Table(this, 'DocumentsTable', {

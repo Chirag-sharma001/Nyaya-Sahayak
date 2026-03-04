@@ -54,6 +54,30 @@
       }
      ]
     },
+    "CorsConfiguration": {
+     "CorsRules": [
+      {
+       "AllowedHeaders": [
+        "*"
+       ],
+       "AllowedMethods": [
+        "PUT",
+        "GET",
+        "HEAD"
+       ],
+       "AllowedOrigins": [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:50761",
+        "https://your-production-domain.com"
+       ],
+       "ExposedHeaders": [
+        "ETag"
+       ],
+       "MaxAge": 3000
+      }
+     ]
+    },
     "LifecycleConfiguration": {
      "Rules": [
       {
@@ -205,6 +229,160 @@
     "aws:cdk:path": "NyayaStorageStack/QueryHistoryTable/Resource"
    }
   },
+  "DraftsTable8090DF58": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "draftId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "documentType",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "generatedAt",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "DocumentTypeIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "documentType",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "generatedAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "draftId",
+      "KeyType": "HASH"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": true
+    },
+    "SSESpecification": {
+     "KMSMasterKeyId": {
+      "Fn::GetAtt": [
+       "NyayaEncryptionKeyDC0393EA",
+       "Arn"
+      ]
+     },
+     "SSEEnabled": true,
+     "SSEType": "KMS"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "NyayaStorageStack/DraftsTable/Resource"
+   }
+  },
+  "TemplatesTable3F253039": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "documentType",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "documentType",
+      "KeyType": "HASH"
+     }
+    ],
+    "SSESpecification": {
+     "KMSMasterKeyId": {
+      "Fn::GetAtt": [
+       "NyayaEncryptionKeyDC0393EA",
+       "Arn"
+      ]
+     },
+     "SSEEnabled": true,
+     "SSEType": "KMS"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "NyayaStorageStack/TemplatesTable/Resource"
+   }
+  },
+  "GlossaryTableD690AA6E": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "sourceLanguage",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "targetLanguage",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "LanguageIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "sourceLanguage",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "targetLanguage",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "sourceLanguage",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "targetLanguage",
+      "KeyType": "RANGE"
+     }
+    ],
+    "SSESpecification": {
+     "KMSMasterKeyId": {
+      "Fn::GetAtt": [
+       "NyayaEncryptionKeyDC0393EA",
+       "Arn"
+      ]
+     },
+     "SSEEnabled": true,
+     "SSEType": "KMS"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "NyayaStorageStack/GlossaryTable/Resource"
+   }
+  },
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
@@ -263,6 +441,63 @@
    },
    "Export": {
     "Name": "NyayaStorageStack:ExportsOutputRefDocumentBucketAE41E5A9880EA18D"
+   }
+  },
+  "ExportsOutputFnGetAttDraftsTable8090DF58ArnB283BA74": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DraftsTable8090DF58",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputFnGetAttDraftsTable8090DF58ArnB283BA74"
+   }
+  },
+  "ExportsOutputRefDraftsTable8090DF58B2BD174D": {
+   "Value": {
+    "Ref": "DraftsTable8090DF58"
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputRefDraftsTable8090DF58B2BD174D"
+   }
+  },
+  "ExportsOutputFnGetAttTemplatesTable3F253039ArnF1DF357E": {
+   "Value": {
+    "Fn::GetAtt": [
+     "TemplatesTable3F253039",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputFnGetAttTemplatesTable3F253039ArnF1DF357E"
+   }
+  },
+  "ExportsOutputRefTemplatesTable3F2530396272C7B9": {
+   "Value": {
+    "Ref": "TemplatesTable3F253039"
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputRefTemplatesTable3F2530396272C7B9"
+   }
+  },
+  "ExportsOutputFnGetAttGlossaryTableD690AA6EArnD5289A84": {
+   "Value": {
+    "Fn::GetAtt": [
+     "GlossaryTableD690AA6E",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputFnGetAttGlossaryTableD690AA6EArnD5289A84"
+   }
+  },
+  "ExportsOutputRefGlossaryTableD690AA6E7723BB45": {
+   "Value": {
+    "Ref": "GlossaryTableD690AA6E"
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputRefGlossaryTableD690AA6E7723BB45"
    }
   }
  },

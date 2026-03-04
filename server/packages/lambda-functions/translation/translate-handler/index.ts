@@ -1,5 +1,8 @@
 import { APIGatewayProxyEvent, Context } from 'aws-lambda';
+import { TranslateClient, TranslateTextCommand } from '@aws-sdk/client-translate';
 import { TranslationRequest, TranslatedDocument, formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
+
+const translate = new TranslateClient({ region: process.env.AWS_REGION || 'ap-south-1' });
 
 export const handler = async (event: APIGatewayProxyEvent, context: Context) => {
   try {
@@ -9,14 +12,22 @@ export const handler = async (event: APIGatewayProxyEvent, context: Context) => 
       targetLanguage: body.targetLanguage 
     });
 
-    // TODO: Use AWS Translate with legal terminology after credits arrive
+    // Use AWS Translate with legal terminology
+    const command = new TranslateTextCommand({
+      Text: body.text || '',
+      SourceLanguageCode: body.sourceLanguage || 'en',
+      TargetLanguageCode: body.targetLanguage,
+      TerminologyNames: ['legal-terminology'],
+    });
+
+    const response = await translate.send(command);
 
     const translatedDoc: TranslatedDocument = {
       translationId: context.awsRequestId,
       documentId: body.documentId,
       sourceLanguage: body.sourceLanguage ?? 'en',
       targetLanguage: body.targetLanguage,
-      translatedText: 'Mock translated text',
+      translatedText: response.TranslatedText || '',
       translatedAt: new Date().toISOString(),
       glossaryTerms: [],
     };

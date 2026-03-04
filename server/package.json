@@ -20,11 +20,14 @@
     "docker:logs": "docker-compose logs -f"
   },
   "dependencies": {
+    "@opensearch-project/opensearch": "^3.5.1",
+    "@types/uuid": "^10.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "helmet": "^7.1.0",
-    "morgan": "^1.10.0"
+    "morgan": "^1.10.0",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
     "@aws-crypto/sha256-js": "^5.2.0",

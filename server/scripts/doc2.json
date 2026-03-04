@@ -1,0 +1,10 @@
+{
+  "documentId": {"S": "test-doc-2"},
+  "fileName": {"S": "test2.pdf"},
+  "fileType": {"S": "pdf"},
+  "fileSize": {"N": "2048"},
+  "uploadedBy": {"S": "test-user"},
+  "uploadedAt": {"S": "2024-01-01T00:00:00Z"},
+  "s3Key": {"S": "uploads/test2.pdf"},
+  "status": {"S": "completed"}
+}

@@ -204,7 +204,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-deploy-role-185472107623-us-east-1",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-cfn-exec-role-185472107623-us-east-1",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-185472107623-us-east-1/286b7213e980303db27287576def8cb00f5df6c0fa551a241bd0b0ead2a25da7.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-185472107623-us-east-1/3605d8e42024b615cb6f5d8b23cc960d6df3bf82736309b7199687386625e7f7.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -250,6 +250,24 @@
             "data": "QueryHistoryTable57C0478B"
           }
         ],
+        "/NyayaStorageStack/DraftsTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DraftsTable8090DF58"
+          }
+        ],
+        "/NyayaStorageStack/TemplatesTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TemplatesTable3F253039"
+          }
+        ],
+        "/NyayaStorageStack/GlossaryTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlossaryTableD690AA6E"
+          }
+        ],
         "/NyayaStorageStack/CDKMetadata/Default": [
           {
             "type": "aws:cdk:logicalId",
@@ -284,6 +302,42 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "ExportsOutputRefDocumentBucketAE41E5A9880EA18D"
+          }
+        ],
+        "/NyayaStorageStack/Exports/Output{\"Fn::GetAtt\":[\"DraftsTable8090DF58\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttDraftsTable8090DF58ArnB283BA74"
+          }
+        ],
+        "/NyayaStorageStack/Exports/Output{\"Ref\":\"DraftsTable8090DF58\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefDraftsTable8090DF58B2BD174D"
+          }
+        ],
+        "/NyayaStorageStack/Exports/Output{\"Fn::GetAtt\":[\"TemplatesTable3F253039\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttTemplatesTable3F253039ArnF1DF357E"
+          }
+        ],
+        "/NyayaStorageStack/Exports/Output{\"Ref\":\"TemplatesTable3F253039\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefTemplatesTable3F2530396272C7B9"
+          }
+        ],
+        "/NyayaStorageStack/Exports/Output{\"Fn::GetAtt\":[\"GlossaryTableD690AA6E\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttGlossaryTableD690AA6EArnD5289A84"
+          }
+        ],
+        "/NyayaStorageStack/Exports/Output{\"Ref\":\"GlossaryTableD690AA6E\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefGlossaryTableD690AA6E7723BB45"
           }
         ],
         "/NyayaStorageStack/BootstrapVersion": [
@@ -438,7 +492,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-deploy-role-185472107623-us-east-1",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-cfn-exec-role-185472107623-us-east-1",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-185472107623-us-east-1/032973d9b935a01e58fdc0707cd8d9229d9204f4e994cbee8e45be1039de88eb.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-185472107623-us-east-1/61b41b6a859f9e84b5960e224d0982f1fe886d940bf55464b1ac4fcc0d94b141.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -471,6 +525,42 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "UploadHandler4CB020C5"
+          }
+        ],
+        "/NyayaComputeStack/ListDocuments/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ListDocumentsServiceRole2A81AD55"
+          }
+        ],
+        "/NyayaComputeStack/ListDocuments/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ListDocumentsServiceRoleDefaultPolicyB97E1F4C"
+          }
+        ],
+        "/NyayaComputeStack/ListDocuments/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ListDocuments42FD3731"
+          }
+        ],
+        "/NyayaComputeStack/GetUploadUrl/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetUploadUrlServiceRole2446AE53"
+          }
+        ],
+        "/NyayaComputeStack/GetUploadUrl/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetUploadUrlServiceRoleDefaultPolicyA46C2081"
+          }
+        ],
+        "/NyayaComputeStack/GetUploadUrl/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetUploadUrl9DDEF208"
           }
         ],
         "/NyayaComputeStack/TextractProcessor/ServiceRole/Resource": [
@@ -539,6 +629,78 @@
             "data": "TranslationHandler135068CC"
           }
         ],
+        "/NyayaComputeStack/DraftStorageHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DraftStorageHandlerServiceRole40B6257E"
+          }
+        ],
+        "/NyayaComputeStack/DraftStorageHandler/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DraftStorageHandlerServiceRoleDefaultPolicy725958C9"
+          }
+        ],
+        "/NyayaComputeStack/DraftStorageHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DraftStorageHandler01BF556B"
+          }
+        ],
+        "/NyayaComputeStack/TemplateManagerHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TemplateManagerHandlerServiceRoleB7E461A2"
+          }
+        ],
+        "/NyayaComputeStack/TemplateManagerHandler/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TemplateManagerHandlerServiceRoleDefaultPolicyADF2EDCC"
+          }
+        ],
+        "/NyayaComputeStack/TemplateManagerHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TemplateManagerHandlerCC67121F"
+          }
+        ],
+        "/NyayaComputeStack/GlossaryManagerHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlossaryManagerHandlerServiceRole45459D8C"
+          }
+        ],
+        "/NyayaComputeStack/GlossaryManagerHandler/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlossaryManagerHandlerServiceRoleDefaultPolicy44E55D05"
+          }
+        ],
+        "/NyayaComputeStack/GlossaryManagerHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlossaryManagerHandlerA1A310EC"
+          }
+        ],
+        "/NyayaComputeStack/OpenSearchIndexerHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OpenSearchIndexerHandlerServiceRole9FC3643F"
+          }
+        ],
+        "/NyayaComputeStack/OpenSearchIndexerHandler/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OpenSearchIndexerHandlerServiceRoleDefaultPolicy888C7978"
+          }
+        ],
+        "/NyayaComputeStack/OpenSearchIndexerHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OpenSearchIndexerHandler1F9903E8"
+          }
+        ],
         "/NyayaComputeStack/CDKMetadata/Default": [
           {
             "type": "aws:cdk:logicalId",
@@ -549,6 +711,18 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "ExportsOutputFnGetAttUploadHandler4CB020C5Arn84E57C1A"
+          }
+        ],
+        "/NyayaComputeStack/Exports/Output{\"Fn::GetAtt\":[\"ListDocuments42FD3731\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttListDocuments42FD3731Arn8F487C19"
+          }
+        ],
+        "/NyayaComputeStack/Exports/Output{\"Fn::GetAtt\":[\"GetUploadUrl9DDEF208\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttGetUploadUrl9DDEF208ArnF126400E"
           }
         ],
         "/NyayaComputeStack/Exports/Output{\"Fn::GetAtt\":[\"ContradictionAnalyzer8ECA4235\",\"Arn\"]}": [
@@ -607,7 +781,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-deploy-role-185472107623-us-east-1",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-cfn-exec-role-185472107623-us-east-1",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-185472107623-us-east-1/9f5d5d340f962a71de323e4c30e4800c4a8b9f357e4feff2e29c0db4ade31f6e.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-185472107623-us-east-1/599e6db3c212fa4238d2c54ea28b52772257a47364a55c5cad155a7542515ddf.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -669,7 +843,7 @@
         "/NyayaAPIStack/NyayaAPI/Deployment/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "NyayaAPIDeployment9CF4E049e76c28922029c8956a09d67668d1412d"
+            "data": "NyayaAPIDeployment9CF4E0498cf4b74dbcb8612efdd572e5d0c681c0"
           }
         ],
         "/NyayaAPIStack/NyayaAPI/DeploymentStage.prod/Resource": [
@@ -718,6 +892,54 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "NyayaAPIdocumentsPOSTECBDCF11"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/GET/ApiPermission.NyayaAPIStackNyayaAPI1F660DA0.GET..documents": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsGETApiPermissionNyayaAPIStackNyayaAPI1F660DA0GETdocuments81CFC926"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/GET/ApiPermission.Test.NyayaAPIStackNyayaAPI1F660DA0.GET..documents": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsGETApiPermissionTestNyayaAPIStackNyayaAPI1F660DA0GETdocuments53B058A9"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsGET8BDA47B9"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/upload-url/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsuploadurl259CF891"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/upload-url/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsuploadurlOPTIONS0D2FF3A7"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/upload-url/POST/ApiPermission.NyayaAPIStackNyayaAPI1F660DA0.POST..documents.upload-url": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsuploadurlPOSTApiPermissionNyayaAPIStackNyayaAPI1F660DA0POSTdocumentsuploadurl3BA30A2B"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/upload-url/POST/ApiPermission.Test.NyayaAPIStackNyayaAPI1F660DA0.POST..documents.upload-url": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsuploadurlPOSTApiPermissionTestNyayaAPIStackNyayaAPI1F660DA0POSTdocumentsuploadurlCF5B6928"
+          }
+        ],
+        "/NyayaAPIStack/NyayaAPI/Default/documents/upload-url/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NyayaAPIdocumentsuploadurlPOSTA4417A89"
           }
         ],
         "/NyayaAPIStack/NyayaAPI/Default/analysis/Resource": [

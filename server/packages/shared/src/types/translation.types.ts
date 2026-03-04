@@ -1,5 +1,6 @@
 export interface TranslationRequest {
   documentId: string;
+  text?: string;
   sourceLanguage: string;
   targetLanguage: string;
   preserveFormatting?: boolean;

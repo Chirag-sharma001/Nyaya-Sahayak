@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import { AuthLayout } from '@app/layouts/AuthLayout';
@@ -11,6 +11,7 @@ import { Role } from '@features/auth/types/auth.types';
 
 import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
 import { FeatureErrorBoundary } from '@shared/components/error';
+import { apiClient } from '@shared/api/axios';
 
 const LoginPage = lazy(async () => import('@features/auth/pages/LoginPage'));
 const RegisterPage = lazy(async () => import('@features/auth/pages/RegisterPage'));
@@ -63,19 +64,30 @@ export interface DocumentData {
   sharedWith: SharedUser[];
 }
 
-const initialMockDocuments: DocumentData[] = [
-  { documentId: '1', fileName: 'Contract_A_Final.pdf', fileType: 'application/pdf', documentType: 'contract', uploadedAt: '2023-10-01T10:00:00Z', status: 'indexed', pageCount: 15, ownerId: 'user1', wordCount: 4500, processingStartedAt: '2023-10-01T10:01:00Z', processingCompletedAt: '2023-10-01T10:05:00Z', confidenceScore: 98.5, extractedTextPreview: "This Confidentiality Agreement (the \"Agreement\") is entered into by and between the parties...", sharedWith: [{ userId: 'u1', name: 'Alice Smith', role: 'editor' }] },
-  { documentId: '2', fileName: 'Brief_Jones_v_Smith.docx', fileType: 'application/msword', documentType: 'other', uploadedAt: '2023-10-02T11:30:00Z', status: 'processing', pageCount: 42, ownerId: 'user1', processingStartedAt: '2023-10-02T11:35:00Z', sharedWith: [] },
-  { documentId: '3', fileName: 'Evidence_Photos.zip', fileType: 'application/zip', documentType: 'other', uploadedAt: '2023-10-03T09:15:00Z', status: 'failed', pageCount: 0, ownerId: 'user1', processingStartedAt: '2023-10-03T09:16:00Z', processingCompletedAt: '2023-10-03T09:18:00Z', errorMessage: 'Text extraction failed for pages: [1, 2, 3]. The file format might be unsupported or corrupted.', sharedWith: [] },
-  { documentId: '4', fileName: 'Deposition_Transcript.pdf', fileType: 'application/pdf', documentType: 'witness_statement', uploadedAt: '2023-10-04T14:45:00Z', status: 'uploaded', pageCount: 120, ownerId: 'user2', sharedWith: [] },
-  { documentId: '5', fileName: 'Exhibit_B_Financials.xlsx', fileType: 'application/vnd.ms-excel', documentType: 'other', uploadedAt: '2023-10-05T16:20:00Z', status: 'indexed', pageCount: 5, ownerId: 'user1', extractedTextPreview: 'Q3 Financial metrics indicating a sharp decline in revenue vs projected outcomes.', sharedWith: [] },
-  { documentId: '6', fileName: 'Initial_Filing_Draft.pdf', fileType: 'application/pdf', documentType: 'FIR', uploadedAt: '2023-10-06T08:00:00Z', status: 'indexed', pageCount: 8, ownerId: 'user1', extractedTextPreview: 'First Information Report regarding the incident at the intersection of 4th and Main.', sharedWith: [] },
-  { documentId: '7', fileName: 'Court_Order_Signed.pdf', fileType: 'application/pdf', documentType: 'police_report', uploadedAt: '2023-10-07T13:10:00Z', status: 'processing', pageCount: 2, ownerId: 'user2', sharedWith: [] },
-  { documentId: '8', fileName: 'Old_Lease_Agreement.pdf', fileType: 'application/pdf', documentType: 'contract', uploadedAt: '2022-05-12T08:00:00Z', status: 'pendingDeletion', pageCount: 22, ownerId: 'user1', sharedWith: [] },
-];
-
 export const AppRouter = (): JSX.Element => {
-  const [documents, setDocuments] = useState<DocumentData[]>(initialMockDocuments);
+  const [documents, setDocuments] = useState<DocumentData[]>([]);
+
+  const refreshDocuments = async (): Promise<void> => {
+    const response = await apiClient.get('/documents');
+    const items = (response.data as any)?.data?.items ?? [];
+
+    const mapped: DocumentData[] = items.map((item: any) => ({
+      documentId: item.documentId,
+      fileName: item.fileName,
+      fileType: item.fileType,
+      uploadedAt: item.uploadedAt,
+      status: item.status === 'pending' ? 'uploaded' : item.status,
+      pageCount: 0,
+      ownerId: item.uploadedBy ?? 'unknown',
+      sharedWith: [],
+    }));
+
+    setDocuments(mapped);
+  };
+
+  useEffect(() => {
+    void refreshDocuments();
+  }, []);
 
   return (
     <BrowserRouter>
@@ -104,7 +116,7 @@ export const AppRouter = (): JSX.Element => {
               path={ROUTE_PATHS.documents}
               element={
                 <FeatureErrorBoundary featureName="Document Management">
-                  <DocumentManagementPage documents={documents} setDocuments={setDocuments} />
+                  <DocumentManagementPage documents={documents} setDocuments={setDocuments} refreshDocuments={refreshDocuments} />
                 </FeatureErrorBoundary>
               }
             />

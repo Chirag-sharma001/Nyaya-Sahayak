@@ -1,16 +1,16 @@
 {
   "version": "52.0.0",
   "files": {
-    "286b7213e980303db27287576def8cb00f5df6c0fa551a241bd0b0ead2a25da7": {
+    "3605d8e42024b615cb6f5d8b23cc960d6df3bf82736309b7199687386625e7f7": {
       "displayName": "NyayaStorageStack Template",
       "source": {
         "path": "NyayaStorageStack.template.json",
         "packaging": "file"
       },
       "destinations": {
-        "185472107623-us-east-1-8a893d95": {
+        "185472107623-us-east-1-5afddfd7": {
           "bucketName": "cdk-hnb659fds-assets-185472107623-us-east-1",
-          "objectKey": "286b7213e980303db27287576def8cb00f5df6c0fa551a241bd0b0ead2a25da7.json",
+          "objectKey": "3605d8e42024b615cb6f5d8b23cc960d6df3bf82736309b7199687386625e7f7.json",
           "region": "us-east-1",
           "assumeRoleArn": "arn:${AWS::Partition}:iam::185472107623:role/cdk-hnb659fds-file-publishing-role-185472107623-us-east-1"
         }

@@ -27,7 +27,7 @@ export class ComputeStack extends cdk.Stack {
 
     // Upload Handler
     const uploadHandler = new NodejsFunction(this, 'UploadHandler', {
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_20_X,
       entry: path.join(__dirname, '../../lambda-functions/document-processor/upload-handler/index.ts'),
       handler: 'handler',
       depsLockFilePath,
@@ -43,6 +43,38 @@ export class ComputeStack extends cdk.Stack {
     props.documentsTable.grantReadWriteData(uploadHandler);
 
     this.lambdaFunctions['uploadHandler'] = uploadHandler;
+
+    // List Documents Handler (Python)
+    const listDocuments = new lambda.Function(this, 'ListDocuments', {
+      runtime: lambda.Runtime.PYTHON_3_10,
+      code: lambda.Code.fromAsset(path.join(__dirname, '../../lambda-functions/document-processor/list-documents-py')),
+      handler: 'lambda_function.handler',
+      environment: {
+        DOCUMENTS_TABLE: props.documentsTable.tableName,
+      },
+      timeout: cdk.Duration.seconds(30),
+      memorySize: 512,
+    });
+
+    props.documentsTable.grantReadData(listDocuments);
+    this.lambdaFunctions['listDocuments'] = listDocuments;
+
+    // Get Upload URL Handler (Python)
+    const getUploadUrl = new lambda.Function(this, 'GetUploadUrl', {
+      runtime: lambda.Runtime.PYTHON_3_10,
+      code: lambda.Code.fromAsset(path.join(__dirname, '../../lambda-functions/document-processor/get-upload-url-py')),
+      handler: 'lambda_function.handler',
+      environment: {
+        DOCUMENTS_TABLE: props.documentsTable.tableName,
+        DOCUMENT_BUCKET: props.documentBucket.bucketName,
+      },
+      timeout: cdk.Duration.seconds(30),
+      memorySize: 512,
+    });
+
+    props.documentBucket.grantPut(getUploadUrl);
+    props.documentsTable.grantWriteData(getUploadUrl);
+    this.lambdaFunctions['getUploadUrl'] = getUploadUrl;
 
     // Textract Processor
     const textractProcessor = new NodejsFunction(this, 'TextractProcessor', {

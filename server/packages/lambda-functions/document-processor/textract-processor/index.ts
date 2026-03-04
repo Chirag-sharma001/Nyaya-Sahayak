@@ -52,7 +52,7 @@ export const handler = async (event: S3Event, context: Context) => {
 
     // Save extracted text to DynamoDB
     try {
-      const dynamodb = new DynamoDBClient({ region: 'us-east-1' });
+      const dynamodb = new DynamoDBClient({ region: process.env.AWS_REGION || 'us-east-1' });
       const putCommand = new PutItemCommand({
         TableName: process.env.DOCUMENTS_TABLE,
         Item: {

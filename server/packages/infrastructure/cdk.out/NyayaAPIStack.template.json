@@ -224,7 +224,7 @@
     "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Account"
    }
   },
-  "NyayaAPIDeployment9CF4E049e76c28922029c8956a09d67668d1412d": {
+  "NyayaAPIDeployment9CF4E0498cf4b74dbcb8612efdd572e5d0c681c0": {
    "Type": "AWS::ApiGateway::Deployment",
    "Properties": {
     "Description": "Automatically created by the RestApi construct",
@@ -238,9 +238,13 @@
     "NyayaAPIanalysiscontradictions1278646D",
     "NyayaAPIanalysisOPTIONS6AD4046D",
     "NyayaAPIanalysisE9B7CF37",
+    "NyayaAPIdocumentsGET8BDA47B9",
     "NyayaAPIdocumentsOPTIONS9358F6B7",
     "NyayaAPIdocumentsPOSTECBDCF11",
     "NyayaAPIdocuments8A074079",
+    "NyayaAPIdocumentsuploadurlOPTIONS0D2FF3A7",
+    "NyayaAPIdocumentsuploadurlPOSTA4417A89",
+    "NyayaAPIdocumentsuploadurl259CF891",
     "NyayaAPIdraftsOPTIONSA14D9FB6",
     "NyayaAPIdraftsPOST256BB189",
     "NyayaAPIdrafts80058443",
@@ -263,7 +267,7 @@
    "Type": "AWS::ApiGateway::Stage",
    "Properties": {
     "DeploymentId": {
-     "Ref": "NyayaAPIDeployment9CF4E049e76c28922029c8956a09d67668d1412d"
+     "Ref": "NyayaAPIDeployment9CF4E0498cf4b74dbcb8612efdd572e5d0c681c0"
     },
     "RestApiId": {
      "Ref": "NyayaAPI094A1695"
@@ -483,6 +487,266 @@
    },
    "Metadata": {
     "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/POST/Resource"
+   }
+  },
+  "NyayaAPIdocumentsGETApiPermissionNyayaAPIStackNyayaAPI1F660DA0GETdocuments81CFC926": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttListDocuments42FD3731Arn8F487C19"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:185472107623:",
+       {
+        "Ref": "NyayaAPI094A1695"
+       },
+       "/",
+       {
+        "Ref": "NyayaAPIDeploymentStageprodFCF7179C"
+       },
+       "/GET/documents"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/GET/ApiPermission.NyayaAPIStackNyayaAPI1F660DA0.GET..documents"
+   }
+  },
+  "NyayaAPIdocumentsGETApiPermissionTestNyayaAPIStackNyayaAPI1F660DA0GETdocuments53B058A9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttListDocuments42FD3731Arn8F487C19"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:185472107623:",
+       {
+        "Ref": "NyayaAPI094A1695"
+       },
+       "/test-invoke-stage/GET/documents"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/GET/ApiPermission.Test.NyayaAPIStackNyayaAPI1F660DA0.GET..documents"
+   }
+  },
+  "NyayaAPIdocumentsGET8BDA47B9": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "NyayaAuthorizerB4D2D397"
+    },
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttListDocuments42FD3731Arn8F487C19"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "NyayaAPIdocuments8A074079"
+    },
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/GET/Resource"
+   }
+  },
+  "NyayaAPIdocumentsuploadurl259CF891": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "NyayaAPIdocuments8A074079"
+    },
+    "PathPart": "upload-url",
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/upload-url/Resource"
+   }
+  },
+  "NyayaAPIdocumentsuploadurlOPTIONS0D2FF3A7": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "NyayaAPIdocumentsuploadurl259CF891"
+    },
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/upload-url/OPTIONS/Resource"
+   }
+  },
+  "NyayaAPIdocumentsuploadurlPOSTApiPermissionNyayaAPIStackNyayaAPI1F660DA0POSTdocumentsuploadurl3BA30A2B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttGetUploadUrl9DDEF208ArnF126400E"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:185472107623:",
+       {
+        "Ref": "NyayaAPI094A1695"
+       },
+       "/",
+       {
+        "Ref": "NyayaAPIDeploymentStageprodFCF7179C"
+       },
+       "/POST/documents/upload-url"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/upload-url/POST/ApiPermission.NyayaAPIStackNyayaAPI1F660DA0.POST..documents.upload-url"
+   }
+  },
+  "NyayaAPIdocumentsuploadurlPOSTApiPermissionTestNyayaAPIStackNyayaAPI1F660DA0POSTdocumentsuploadurlCF5B6928": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttGetUploadUrl9DDEF208ArnF126400E"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:185472107623:",
+       {
+        "Ref": "NyayaAPI094A1695"
+       },
+       "/test-invoke-stage/POST/documents/upload-url"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/upload-url/POST/ApiPermission.Test.NyayaAPIStackNyayaAPI1F660DA0.POST..documents.upload-url"
+   }
+  },
+  "NyayaAPIdocumentsuploadurlPOSTA4417A89": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "NyayaAuthorizerB4D2D397"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttGetUploadUrl9DDEF208ArnF126400E"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "NyayaAPIdocumentsuploadurl259CF891"
+    },
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/documents/upload-url/POST/Resource"
    }
   },
   "NyayaAPIanalysisE9B7CF37": {

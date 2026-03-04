@@ -1,4 +1,5 @@
 import { Context } from 'aws-lambda';
+import { BedrockRuntimeClient, InvokeModelCommand } from '@aws-sdk/client-bedrock-runtime';
 import { DocumentChunk, chunkText, formatSuccessResponse, formatErrorResponse, logger } from '@nyaya/shared';
 
 interface EmbeddingEvent {
@@ -7,6 +8,8 @@ interface EmbeddingEvent {
   pageNumber: number;
 }
 
+const bedrock = new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION || 'us-east-1' });
+
 export const handler = async (event: EmbeddingEvent, context: Context) => {
   try {
     logger.info('Generating embeddings', { documentId: event.documentId });
@@ -14,21 +17,30 @@ export const handler = async (event: EmbeddingEvent, context: Context) => {
     // Chunk the text
     const chunks = chunkText(event.text, event.documentId, event.pageNumber);
 
-    // TODO: Generate embeddings using Bedrock Titan after credits arrive
-    // const embeddings = await bedrock.invokeModel({...});
+    // Generate embeddings using Bedrock Titan
+    const chunksWithEmbeddings: DocumentChunk[] = [];
+    
+    for (const chunk of chunks) {
+      const embedCommand = new InvokeModelCommand({
+        modelId: 'amazon.titan-embed-text-v1',
+        body: JSON.stringify({ inputText: chunk.text }),
+        contentType: 'application/json',
+        accept: 'application/json',
+      });
 
-    // Mock embeddings for now
-    const chunksWithEmbeddings: DocumentChunk[] = chunks.map((chunk) => ({
-      ...chunk,
-      embedding: Array(1536).fill(0).map(() => Math.random()),
-    }));
+      const response = await bedrock.send(embedCommand);
+      const responseBody = JSON.parse(new TextDecoder().decode(response.body));
+      
+      chunksWithEmbeddings.push({
+        ...chunk,
+        embedding: responseBody.embedding,
+      });
+    }
 
     logger.info('Embeddings generated', { 
       documentId: event.documentId, 
       chunkCount: chunksWithEmbeddings.length 
     });
-
-    // TODO: Trigger OpenSearch indexing
 
     return formatSuccessResponse({ chunks: chunksWithEmbeddings });
   } catch (error) {

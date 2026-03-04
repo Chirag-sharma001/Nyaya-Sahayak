@@ -12,9 +12,10 @@ import { DocumentList } from '../components/DocumentList';
 interface DocumentManagementPageProps {
   documents: DocumentData[];
   setDocuments: React.Dispatch<React.SetStateAction<DocumentData[]>>;
+  refreshDocuments: () => Promise<void>;
 }
 
-const DocumentManagementPage = ({ documents, setDocuments }: DocumentManagementPageProps): JSX.Element => {
+const DocumentManagementPage = ({ documents, setDocuments, refreshDocuments }: DocumentManagementPageProps): JSX.Element => {
   return (
     <Stack spacing={4}>
       <Stack spacing={1}>
@@ -27,7 +28,7 @@ const DocumentManagementPage = ({ documents, setDocuments }: DocumentManagementP
       </Stack>
 
       <AppCard title="Upload New Documents">
-        <DocumentUpload onFilesChange={(files) => { console.log('Files staged for upload:', files); }} />
+        <DocumentUpload onFilesChange={(files) => { console.log('Files staged for upload:', files); }} onUploadComplete={() => { void refreshDocuments(); }} />
       </AppCard>
 
       <DocumentList documents={documents} setDocuments={setDocuments} />

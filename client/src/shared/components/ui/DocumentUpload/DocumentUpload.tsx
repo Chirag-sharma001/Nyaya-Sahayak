@@ -22,6 +22,7 @@ import type { FileRejection, DropEvent } from 'react-dropzone';
 
 export interface DocumentUploadProps {
     onFilesChange?: (files: UploadableFile[]) => void;
+    onUploadComplete?: () => void;
     maxFiles?: number;
 }
 
@@ -53,6 +54,7 @@ const formatBytes = (bytes: number, decimals = 2) => {
 
 export const DocumentUpload: React.FC<DocumentUploadProps> = ({
     onFilesChange,
+    onUploadComplete,
     maxFiles = 5
 }) => {
     const [files, setFiles] = useState<UploadableFile[]>([]);
@@ -71,32 +73,96 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
             previewUrl: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined
         }));
 
-        // Simple simulation for progress
+        const updatedFiles = [...files, ...newUploadableFiles].slice(0, maxFiles);
+        handleUpdateFiles(updatedFiles);
+        
+        // Start uploads after state update
         newUploadableFiles.forEach(uf => {
-            simulateUpload(uf.id);
-        })
-
-        handleUpdateFiles([...files, ...newUploadableFiles].slice(0, maxFiles));
-
-        // Ignore rejection handling for now for brevity, or add toast/alerts
+            simulateUpload(uf.id, uf.file);
+        });
     }, [files, maxFiles]);
 
-    const simulateUpload = (id: string) => {
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += Math.random() * 30;
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(interval);
-                setFiles(current =>
-                    current.map(f => f.id === id ? { ...f, progress, status: 'completed' } : f)
-                );
-            } else {
-                setFiles(current =>
-                    current.map(f => f.id === id ? { ...f, progress, status: 'uploading' } : f)
-                );
+    const simulateUpload = async (id: string, file: File) => {
+        if (!file) return;
+
+        try {
+            setFiles(current => current.map(f => f.id === id ? { ...f, status: 'uploading' } : f));
+
+            // Get auth token from Cognito localStorage
+            const keys = Object.keys(localStorage).filter(k => k.includes('idToken'));
+            const tokenKey = keys.find(k => k.includes('CognitoIdentityServiceProvider')) || keys[0];
+            const token = tokenKey ? localStorage.getItem(tokenKey) : null;
+            
+            console.log('Debug: Available localStorage keys:', Object.keys(localStorage));
+            console.log('Debug: Available token keys:', keys);
+            console.log('Debug: Using token key:', tokenKey);
+            console.log('Debug: Token exists:', !!token);
+            console.log('Debug: Token value (first 50 chars):', token ? token.substring(0, 50) + '...' : 'null');
+
+            if (!token) {
+                throw new Error('Not authenticated - No auth token found');
             }
-        }, 500);
+
+            console.log('Debug: Requesting upload URL for:', file.name);
+            
+            // Get upload URL
+            const headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            };
+            
+            console.log('Debug: Request headers:', headers);
+            console.log('Debug: Full request URL:', `${import.meta.env.VITE_API_BASE_URL}/documents/upload-url`);
+            
+                const urlResponse = await fetch(`${import.meta.env.VITE_API_BASE_URL}/documents/upload-url`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({ fileName: file.name, fileSize: file.size, contentType: file.type || 'application/octet-stream' })
+                });
+                
+                console.log('Debug: Upload URL response status:', urlResponse.status);
+                console.log('Debug: Upload URL response headers:', [...urlResponse.headers.entries()]);
+                
+                if (!urlResponse.ok) {
+                    const errorText = await urlResponse.text();
+                    console.error('Debug: Upload URL error response:', errorText);
+                    throw new Error(`Upload URL request failed: ${urlResponse.status} - ${errorText}`);
+                }
+                
+                const urlData = await urlResponse.json();
+                console.log('Debug: Upload URL response:', urlData);
+                
+                if (!urlData.data?.upload?.uploadUrl) {
+                    throw new Error('Invalid response: missing uploadUrl');
+                }
+                
+                const { uploadUrl } = urlData.data.upload;
+
+                console.log('Debug: Starting S3 upload to:', uploadUrl.substring(0, 100) + '...');
+                
+                // Upload to S3
+                const uploadResponse = await fetch(uploadUrl, {
+                    method: 'PUT',
+                    body: file,
+                    headers: { 'Content-Type': file.type }
+                });
+                
+                console.log('Debug: S3 upload response status:', uploadResponse.status);
+                console.log('Debug: S3 upload response headers:', [...uploadResponse.headers.entries()]);
+                
+                if (!uploadResponse.ok) {
+                    const errorText = await uploadResponse.text();
+                    console.error('Debug: S3 upload error response:', errorText);
+                    throw new Error(`S3 upload failed: ${uploadResponse.status} - ${errorText}`);
+                }
+
+                console.log('Debug: Upload completed successfully');
+                setFiles(current => current.map(f => f.id === id ? { ...f, progress: 100, status: 'completed' } : f));
+                onUploadComplete?.();
+            } catch (error) {
+                console.error('Upload failed:', error);
+                setFiles(current => current.map(f => f.id === id ? { ...f, status: 'error', errorMessage: String(error) } : f));
+            }
     }
 
     const removeFile = (id: string, e: React.MouseEvent) => {
