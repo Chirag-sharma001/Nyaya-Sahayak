@@ -1,0 +1,590 @@
+﻿
+> nyaya-sahayak@0.1.0 lint
+> eslint .
+
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\App.tsx
+  7:24  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\layouts\AuthLayout.tsx
+  7:31  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\layouts\MainLayout.tsx
+   13:8   error  'AppBar' is defined but never used                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   15:8   error  'Button' is defined but never used                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   23:8   error  'Stack' is defined but never used                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   24:8   error  'Toolbar' is defined but never used                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+   42:9   error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                                                                                                                               @typescript-eslint/no-deprecated
+   57:31  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                                                                                                                               @typescript-eslint/no-deprecated
+  175:21  error  `primaryTypographyProps` is deprecated. Use `slotProps.primary` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  210:17  error  `primaryTypographyProps` is deprecated. Use `slotProps.primary` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  233:47  error  `primaryTypographyProps` is deprecated. Use `slotProps.primary` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  254:46  error  `primaryTypographyProps` is deprecated. Use `slotProps.primary` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\providers\AppProviders.tsx
+  12:64  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\providers\QueryProvider.tsx
+  8:65  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\providers\ThemeProvider.tsx
+   26:68  error    `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                                      @typescript-eslint/no-deprecated
+  112:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\providers\ToastProvider.tsx
+  31:65  error    `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                                      @typescript-eslint/no-deprecated
+  88:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\routes\AppRouter.tsx
+   1:36  error  'useMemo' is defined but never used                                         @typescript-eslint/no-unused-vars
+   2:10  error  'BrowserRouter' is defined but never used                                   @typescript-eslint/no-unused-vars
+  52:13  error  "pdf" is overridden by string in this union type                            @typescript-eslint/no-redundant-type-constituents
+  52:21  error  "jpeg" is overridden by string in this union type                           @typescript-eslint/no-redundant-type-constituents
+  52:30  error  "png" is overridden by string in this union type                            @typescript-eslint/no-redundant-type-constituents
+  78:30  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\routes\NotFoundPage.tsx
+  10:33  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\app\routes\ProtectedRoute.tsx
+  20:82  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppButton\AppButton.tsx
+  71:32  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                  @typescript-eslint/prefer-nullish-coalescing
+  86:17  error  Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?  @typescript-eslint/no-misused-spread
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppCheckbox.tsx
+  20:38  error  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  20:51  error  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  23:74  error  Unsafe member access .value on an `any` value      @typescript-eslint/no-unsafe-member-access
+  26:47  error  Unsafe member access .message on an `any` value    @typescript-eslint/no-unsafe-member-access
+  30:9   error  Unnecessary conditional, value is always falsy     @typescript-eslint/no-unnecessary-condition
+  30:17  error  Unnecessary optional chain on a non-nullish value  @typescript-eslint/no-unnecessary-condition
+  38:45  error  Unsafe assignment of an `any` value                @typescript-eslint/no-unsafe-assignment
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppDataTable\AppDataTable.tsx
+   11:5    error  'Box' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+   75:90   error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+   92:25   error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+  102:25   error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+  115:29   error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  115:37   error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  116:23   error  Unsafe assignment of an `any` value                                                                        @typescript-eslint/no-unsafe-assignment
+  116:32   error  Unsafe member access [orderBy as keyof T] on an `any` value                                                @typescript-eslint/no-unsafe-member-access
+  117:23   error  Unsafe assignment of an `any` value                                                                        @typescript-eslint/no-unsafe-assignment
+  117:32   error  Unsafe member access [orderBy as keyof T] on an `any` value                                                @typescript-eslint/no-unsafe-member-access
+  176:103  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  176:108  error  Unsafe member access [column.id] on an `any` value                                                         @typescript-eslint/no-unsafe-member-access
+  191:28   error  Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppDatePicker.tsx
+  16:38  error  Unexpected any. Specify a different type                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+  16:51  error  Unexpected any. Specify a different type                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+  22:25  error  Unsafe assignment of an `any` value                                                                                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  22:32  error  Unsafe member access .message on an `any` value                                                                                                                                                                                     @typescript-eslint/no-unsafe-member-access
+  22:40  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+  23:13  error  `InputLabelProps` is deprecated. Use `slotProps.inputLabel` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  25:25  error  `InputLabelProps` is deprecated. Use `slotProps.inputLabel` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  30:9   error  Unnecessary conditional, value is always falsy                                                                                                                                                                                      @typescript-eslint/no-unnecessary-condition
+  30:17  error  Unnecessary optional chain on a non-nullish value                                                                                                                                                                                   @typescript-eslint/no-unnecessary-condition
+  30:73  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppFileInput.tsx
+  23:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  26:13  error    Unsafe call of an `any` typed value                                                                                                                                                                                                                   @typescript-eslint/no-unsafe-call
+  26:19  error    Unsafe member access .onChange on an `any` value                                                                                                                                                                                                      @typescript-eslint/no-unsafe-member-access
+  27:12  warning  React Hook useCallback has an unnecessary dependency: 'dropzoneOptions'. Either exclude it or remove the dependency array. Outer scope values like 'dropzoneOptions' aren't valid dependencies because mutating them doesn't re-render the component  react-hooks/exhaustive-deps
+  34:15  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                   @typescript-eslint/no-unsafe-assignment
+  34:33  error    Unsafe member access .value on an `any` value                                                                                                                                                                                                         @typescript-eslint/no-unsafe-member-access
+  35:15  error    Unsafe assignment of an `any` value                                                                                                                                                                                                                   @typescript-eslint/no-unsafe-assignment
+  36:34  error    Unsafe return of a value of type `any`                                                                                                                                                                                                                @typescript-eslint/no-unsafe-return
+  36:36  error    Unsafe member access .name on an `any` value                                                                                                                                                                                                          @typescript-eslint/no-unsafe-member-access
+  37:26  error    Unsafe member access .name on an `any` value                                                                                                                                                                                                          @typescript-eslint/no-unsafe-member-access
+  64:41  error    Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                                             @typescript-eslint/prefer-nullish-coalescing
+  67:56  error    Unsafe member access .message on an `any` value                                                                                                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  72:9   error    Unnecessary conditional, value is always falsy                                                                                                                                                                                                        @typescript-eslint/no-unnecessary-condition
+  72:17  error    Unnecessary optional chain on a non-nullish value                                                                                                                                                                                                     @typescript-eslint/no-unnecessary-condition
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppPanels\AppCard.tsx
+  37:63  error  Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?                                                                            @typescript-eslint/no-misused-spread
+  38:21  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                            @typescript-eslint/prefer-nullish-coalescing
+  38:34  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                            @typescript-eslint/prefer-nullish-coalescing
+  43:21  error  `titleTypographyProps` is deprecated. Use `slotProps.title` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppPanels\AppTabbedPanel.tsx
+  19:33  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  20:41  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  35:24  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  36:42  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppProgress\AppLoadingOverlay.tsx
+  21:25  error  Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppProgress\AppProgress.tsx
+  24:99  error  Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?  @typescript-eslint/no-misused-spread
+  60:35  error  Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?  @typescript-eslint/no-misused-spread
+  61:21  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppProgress\AppSkeleton.tsx
+  23:56  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  35:56  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  51:93  error  Unnecessary conditional, comparison is always true, since `"circular" === "circular"` is true              @typescript-eslint/no-unnecessary-condition
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppRadioGroup.tsx
+  26:38  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  26:51  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  34:47  error  Unsafe member access .message on an `any` value                                                            @typescript-eslint/no-unsafe-member-access
+  38:9   error  Unnecessary conditional, value is always falsy                                                             @typescript-eslint/no-unnecessary-condition
+  38:17  error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+  38:55  error  Unsafe assignment of an `any` value                                                                        @typescript-eslint/no-unsafe-assignment
+  38:73  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppSelect.tsx
+  21:38  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  21:51  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  27:25  error  Unsafe assignment of an `any` value                                                                        @typescript-eslint/no-unsafe-assignment
+  27:32  error  Unsafe member access .message on an `any` value                                                            @typescript-eslint/no-unsafe-member-access
+  27:40  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  37:9   error  Unnecessary conditional, value is always falsy                                                             @typescript-eslint/no-unnecessary-condition
+  37:17  error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+  38:54  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppTextArea.tsx
+  19:38  error  Unexpected any. Specify a different type                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  19:51  error  Unexpected any. Specify a different type                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  20:15  error  Unsafe assignment of an `any` value                                                                                                                                                                                           @typescript-eslint/no-unsafe-assignment
+  20:40  error  Unsafe member access .value on an `any` value                                                                                                                                                                                 @typescript-eslint/no-unsafe-member-access
+  20:54  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                     @typescript-eslint/prefer-nullish-coalescing
+  27:39  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                     @typescript-eslint/prefer-nullish-coalescing
+  31:39  error  Unsafe member access .message on an `any` value                                                                                                                                                                               @typescript-eslint/no-unsafe-member-access
+  31:47  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                     @typescript-eslint/prefer-nullish-coalescing
+  35:17  error  `inputProps` is deprecated. Use `slotProps.htmlInput` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  37:29  error  `inputProps` is deprecated. Use `slotProps.htmlInput` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  43:9   error  Unnecessary conditional, value is always falsy                                                                                                                                                                                @typescript-eslint/no-unnecessary-condition
+  43:17  error  Unnecessary optional chain on a non-nullish value                                                                                                                                                                             @typescript-eslint/no-unnecessary-condition
+  44:54  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                     @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppTextField.tsx
+  16:38  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  16:51  error  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  21:25  error  Unsafe assignment of an `any` value                                                                        @typescript-eslint/no-unsafe-assignment
+  21:32  error  Unsafe member access .message on an `any` value                                                            @typescript-eslint/no-unsafe-member-access
+  21:40  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  25:9   error  Unnecessary conditional, value is always falsy                                                             @typescript-eslint/no-unnecessary-condition
+  25:17  error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+  26:54  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\components\ui\AppToast\AppToast.tsx
+  25:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                       react-refresh/only-export-components
+  83:17  error    `TransitionProps` is deprecated. Use `slotProps.transition` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  84:17  error    `TransitionComponent` is deprecated. Use `slots.transition` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\ChangePasswordForm.tsx
+  18:39  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\ForgotPasswordForm.tsx
+  22:39  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                     @typescript-eslint/no-deprecated
+  83:21  error  The autoFocus prop should not be used, as it can reduce usability and accessibility for users  jsx-a11y/no-autofocus
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\LoginForm.tsx
+  39:30  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\ProfileForm.tsx
+  17:32  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                 @typescript-eslint/no-deprecated
+  43:49  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  44:49  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\RegisterForm.tsx
+   28:33  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                       @typescript-eslint/no-deprecated
+   90:25  error  The autoFocus prop should not be used, as it can reduce usability and accessibility for users    jsx-a11y/no-autofocus
+  172:35  error  Unnecessary conditional, comparison is always true, since `Role.Lawyer === Role.Lawyer` is true  @typescript-eslint/no-unnecessary-condition
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\ResetPasswordForm.tsx
+   26:38  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                 @typescript-eslint/no-deprecated
+   42:25  error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+   42:33  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  109:21  error  The autoFocus prop should not be used, as it can reduce usability and accessibility for users              jsx-a11y/no-autofocus
+  109:39  error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\components\UsageStatsCard.tsx
+   9:35  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                 @typescript-eslint/no-deprecated
+  20:18  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead        @typescript-eslint/no-deprecated
+  21:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead        @typescript-eslint/no-deprecated
+  26:52  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  29:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead        @typescript-eslint/no-deprecated
+  34:53  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  37:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead        @typescript-eslint/no-deprecated
+  42:51  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  45:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead        @typescript-eslint/no-deprecated
+  50:51  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\context\AuthContext.tsx
+   32:64  error    `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                                      @typescript-eslint/no-deprecated
+   38:79  error    Async arrow function has no 'await' expression                                                                                  @typescript-eslint/require-await
+  250:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\pages\ForgotPasswordPage.tsx
+  11:32  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\pages\LoginPage.tsx
+  6:23  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\pages\ProfilePage.tsx
+  12:25  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                           @typescript-eslint/no-deprecated
+  24:14  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  25:18  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  43:18  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\pages\RegisterPage.tsx
+  11:26  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\pages\ResetPasswordPage.tsx
+  11:31  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\pages\UnauthorizedPage.tsx
+  10:30  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\auth\services\cognitoClient.ts
+  20:9   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  20:43  error  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  20:48  error  Unsafe member access .refreshToken on an `any` value  @typescript-eslint/no-unsafe-member-access
+  24:5   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  24:19  error  Unsafe call of an `any` typed value                   @typescript-eslint/no-unsafe-call
+  24:33  error  Unsafe member access .toString on an `any` value      @typescript-eslint/no-unsafe-member-access
+  39:9   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  39:43  error  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  39:48  error  Unsafe member access .refreshToken on an `any` value  @typescript-eslint/no-unsafe-member-access
+  43:5   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  43:19  error  Unsafe call of an `any` typed value                   @typescript-eslint/no-unsafe-call
+  43:33  error  Unsafe member access .toString on an `any` value      @typescript-eslint/no-unsafe-member-access
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\contradiction-analysis\components\AnalysisRequestForm.tsx
+  38:35  error  Invalid type "number" of template literal expression                                                       @typescript-eslint/restrict-template-expressions
+  38:44  error  Invalid type "number" of template literal expression                                                       @typescript-eslint/restrict-template-expressions
+  39:23  error  Forbidden non-null assertion                                                                               @typescript-eslint/no-non-null-assertion
+  44:43  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  50:43  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  50:56  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  60:26  error  Invalid type "number" of template literal expression                                                       @typescript-eslint/restrict-template-expressions
+  96:53  error  Async arrow function 'handleSubmit' has no 'await' expression                                              @typescript-eslint/require-await
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\contradiction-analysis\components\ContradictionAnalysisFlow.test.tsx
+   4:32  error  'vi' is defined but never used  @typescript-eslint/no-unused-vars
+  64:34  error  Forbidden non-null assertion    @typescript-eslint/no-non-null-assertion
+  65:34  error  Forbidden non-null assertion    @typescript-eslint/no-non-null-assertion
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\contradiction-analysis\pages\ContradictionAnalysisPage.tsx
+   1:8   error  'Card' is defined but never used                                            @typescript-eslint/no-unused-vars
+   2:8   error  'CardContent' is defined but never used                                     @typescript-eslint/no-unused-vars
+  16:84  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\dashboard\pages\DashboardPage.tsx
+   22:11  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                           @typescript-eslint/no-deprecated
+   31:11  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                           @typescript-eslint/no-deprecated
+   34:42  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                           @typescript-eslint/no-deprecated
+  122:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  124:30  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  133:60  error  Invalid type "number" of template literal expression                                                 @typescript-eslint/restrict-template-expressions
+  175:18  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  177:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  223:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\document-management\components\DocumentDetail\DocumentDetail.tsx
+   17:5   error  'Stack' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   44:88  error  'setDocuments' is defined but never used                                                             @typescript-eslint/no-unused-vars
+   46:64  error  Passing a string to String() does not change the type or value of the string                         @typescript-eslint/no-unnecessary-type-conversion
+   46:91  error  Passing a string to String() does not change the type or value of the string                         @typescript-eslint/no-unnecessary-type-conversion
+  161:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  162:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  166:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  170:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  174:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  238:59  error  Invalid type "number" of template literal expression                                                 @typescript-eslint/restrict-template-expressions
+  324:93  error  The autoFocus prop should not be used, as it can reduce usability and accessibility for users        jsx-a11y/no-autofocus
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\document-management\components\DocumentDetail\DocumentShareModal.tsx
+  194:37  error  `secondaryTypographyProps` is deprecated. Use `slotProps.secondary` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\document-management\components\DocumentList\DocumentList.tsx
+    6:5   error  'Box' is defined but never used                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+   44:72  error  'setDocuments' is defined but never used                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   85:21  error  `inputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details                 @typescript-eslint/no-deprecated
+  104:52  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                 @typescript-eslint/prefer-nullish-coalescing
+  166:25  error  `InputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\document-management\components\DocumentUploadFlow.test.tsx
+   3:36  error  'beforeEach' is defined but never used  @typescript-eslint/no-unused-vars
+  22:26  error  Forbidden non-null assertion            @typescript-eslint/no-non-null-assertion
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\document-management\pages\DocumentDetailPage.tsx
+  15:84  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\document-management\pages\DocumentManagementPage.tsx
+  17:92  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\CaseFactsForm.tsx
+   40:38  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                            @typescript-eslint/prefer-nullish-coalescing
+   67:55  error  `titleTypographyProps` is deprecated. Use `slotProps.title` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+   70:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+   71:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+   88:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+  104:50  error  `titleTypographyProps` is deprecated. Use `slotProps.title` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  107:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+  108:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+  119:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+  135:52  error  `titleTypographyProps` is deprecated. Use `slotProps.title` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  138:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+  139:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+  160:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\CitationPanel.tsx
+   10:1   error  `@mui/material/MenuItem` import should occur after import of `@mui/material/IconButton`                                                                                                                                             import/order
+   11:1   error  `@mui/material/Select` import should occur after import of `@mui/material/IconButton`                                                                                                                                               import/order
+   12:1   error  `@mui/material/Tooltip` import should occur after import of `@mui/material/Stack`                                                                                                                                                   import/order
+   13:1   error  `@mui/material/Dialog` import should occur after import of `@mui/material/Collapse`                                                                                                                                                 import/order
+   14:1   error  `@mui/material/DialogTitle` import should occur after import of `@mui/material/Collapse`                                                                                                                                            import/order
+   15:1   error  `@mui/material/DialogContent` import should occur after import of `@mui/material/Collapse`                                                                                                                                          import/order
+   16:1   error  `@mui/material/DialogActions` import should occur after import of `@mui/material/Collapse`                                                                                                                                          import/order
+   17:1   error  `@mui/material/TextField` import should occur after import of `@mui/material/Stack`                                                                                                                                                 import/order
+   86:56  error  Unnecessary optional chain on a non-nullish value                                                                                                                                                                                   @typescript-eslint/no-unnecessary-condition
+   97:28  error  Invalid type "number" of template literal expression                                                                                                                                                                                @typescript-eslint/restrict-template-expressions
+  100:23  error  Forbidden non-null assertion                                                                                                                                                                                                        @typescript-eslint/no-non-null-assertion
+  129:59  error  Unsafe argument of type `any` assigned to a parameter of type `SetStateAction<"Standard" | "Bluebook" | "OSCOLA">`                                                                                                                  @typescript-eslint/no-unsafe-argument
+  129:77  error  Unexpected any. Specify a different type                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+  234:59  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+  241:63  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+  248:33  error  `InputLabelProps` is deprecated. Use `slotProps.inputLabel` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  249:62  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+  259:61  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+  269:78  error  Unnecessary optional chain on a non-nullish value                                                                                                                                                                                   @typescript-eslint/no-unnecessary-condition
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\DocumentTypeSelector.tsx
+   63:14  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                         @typescript-eslint/no-deprecated
+   65:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                         @typescript-eslint/no-deprecated
+   93:30  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                         @typescript-eslint/no-deprecated
+   94:34  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                         @typescript-eslint/no-deprecated
+   98:65  error  `paragraph` is deprecated. Use the `component` prop instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  120:34  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                         @typescript-eslint/no-deprecated
+  138:71  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                   @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\DraftEditor.tsx
+   11:1   error  `@mui/material/Stack` import should occur after import of `@mui/material/Snackbar`                   import/order
+   12:1   error  `@mui/material/IconButton` import should occur after import of `@mui/material/Divider`               import/order
+   13:1   error  `@mui/material/Tooltip` import should occur after import of `@mui/material/Snackbar`                 import/order
+   14:1   error  `@mui/material/Grid` import should occur after import of `@mui/material/Divider`                     import/order
+   15:1   error  `@mui/material/Menu` import should occur after import of `@mui/material/Divider`                     import/order
+   16:1   error  `@mui/material/MenuItem` import should occur after import of `@mui/material/Divider`                 import/order
+   17:1   error  `@mui/material/Dialog` import should occur after import of `@mui/material/CircularProgress`          import/order
+   18:1   error  `@mui/material/DialogTitle` import should occur after import of `@mui/material/CircularProgress`     import/order
+   19:1   error  `@mui/material/DialogContent` import should occur after import of `@mui/material/CircularProgress`   import/order
+   20:1   error  `@mui/material/List` import should occur after import of `@mui/material/Divider`                     import/order
+   21:1   error  `@mui/material/ListItem` import should occur after import of `@mui/material/Divider`                 import/order
+   22:1   error  `@mui/material/ListItemText` import should occur after import of `@mui/material/Divider`             import/order
+   23:1   error  `@mui/material/ListItemButton` import should occur after import of `@mui/material/Divider`           import/order
+   88:35  error  Invalid type "number" of template literal expression                                                 @typescript-eslint/restrict-template-expressions
+  118:9   error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  130:15  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  131:15  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  131:27  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  131:34  error  Unsafe member access .getSelection on an `any` value                                                 @typescript-eslint/no-unsafe-member-access
+  134:19  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  134:34  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  134:34  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  134:41  error  Unsafe member access .getModel on an `any` value                                                     @typescript-eslint/no-unsafe-member-access
+  134:52  error  Unsafe member access .getValueInRange on an `any` value                                              @typescript-eslint/no-unsafe-member-access
+  135:55  error  Invalid type "any" of template literal expression                                                    @typescript-eslint/restrict-template-expressions
+  135:93  error  Invalid type "any" of template literal expression                                                    @typescript-eslint/restrict-template-expressions
+  137:13  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  137:20  error  Unsafe member access .executeEdits on an `any` value                                                 @typescript-eslint/no-unsafe-member-access
+  138:17  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  143:13  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  143:20  error  Unsafe member access .focus on an `any` value                                                        @typescript-eslint/no-unsafe-member-access
+  150:15  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  151:15  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  151:26  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  151:33  error  Unsafe member access .getPosition on an `any` value                                                  @typescript-eslint/no-unsafe-member-access
+  154:13  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  154:20  error  Unsafe member access .executeEdits on an `any` value                                                 @typescript-eslint/no-unsafe-member-access
+  156:21  error  Unsafe argument of type `any` assigned to a parameter of type `number`                               @typescript-eslint/no-unsafe-argument
+  156:30  error  Unsafe member access .lineNumber on an `any` value                                                   @typescript-eslint/no-unsafe-member-access
+  157:21  error  Unsafe argument of type `any` assigned to a parameter of type `number`                               @typescript-eslint/no-unsafe-argument
+  157:30  error  Unsafe member access .column on an `any` value                                                       @typescript-eslint/no-unsafe-member-access
+  158:21  error  Unsafe argument of type `any` assigned to a parameter of type `number`                               @typescript-eslint/no-unsafe-argument
+  158:30  error  Unsafe member access .lineNumber on an `any` value                                                   @typescript-eslint/no-unsafe-member-access
+  159:21  error  Unsafe argument of type `any` assigned to a parameter of type `number`                               @typescript-eslint/no-unsafe-argument
+  159:30  error  Unsafe member access .column on an `any` value                                                       @typescript-eslint/no-unsafe-member-access
+  164:13  error  Unsafe call of an `any` typed value                                                                  @typescript-eslint/no-unsafe-call
+  164:20  error  Unsafe member access .focus on an `any` value                                                        @typescript-eslint/no-unsafe-member-access
+  170:22  error  Invalid type "number" of template literal expression                                                 @typescript-eslint/restrict-template-expressions
+  223:19  error  Unsafe assignment of an `any` value                                                                  @typescript-eslint/no-unsafe-assignment
+  224:22  error  Unsafe argument of type `any` assigned to a parameter of type `string | string[]`                    @typescript-eslint/no-unsafe-argument
+  235:14  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  237:18  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  329:18  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead  @typescript-eslint/no-deprecated
+  358:69  error  Invalid type "number" of template literal expression                                                 @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\DraftGenerationFlow.test.tsx
+  25:34  error  Forbidden non-null assertion                                                                               @typescript-eslint/no-non-null-assertion
+  45:71  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+  54:59  error  Unnecessary optional chain on a non-nullish value                                                          @typescript-eslint/no-unnecessary-condition
+  54:96  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\DraftGenerator.tsx
+  59:50  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\components\PrecedentSelector.tsx
+    7:8   error  'CardContent' is defined but never used                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+    8:8   error  'CardHeader' is defined but never used                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+   60:27  error  Invalid type "number" of template literal expression                                                                                                                                                                                @typescript-eslint/restrict-template-expressions
+   62:38  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+   63:36  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                                                           @typescript-eslint/prefer-nullish-coalescing
+   63:40  error  Forbidden non-null assertion                                                                                                                                                                                                        @typescript-eslint/no-non-null-assertion
+   99:17  error  `InputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details            @typescript-eslint/no-deprecated
+  108:14  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                                 @typescript-eslint/no-deprecated
+  110:22  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                                 @typescript-eslint/no-deprecated
+  117:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                                 @typescript-eslint/no-deprecated
+  144:87  error  Invalid type "number" of template literal expression                                                                                                                                                                                @typescript-eslint/restrict-template-expressions
+  202:33  error  `InputLabelProps` is deprecated. Use `slotProps.inputLabel` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\draft-generation\pages\DraftGenerationPage.tsx
+  19:33  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                 @typescript-eslint/no-deprecated
+  89:38  error  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\help\pages\HelpCenterPage.tsx
+   48:35  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace                                                                                                                                                @typescript-eslint/no-deprecated
+   77:21  error  `InputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  119:26  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                       @typescript-eslint/no-deprecated
+  121:34  error  `Grid` is deprecated. Use the [`Grid2`](https://mui.com/material-ui/react-grid2/) component instead                                                                                                                       @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\legal-research\components\AdvancedFilters.tsx
+  130:25  error  `InputLabelProps` is deprecated. Use `slotProps.inputLabel` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  139:25  error  `InputLabelProps` is deprecated. Use `slotProps.inputLabel` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\legal-research\components\ExportResultsPanel.tsx
+  108:41  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  116:47  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  145:71  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\legal-research\components\LegalResearchFlow.test.tsx
+   4:32  error  'vi' is defined but never used  @typescript-eslint/no-unused-vars
+  40:53  error  Forbidden non-null assertion    @typescript-eslint/no-non-null-assertion
+  40:70  error  Forbidden non-null assertion    @typescript-eslint/no-non-null-assertion
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\legal-research\components\ResultsList.tsx
+   92:25  error  `inputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  179:29  error  `inputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+  179:71  error  Invalid type "number" of template literal expression                                                                                                                                                       @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\legal-research\components\SearchBar.tsx
+   12:27  error  'useEffect' is defined but never used                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+   80:33  error  Unsafe object destructuring of a property with an `any` value                                                                                                                                                             @typescript-eslint/no-unsafe-assignment
+   82:38  error  Unsafe assignment of an `any` value                                                                                                                                                                                       @typescript-eslint/no-unsafe-assignment
+  100:29  error  `InputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\legal-research\pages\LegalResearchPage.tsx
+   17:38  error  'LegalCase' is defined but never used                                       @typescript-eslint/no-unused-vars
+   27:31  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+  182:29  error  Invalid type "number" of template literal expression                        @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\translation\components\SideBySideView\SideBySideView.tsx
+   38:49  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+   47:46  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+   58:39  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  186:59  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  231:5   error  'overallConfidence' is defined but never used         @typescript-eslint/no-unused-vars
+  277:48  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  280:47  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  288:48  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  291:47  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\translation\components\TranslationExportBar\TranslationExportBar.tsx
+   11:5    error  'ButtonGroup' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   24:62   error  'Table' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   24:69   error  'TableRow' is defined but never used                                                                     @typescript-eslint/no-unused-vars
+   24:79   error  'TableCell' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   24:90   error  'WidthType' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   24:101  error  'BorderStyle' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   52:5    error  'segments' is defined but never used                                                                     @typescript-eslint/no-unused-vars
+  130:19   error  Unsafe assignment of an `any` value                                                                      @typescript-eslint/no-unsafe-assignment
+  131:22   error  Unsafe argument of type `any` assigned to a parameter of type `string | string[]`                        @typescript-eslint/no-unsafe-argument
+  167:19   error  Unsafe assignment of an `any` value                                                                      @typescript-eslint/no-unsafe-assignment
+  168:19   error  Unsafe assignment of an `any` value                                                                      @typescript-eslint/no-unsafe-assignment
+  169:22   error  Unsafe argument of type `any` assigned to a parameter of type `string | string[]`                        @typescript-eslint/no-unsafe-argument
+  170:22   error  Unsafe argument of type `any` assigned to a parameter of type `string | string[]`                        @typescript-eslint/no-unsafe-argument
+  187:18   error  Unnecessary conditional, comparison is always true, since `"pdf-bilingual" === "pdf-bilingual"` is true  @typescript-eslint/no-unnecessary-condition
+  200:50   error  Unnecessary optional chain on a non-nullish value                                                        @typescript-eslint/no-unnecessary-condition
+  238:21   error  `PaperProps` is deprecated. Use `slotProps.paper` instead                                                @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\translation\components\TranslationInput\TranslationInput.tsx
+  129:29  error  `InputProps` is deprecated. Use `slotProps.input` instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\translation\components\TranslationProgress\TranslationProgress.tsx
+  121:39  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  125:41  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  126:41  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\features\translation\pages\TranslationPage.tsx
+  26:29  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\main.tsx
+  14:1  error  `virtual:pwa-register` import should occur before import of `@app/App`  import/order
+  36:9  error  Unnecessary conditional, value is always truthy                         @typescript-eslint/no-unnecessary-condition
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\mocks\handlers.ts
+  97:46  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+  98:48  error  Invalid type "number" of template literal expression  @typescript-eslint/restrict-template-expressions
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\api\axios.ts
+   46:11  error  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined              @typescript-eslint/no-unnecessary-condition
+   46:15  error  Unnecessary optional chain on a non-nullish value                                                               @typescript-eslint/no-unnecessary-condition
+   47:14  error  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined              @typescript-eslint/no-unnecessary-condition
+   47:18  error  Unnecessary optional chain on a non-nullish value                                                               @typescript-eslint/no-unnecessary-condition
+   49:18  error  Unnecessary optional chain on a non-nullish value                                                               @typescript-eslint/no-unnecessary-condition
+   90:14  error  Expected the Promise rejection reason to be an Error                                                            @typescript-eslint/prefer-promise-reject-errors
+  108:5   error  Prefer using nullish coalescing operator (`??=`) instead of an assignment expression, as it is simpler to read  @typescript-eslint/prefer-nullish-coalescing
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\accessibility\KeyboardHelpModal.tsx
+  58:59  error  The autoFocus prop should not be used, as it can reduce usability and accessibility for users  jsx-a11y/no-autofocus
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\accessibility\SkipNav.test.tsx
+  20:15  error  'styles' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\error\DefaultErrorFallback.tsx
+  36:68  error  `paragraph` is deprecated. Use the `component` prop instead. This prop will be removed in v7. See [Migrating from deprecated APIs](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/) for more details  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\feedback\ErrorFallback.tsx
+  16:80  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\feedback\GlobalErrorBoundary.tsx
+  41:29  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\ui\DocumentUpload\DocumentUpload.tsx
+  51:12  error    Operands of '+' operations must be a number or string. Got `number` + `string`                                          @typescript-eslint/restrict-plus-operands
+  51:69  error    Invalid operand for a '+' operation. Operands must each be a number or string. Got `string | undefined`                 @typescript-eslint/restrict-plus-operands
+  65:56  error    'fileRejections' is defined but never used                                                                              @typescript-eslint/no-unused-vars
+  65:89  error    '_event' is defined but never used                                                                                      @typescript-eslint/no-unused-vars
+  82:8   warning  React Hook useCallback has a missing dependency: 'handleUpdateFiles'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\ui\DocumentUpload\__tests__\DocumentUpload.test.tsx
+  2:32  error  'vi' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\ui\FullPageLoader.tsx
+  9:80  error  `JSX` is deprecated. Use `React.JSX` instead of the global `JSX` namespace  @typescript-eslint/no-deprecated
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\components\ui\OptimizedImage.tsx
+  35:67  error  Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?  @typescript-eslint/no-misused-spread
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\src\shared\hooks\useKeyboardShortcuts.test.ts
+   7:30  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   8:33  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  57:16  error  A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+Consider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. 
+If a function does not access `this`, it can be annotated with `this: void`  @typescript-eslint/unbound-method
+
+E:\Nyaya Sahayak\Nyaya-Sahayak\vitest.setup.ts
+  0:0  error  Parsing error: "parserOptions.project" has been provided for @typescript-eslint/parser.
+The file was not found in any of the provided project(s): vitest.setup.ts
+
+Γ£û 411 problems (405 errors, 6 warnings)
+  21 errors and 0 warnings potentially fixable with the `--fix` option.
+

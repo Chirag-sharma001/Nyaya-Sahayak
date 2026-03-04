@@ -26,8 +26,8 @@ describe('registerSchema', () => {
         });
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.error.issues[0].message).toBe("Passwords don't match.");
-            expect(result.error.issues[0].path).toContain('confirmPassword');
+            expect(result.error.issues[0]?.message).toBe("Passwords don't match.");
+            expect(result.error.issues[0]?.path).toContain('confirmPassword');
         }
     });
 
@@ -38,8 +38,8 @@ describe('registerSchema', () => {
         });
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.error.issues[0].message).toBe('Bar Council ID is required for Lawyers.');
-            expect(result.error.issues[0].path).toContain('barCouncilId');
+            expect(result.error.issues[0]?.message).toBe('Bar Council ID is required for Lawyers.');
+            expect(result.error.issues[0]?.path).toContain('barCouncilId');
         }
     });
 
@@ -60,7 +60,7 @@ describe('registerSchema', () => {
         });
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.error.issues[0].message).toContain('Password must contain at least one uppercase');
+            expect(result.error.issues[0]?.message).toContain('Password must contain at least one uppercase');
         }
     });
 
@@ -74,7 +74,7 @@ describe('registerSchema', () => {
         expect(result.success).toBe(false);
         if (!result.success) {
             // Because of the 'min(2)' after 'trim()', it should catch this
-            const errPaths = result.error.issues.map(i => i.path[0]);
+            const errPaths = result.error.issues.map((i) => i.path[0]);
             expect(errPaths).toContain('firstName');
             expect(errPaths).toContain('lastName');
         }

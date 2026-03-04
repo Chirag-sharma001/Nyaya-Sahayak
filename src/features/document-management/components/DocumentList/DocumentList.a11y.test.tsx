@@ -13,7 +13,9 @@ const mockDocuments = [
         fileType: 'application/pdf',
         uploadedAt: new Date('2023-01-01T10:00:00Z').toISOString(),
         status: 'uploaded' as const,
-        size: 1024,
+        pageCount: 5,
+        ownerId: 'user1',
+        sharedWith: [],
     },
     {
         documentId: 'doc-2',
@@ -21,7 +23,9 @@ const mockDocuments = [
         fileType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         uploadedAt: new Date('2023-01-02T11:00:00Z').toISOString(),
         status: 'indexed' as const,
-        size: 2048,
+        pageCount: 12,
+        ownerId: 'user1',
+        sharedWith: [],
     }
 ];
 
@@ -61,12 +65,13 @@ describe('DocumentList Accessibility', () => {
 
         // Tab again to reach the View Document button (we skip some elements for brevity)
         const viewButtons = screen.getAllByRole('button', { name: /View document/i });
-        while (!viewButtons[0].matches(':focus') && tabCount < 30) {
+        const firstViewBtn = viewButtons[0] as HTMLElement;
+        while (!firstViewBtn.matches(':focus') && tabCount < 30) {
             await user.tab();
             tabCount++;
         }
 
-        expect(viewButtons[0]).toHaveFocus();
+        expect(firstViewBtn).toHaveFocus();
 
         // Simulate 'Enter' on the View document button
         // Since we are checking accessibility semantics, ensuring it can be focused and triggered is key

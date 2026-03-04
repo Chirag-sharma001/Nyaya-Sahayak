@@ -17,8 +17,6 @@ import {
     FormControl,
     Stack,
     Tooltip,
-    Button,
-    Alert,
 } from '@mui/material';
 import CircularProgress from '@mui/material/CircularProgress';
 import React, { useState, useMemo } from 'react';
@@ -66,7 +64,7 @@ const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) =
 
 export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, selectedDocs, onSelectionChange }) => {
     const [typeFilter, setTypeFilter] = useState<string>('all');
-    const [hasTriedProceeding, setHasTriedProceeding] = useState(false);
+
 
     // Filter out any documents that aren't inherently "selectable" for the UI overall view if necessary,
     // but requirements state: "Only documents with status === 'indexed' can be selected."
@@ -117,15 +115,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
     const isAllSelected = selectableCount > 0 && selectedDocs.length === selectableCount;
     const isIndeterminate = selectedDocs.length > 0 && selectedDocs.length < selectableCount;
 
-    const validSelection = selectedDocs.length >= 2;
 
-    const handleProceed = () => {
-        setHasTriedProceeding(true);
-        if (validSelection) {
-            console.log('Proceeding to Analysis with docs:', selectedDocs);
-            // Next steps for Task 5.2/5.3 would happen here.
-        }
-    };
 
     return (
         <Card>
@@ -263,22 +253,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
                     </Table>
                 </TableContainer>
 
-                {hasTriedProceeding && !validSelection && (
-                    <Alert severity="error" sx={{ mt: 2 }}>
-                        You must select at least two indexed documents to perform a contradiction analysis.
-                    </Alert>
-                )}
 
-                <Box sx={{ mt: 3, display: 'flex', justifyContent: 'flex-end' }}>
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        onClick={handleProceed}
-                        disabled={!validSelection}
-                    >
-                        Analyze Selected Documents ({selectedDocs.length})
-                    </Button>
-                </Box>
             </CardContent>
         </Card>
     );

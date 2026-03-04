@@ -18,7 +18,7 @@ describe('loginSchema', () => {
         });
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.error.issues[0].message).toBe('Enter a valid email address.');
+            expect(result.error.issues[0]?.message).toBe('Enter a valid email address.');
         }
     });
 
@@ -29,7 +29,7 @@ describe('loginSchema', () => {
         });
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.error.issues[0].message).toBe('Password must be at least 8 characters long.');
+            expect(result.error.issues[0]?.message).toBe('Password must be at least 8 characters long.');
         }
     });
 

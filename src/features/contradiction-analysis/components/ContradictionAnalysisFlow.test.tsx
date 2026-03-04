@@ -1,7 +1,7 @@
 import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import type { DocumentData } from '@app/routes/AppRouter';
 import { ROUTE_PATHS } from '@app/routes/routePaths';
@@ -16,7 +16,9 @@ const mockDocuments: DocumentData[] = [
         fileType: 'pdf',
         uploadedAt: new Date().toISOString(),
         status: 'indexed',
-        size: 1024,
+        pageCount: 10,
+        ownerId: 'user1',
+        sharedWith: [],
     },
     {
         documentId: 'doc-2',
@@ -24,7 +26,9 @@ const mockDocuments: DocumentData[] = [
         fileType: 'pdf',
         uploadedAt: new Date().toISOString(),
         status: 'indexed',
-        size: 2048,
+        pageCount: 8,
+        ownerId: 'user1',
+        sharedWith: [],
     }
 ];
 
@@ -52,13 +56,8 @@ describe('Contradiction Analysis Flow', () => {
         expect(submitBtn).toBeDisabled();
 
         // 2. Select Documents
-        // Click the checkboxes for the two documents
         const checkboxes = screen.getAllByRole('checkbox');
-        // The first usually is "Select All" if there's a table header, but let's just click the specific document rows
-        // Assume document titles are row identifiers or the checkboxes themselves are reachable
 
-        // Find row checkboxes (skip potentially the "select all" in header if there is one)
-        // If there are 3 checkboxes (1 header, 2 rows), click the 2 rows
         if (checkboxes.length >= 2) {
             await act(async () => {
                 await user.click(checkboxes[checkboxes.length - 1]!);
@@ -92,12 +91,10 @@ describe('Contradiction Analysis Flow', () => {
         expect(screen.getByText(/processing content/i)).toBeInTheDocument();
 
         // 6. Verify Navigation to Report Page
-        // ContradictionAnalysisReportPage should now be rendered
         await waitFor(() => {
             expect(screen.getByText(/analysis report/i)).toBeInTheDocument();
         }, { timeout: 4000 });
 
-        // Check if report elements are present (the mock generates contradictions)
         expect(screen.getByText(/summary statistics/i)).toBeInTheDocument();
         expect(screen.getByText(/contradictions/i)).toBeInTheDocument();
     });
