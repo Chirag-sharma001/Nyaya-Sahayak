@@ -10,7 +10,7 @@ export interface Shortcut {
     action: () => void;
 }
 
-export const useKeyboardShortcuts = (shortcuts: Array<Shortcut>) => {
+export const useKeyboardShortcuts = (shortcuts: Shortcut[]) => {
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
             // Don't trigger if focus is on form elements
@@ -35,6 +35,6 @@ export const useKeyboardShortcuts = (shortcuts: Array<Shortcut>) => {
         };
 
         window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
+        return () => { window.removeEventListener('keydown', handleKeyDown); };
     }, [shortcuts]);
 };

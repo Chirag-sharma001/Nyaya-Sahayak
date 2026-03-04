@@ -5,13 +5,18 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import {
     Box, Checkbox, IconButton, Typography,
     Chip, TextField, MenuItem, Select, InputAdornment, Stack, Tooltip, CircularProgress,
-    Toolbar, SelectChangeEvent
+    Toolbar
 } from '@mui/material';
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import type { DocumentData } from '@app/routes/AppRouter';
-import { AppDataTable, ColumnDef, AppCard } from '../../../../components/ui';
+
+import { AppDataTable, AppCard } from '../../../../components/ui';
+
+import type { ColumnDef} from '../../../../components/ui';
+import type { SelectChangeEvent
+} from '@mui/material';
 
 const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) => {
     switch (status) {
@@ -76,7 +81,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                 <Checkbox
                     color="primary"
                     checked={selected.includes(row.documentId)}
-                    onClick={(e) => handleClickCheckbox(e, row.documentId)}
+                    onClick={(e) => { handleClickCheckbox(e, row.documentId); }}
                     inputProps={{ 'aria-label': `select document ${row.fileName}` }}
                 />
             )
@@ -86,7 +91,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
             label: 'File Name',
             sortable: true,
             renderCell: (row: DocumentData) => (
-                <Typography variant="body2" fontWeight="medium" sx={{ cursor: 'pointer' }} onClick={() => navigate(`/documents/${row.documentId}`)}>
+                <Typography variant="body2" fontWeight="medium" sx={{ cursor: 'pointer' }} onClick={() => { navigate(`/documents/${row.documentId}`); }}>
                     {row.fileName}
                 </Typography>
             )
@@ -157,7 +162,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                         size="small"
                         placeholder="Search by file name..."
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={(e) => { setSearchQuery(e.target.value); }}
                         InputProps={{ startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> }}
                         sx={{ width: { xs: '100%', sm: '250px' } }}
                     />
@@ -165,7 +170,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                     <Select
                         size="small"
                         value={statusFilter}
-                        onChange={(e: SelectChangeEvent) => setStatusFilter(e.target.value)}
+                        onChange={(e: SelectChangeEvent) => { setStatusFilter(e.target.value); }}
                         displayEmpty
                         startAdornment={<InputAdornment position="start"><FilterListIcon fontSize="small" /></InputAdornment>}
                         sx={{ width: { xs: '100%', sm: '200px' } }}

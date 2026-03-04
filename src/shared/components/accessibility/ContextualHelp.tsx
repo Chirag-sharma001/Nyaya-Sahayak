@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import {
     IconButton,
     Popover,
@@ -6,7 +6,7 @@ import {
     Box,
     Tooltip,
 } from '@mui/material';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import React, { useState } from 'react';
 
 export interface ContextualHelpProps {
     title: string;

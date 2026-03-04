@@ -9,8 +9,8 @@ import { ROUTE_PATHS } from '@app/routes/routePaths';
 
 import { Role } from '@features/auth/types/auth.types';
 
-import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
 import { FeatureErrorBoundary } from '@shared/components/error';
+import { FullPageLoader } from '@shared/components/ui/FullPageLoader';
 
 const LoginPage = lazy(async () => import('@features/auth/pages/LoginPage'));
 const RegisterPage = lazy(async () => import('@features/auth/pages/RegisterPage'));
@@ -37,6 +37,7 @@ const DraftGenerationPage = lazy(
 );
 const TranslationPage = lazy(async () => import('@features/translation/pages/TranslationPage'));
 const HelpCenterPage = lazy(async () => import('@features/help/pages/HelpCenterPage'));
+const DashboardPage = lazy(async () => import('@features/dashboard/pages/DashboardPage'));
 
 // Define types and initial mock data for the UI-level Document Simulation
 export interface SharedUser {
@@ -74,114 +75,113 @@ const initialMockDocuments: DocumentData[] = [
   { documentId: '8', fileName: 'Old_Lease_Agreement.pdf', fileType: 'application/pdf', documentType: 'contract', uploadedAt: '2022-05-12T08:00:00Z', status: 'pendingDeletion', pageCount: 22, ownerId: 'user1', sharedWith: [] },
 ];
 
-export const AppRouter = (): JSX.Element => {
+export const AppRouter = (): React.JSX.Element => {
   const [documents, setDocuments] = useState<DocumentData[]>(initialMockDocuments);
 
   return (
-    <BrowserRouter>
-      <Suspense fallback={<FullPageLoader label="Loading route..." />}>
-        <Routes>
-          <Route element={<AuthLayout />}>
-            <Route path={ROUTE_PATHS.login} element={<LoginPage />} />
-            <Route path={ROUTE_PATHS.register} element={<RegisterPage />} />
-            <Route path={ROUTE_PATHS.forgotPassword} element={<ForgotPasswordPage />} />
-            <Route path={ROUTE_PATHS.resetPassword} element={<ResetPasswordPage />} />
-          </Route>
+    <Suspense fallback={<FullPageLoader label="Loading route..." />}>
+      <Routes>
+        <Route element={<AuthLayout />}>
+          <Route path={ROUTE_PATHS.login} element={<LoginPage />} />
+          <Route path={ROUTE_PATHS.register} element={<RegisterPage />} />
+          <Route path={ROUTE_PATHS.forgotPassword} element={<ForgotPasswordPage />} />
+          <Route path={ROUTE_PATHS.resetPassword} element={<ResetPasswordPage />} />
+        </Route>
 
-          <Route path={ROUTE_PATHS.unauthorized} element={<UnauthorizedPage />} />
+        <Route path={ROUTE_PATHS.unauthorized} element={<UnauthorizedPage />} />
+
+        <Route
+          element={
+            <ProtectedRoute>
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path={ROUTE_PATHS.root} element={<Navigate replace to={ROUTE_PATHS.dashboard} />} />
+          <Route path={ROUTE_PATHS.dashboard} element={<DashboardPage />} />
+          <Route path={ROUTE_PATHS.profile} element={<ProfilePage />} />
 
           <Route
+            path={ROUTE_PATHS.documents}
             element={
-              <ProtectedRoute>
-                <MainLayout />
+              <FeatureErrorBoundary featureName="Document Management">
+                <DocumentManagementPage documents={documents} setDocuments={setDocuments} />
+              </FeatureErrorBoundary>
+            }
+          />
+          <Route
+            path={ROUTE_PATHS.documentDetail}
+            element={
+              <FeatureErrorBoundary featureName="Document Details">
+                <DocumentDetailPage documents={documents} setDocuments={setDocuments} />
+              </FeatureErrorBoundary>
+            }
+          />
+
+          <Route
+            path={ROUTE_PATHS.contradictionAnalysis}
+            element={
+              <FeatureErrorBoundary featureName="Contradiction Analysis">
+                <ContradictionAnalysisPage documents={documents} />
+              </FeatureErrorBoundary>
+            }
+          />
+          <Route
+            path={ROUTE_PATHS.contradictionAnalysisReport}
+            element={
+              <FeatureErrorBoundary featureName="Analysis Report">
+                <ContradictionAnalysisReportPage />
+              </FeatureErrorBoundary>
+            }
+          />
+          <Route
+            path={ROUTE_PATHS.legalResearch}
+            element={
+              <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
+                <FeatureErrorBoundary featureName="Legal Research">
+                  <LegalResearchPage />
+                </FeatureErrorBoundary>
               </ProtectedRoute>
             }
-          >
-            <Route path={ROUTE_PATHS.root} element={<Navigate replace to={ROUTE_PATHS.documents} />} />
-            <Route path={ROUTE_PATHS.profile} element={<ProfilePage />} />
+          />
+          <Route
+            path={ROUTE_PATHS.legalResearchCase}
+            element={
+              <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
+                <FeatureErrorBoundary featureName="Case Details">
+                  <LegalCaseDetailsPage />
+                </FeatureErrorBoundary>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTE_PATHS.draftGeneration}
+            element={
+              <FeatureErrorBoundary featureName="Draft Generation">
+                <DraftGenerationPage />
+              </FeatureErrorBoundary>
+            }
+          />
+          <Route
+            path={ROUTE_PATHS.translation}
+            element={
+              <FeatureErrorBoundary featureName="Translation">
+                <TranslationPage />
+              </FeatureErrorBoundary>
+            }
+          />
+          <Route
+            path={ROUTE_PATHS.help}
+            element={
+              <FeatureErrorBoundary featureName="Help Center">
+                <HelpCenterPage />
+              </FeatureErrorBoundary>
+            }
+          />
+        </Route>
 
-            <Route
-              path={ROUTE_PATHS.documents}
-              element={
-                <FeatureErrorBoundary featureName="Document Management">
-                  <DocumentManagementPage documents={documents} setDocuments={setDocuments} />
-                </FeatureErrorBoundary>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.documentDetail}
-              element={
-                <FeatureErrorBoundary featureName="Document Details">
-                  <DocumentDetailPage documents={documents} setDocuments={setDocuments} />
-                </FeatureErrorBoundary>
-              }
-            />
-
-            <Route
-              path={ROUTE_PATHS.contradictionAnalysis}
-              element={
-                <FeatureErrorBoundary featureName="Contradiction Analysis">
-                  <ContradictionAnalysisPage documents={documents} />
-                </FeatureErrorBoundary>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.contradictionAnalysisReport}
-              element={
-                <FeatureErrorBoundary featureName="Analysis Report">
-                  <ContradictionAnalysisReportPage />
-                </FeatureErrorBoundary>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.legalResearch}
-              element={
-                <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
-                  <FeatureErrorBoundary featureName="Legal Research">
-                    <LegalResearchPage />
-                  </FeatureErrorBoundary>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.legalResearchCase}
-              element={
-                <ProtectedRoute allowedRoles={[Role.Judge, Role.Admin]}>
-                  <FeatureErrorBoundary featureName="Case Details">
-                    <LegalCaseDetailsPage />
-                  </FeatureErrorBoundary>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.draftGeneration}
-              element={
-                <FeatureErrorBoundary featureName="Draft Generation">
-                  <DraftGenerationPage />
-                </FeatureErrorBoundary>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.translation}
-              element={
-                <FeatureErrorBoundary featureName="Translation">
-                  <TranslationPage />
-                </FeatureErrorBoundary>
-              }
-            />
-            <Route
-              path={ROUTE_PATHS.help}
-              element={
-                <FeatureErrorBoundary featureName="Help Center">
-                  <HelpCenterPage />
-                </FeatureErrorBoundary>
-              }
-            />
-          </Route>
-
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 };

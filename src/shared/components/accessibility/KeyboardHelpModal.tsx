@@ -14,12 +14,12 @@ import {
     Chip
 } from '@mui/material';
 
-import { Shortcut } from '@shared/hooks/useKeyboardShortcuts';
+import type { Shortcut } from '@shared/hooks/useKeyboardShortcuts';
 
 interface KeyboardHelpModalProps {
     open: boolean;
     onClose: () => void;
-    shortcuts: Array<Shortcut>;
+    shortcuts: Shortcut[];
 }
 
 export const KeyboardHelpModal = ({ open, onClose, shortcuts }: KeyboardHelpModalProps) => {

@@ -3,6 +3,7 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import { Box, Button, Typography, Paper, Stack } from '@mui/material';
 import React from 'react';
+
 import type { FallbackProps } from 'react-error-boundary';
 
 interface DefaultErrorFallbackProps extends FallbackProps {

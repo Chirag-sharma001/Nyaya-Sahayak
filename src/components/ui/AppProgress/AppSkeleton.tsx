@@ -1,6 +1,8 @@
-import React from 'react';
-import Skeleton, { SkeletonProps } from '@mui/material/Skeleton';
+import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
+import React from 'react';
+
+import type { SkeletonProps } from '@mui/material/Skeleton';
 
 export interface AppSkeletonProps extends SkeletonProps {
     count?: number;

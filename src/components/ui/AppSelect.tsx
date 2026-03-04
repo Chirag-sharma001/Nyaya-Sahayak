@@ -1,9 +1,13 @@
-import React from 'react';
-import { useFormContext, Controller, RegisterOptions } from 'react-hook-form';
-import TextField, { TextFieldProps } from '@mui/material/TextField';
 import MenuItem from '@mui/material/MenuItem';
+import TextField from '@mui/material/TextField';
+import React from 'react';
+import { useFormContext, Controller } from 'react-hook-form';
 
-export type AppSelectOption = { label: string; value: string | number };
+import type { TextFieldProps } from '@mui/material/TextField';
+import type { RegisterOptions } from 'react-hook-form';
+
+
+export interface AppSelectOption { label: string; value: string | number }
 
 export type AppSelectProps = Omit<TextFieldProps, 'name'> & {
     name: string;

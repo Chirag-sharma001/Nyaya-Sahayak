@@ -8,9 +8,9 @@ import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import DialogActions from '@mui/material/DialogActions';
 import Grid from '@mui/material/Grid';
 import InputAdornment from '@mui/material/InputAdornment';
 import Link from '@mui/material/Link';
@@ -60,7 +60,7 @@ export const PrecedentSelector: React.FC<PrecedentSelectorProps> = ({ onBack, on
             id: `manual-${Date.now()}`,
             title: manualEntry.title || 'Untitled Case',
             court: manualEntry.court || 'Unknown Court',
-            date: manualEntry.date || (new Date().toISOString().split('T')[0] as string),
+            date: manualEntry.date || (new Date().toISOString().split('T')[0]!),
             summary: manualEntry.summary || '',
             relevanceScore: 1.0 // Manual entries are assumed highly relevant
         };

@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import AddIcon from '@mui/icons-material/Add';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import EditIcon from '@mui/icons-material/Edit';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import VerifiedIcon from '@mui/icons-material/Verified';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import Stack from '@mui/material/Stack';
-import IconButton from '@mui/material/IconButton';
+import Card from '@mui/material/Card';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Tooltip from '@mui/material/Tooltip';
@@ -15,15 +17,12 @@ import DialogActions from '@mui/material/DialogActions';
 import TextField from '@mui/material/TextField';
 import Collapse from '@mui/material/Collapse';
 import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import React, { useState } from 'react';
 
-import AddIcon from '@mui/icons-material/Add';
-import VerifiedIcon from '@mui/icons-material/Verified';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
-import EditIcon from '@mui/icons-material/Edit';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-
-import { Precedent } from '../types/precedent.types';
+import type { Precedent } from '../types/precedent.types';
 
 export interface Citation extends Precedent {
     isVerified?: boolean;
@@ -96,9 +95,9 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
             // Add new
             const newCitation: Citation = {
                 id: `cit-${Date.now()}`,
-                title: editingCitation.title!,
+                title: editingCitation.title,
                 court: editingCitation.court ?? 'Unknown Court',
-                date: (editingCitation.date ?? new Date().toISOString().split('T')[0]) as string,
+                date: (editingCitation.date ?? new Date().toISOString().split('T')[0])!,
                 summary: editingCitation.summary ?? '',
                 isVerified: false
             };
@@ -116,7 +115,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                         Citations ({citations.length})
                     </Typography>
                     <Tooltip title="Add New Citation">
-                        <IconButton aria-label="Add new citation" onClick={() => handleOpenEdit()} color="primary" size="small">
+                        <IconButton aria-label="Add new citation" onClick={() => { handleOpenEdit(); }} color="primary" size="small">
                             <AddIcon />
                         </IconButton>
                     </Tooltip>
@@ -127,7 +126,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                     <Select
                         size="small"
                         value={formatStyle}
-                        onChange={(e) => setFormatStyle(e.target.value as any)}
+                        onChange={(e) => { setFormatStyle(e.target.value as any); }}
                         sx={{ flex: 1, bgcolor: 'background.paper', height: 32 }}
                     >
                         <MenuItem value="Standard">Standard</MenuItem>
@@ -149,7 +148,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                             <Card key={citation.id} variant="outlined" sx={{ bgcolor: 'background.default' }}>
                                 <Box sx={{ p: 1.5 }}>
                                     <Stack direction="row" alignItems="flex-start" justifyContent="space-between">
-                                        <Box sx={{ flex: 1, mr: 1, cursor: 'pointer' }} onClick={() => handleToggleExpand(citation.id)}>
+                                        <Box sx={{ flex: 1, mr: 1, cursor: 'pointer' }} onClick={() => { handleToggleExpand(citation.id); }}>
                                             <Typography variant="subtitle2" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                                                 {citation.title}
                                                 {citation.isVerified ? (
@@ -169,7 +168,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                         <IconButton
                                             aria-label="Toggle citation details"
                                             size="small"
-                                            onClick={() => handleToggleExpand(citation.id)}
+                                            onClick={() => { handleToggleExpand(citation.id); }}
                                             sx={{ transform: expandedId === citation.id ? 'rotate(180deg)' : 'none', transition: '0.2s' }}
                                         >
                                             <ExpandMoreIcon fontSize="small" />
@@ -188,7 +187,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                                     size="small"
                                                     variant="outlined"
                                                     startIcon={<ContentCopyIcon />}
-                                                    onClick={() => handleInsert(citation)}
+                                                    onClick={() => { handleInsert(citation); }}
                                                     sx={{ flex: 1 }}
                                                 >
                                                     Insert
@@ -197,7 +196,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                                     size="small"
                                                     variant="outlined"
                                                     startIcon={<EditIcon />}
-                                                    onClick={() => handleOpenEdit(citation)}
+                                                    onClick={() => { handleOpenEdit(citation); }}
                                                     sx={{ flex: 1 }}
                                                 >
                                                     Edit
@@ -207,7 +206,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                                         size="small"
                                                         variant="contained"
                                                         color="success"
-                                                        onClick={() => verifyCitation(citation.id)}
+                                                        onClick={() => { verifyCitation(citation.id); }}
                                                         sx={{ width: '100%', mt: 1 }}
                                                     >
                                                         Verify Citation
@@ -224,7 +223,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
             </Box>
 
             {/* Edit Dialog */}
-            <Dialog open={editDialogOpen} onClose={() => setEditDialogOpen(false)} fullWidth maxWidth="sm">
+            <Dialog open={editDialogOpen} onClose={() => { setEditDialogOpen(false); }} fullWidth maxWidth="sm">
                 <DialogTitle>{editingCitation?.id ? 'Edit Citation' : 'Add New Citation'}</DialogTitle>
                 <DialogContent dividers>
                     <Stack spacing={3} sx={{ mt: 1 }}>
@@ -233,14 +232,14 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                             fullWidth
                             required
                             value={editingCitation?.title || ''}
-                            onChange={(e) => setEditingCitation(prev => ({ ...prev, title: e.target.value }))}
+                            onChange={(e) => { setEditingCitation(prev => ({ ...prev, title: e.target.value })); }}
                         />
                         <Stack direction="row" spacing={2}>
                             <TextField
                                 label="Court"
                                 fullWidth
                                 value={editingCitation?.court || ''}
-                                onChange={(e) => setEditingCitation(prev => ({ ...prev, court: e.target.value }))}
+                                onChange={(e) => { setEditingCitation(prev => ({ ...prev, court: e.target.value })); }}
                             />
                             <TextField
                                 label="Date/Year"
@@ -248,7 +247,7 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                                 type="date"
                                 InputLabelProps={{ shrink: true }}
                                 value={editingCitation?.date || ''}
-                                onChange={(e) => setEditingCitation(prev => ({ ...prev, date: e.target.value }))}
+                                onChange={(e) => { setEditingCitation(prev => ({ ...prev, date: e.target.value })); }}
                             />
                         </Stack>
                         <TextField
@@ -258,12 +257,12 @@ export const CitationPanel: React.FC<CitationPanelProps> = ({
                             multiline
                             rows={4}
                             value={editingCitation?.summary || ''}
-                            onChange={(e) => setEditingCitation(prev => ({ ...prev, summary: e.target.value }))}
+                            onChange={(e) => { setEditingCitation(prev => ({ ...prev, summary: e.target.value })); }}
                         />
                     </Stack>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => setEditDialogOpen(false)}>Cancel</Button>
+                    <Button onClick={() => { setEditDialogOpen(false); }}>Cancel</Button>
                     <Button
                         onClick={handleSaveEdit}
                         variant="contained"

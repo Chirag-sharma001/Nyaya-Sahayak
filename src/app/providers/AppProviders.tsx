@@ -1,4 +1,6 @@
 
+import { BrowserRouter } from 'react-router-dom';
+
 import { QueryProvider } from '@app/providers/QueryProvider';
 import { AppThemeProvider } from '@app/providers/ThemeProvider';
 import { ToastProvider } from '@app/providers/ToastProvider';
@@ -12,7 +14,9 @@ export const AppProviders = ({ children }: PropsWithChildren): JSX.Element => {
     <QueryProvider>
       <AppThemeProvider>
         <ToastProvider>
-          <AuthProvider>{children}</AuthProvider>
+          <BrowserRouter>
+            <AuthProvider>{children}</AuthProvider>
+          </BrowserRouter>
         </ToastProvider>
       </AppThemeProvider>
     </QueryProvider>

@@ -1,4 +1,7 @@
-import React, { useRef, useCallback } from 'react';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ErrorIcon from '@mui/icons-material/Error';
+import GavelIcon from '@mui/icons-material/Gavel';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import {
     Box,
     Typography,
@@ -6,10 +9,7 @@ import {
     Stack,
     Chip,
 } from '@mui/material';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import ErrorIcon from '@mui/icons-material/Error';
-import GavelIcon from '@mui/icons-material/Gavel';
+import React, { useRef, useCallback } from 'react';
 
 // Legal terms commonly preserved in translation that should be highlighted
 const LEGAL_TERMS = [

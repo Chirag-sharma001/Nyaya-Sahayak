@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { registerSchema } from './register.schema';
+
 import { Role } from '@features/auth/types/auth.types';
+
+import { registerSchema } from './register.schema';
 
 describe('registerSchema', () => {
     const validData = {

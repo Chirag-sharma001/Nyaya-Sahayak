@@ -1,10 +1,14 @@
-import React, { useCallback } from 'react';
-import { useFormContext, Controller, RegisterOptions } from 'react-hook-form';
-import { useDropzone, DropzoneOptions } from 'react-dropzone';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import FormHelperText from '@mui/material/FormHelperText';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import Box from '@mui/material/Box';
+import FormHelperText from '@mui/material/FormHelperText';
+import Typography from '@mui/material/Typography';
+import React, { useCallback } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { useFormContext, Controller } from 'react-hook-form';
+
+import type { DropzoneOptions } from 'react-dropzone';
+import type { RegisterOptions } from 'react-hook-form';
+
 
 export interface AppFileInputProps {
     name: string;

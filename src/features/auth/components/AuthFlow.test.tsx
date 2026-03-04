@@ -1,12 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
 
 import { AuthProvider } from '@features/auth/context/AuthContext';
+import { useAuth } from '@features/auth/hooks/useAuth';
+
 import { LoginForm } from './LoginForm';
 import { RegisterForm } from './RegisterForm';
-import { useAuth } from '@features/auth/hooks/useAuth';
 
 // A mock component to see user state
 const Dashboard = () => {

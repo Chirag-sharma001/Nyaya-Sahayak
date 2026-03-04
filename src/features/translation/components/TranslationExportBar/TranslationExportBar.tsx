@@ -1,4 +1,10 @@
-import React, { useState } from 'react';
+import ArticleIcon from '@mui/icons-material/Article';
+import CheckIcon from '@mui/icons-material/Check';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import FileDownloadIcon from '@mui/icons-material/FileDownload';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
+import TextSnippetIcon from '@mui/icons-material/TextSnippet';
+import ViewColumnIcon from '@mui/icons-material/ViewColumn';
 import {
     Box,
     Button,
@@ -15,17 +21,11 @@ import {
     Divider,
     CircularProgress,
 } from '@mui/material';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import FileDownloadIcon from '@mui/icons-material/FileDownload';
-import CheckIcon from '@mui/icons-material/Check';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
-import ArticleIcon from '@mui/icons-material/Article';
-import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import ViewColumnIcon from '@mui/icons-material/ViewColumn';
-
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
 import jsPDF from 'jspdf';
-import { TextSegment } from '../SideBySideView';
+import React, { useState } from 'react';
+
+import type { TextSegment } from '../SideBySideView';
 
 export type ExportFormat = 'txt' | 'docx' | 'pdf' | 'pdf-bilingual';
 
@@ -63,7 +63,7 @@ export const TranslationExportBar: React.FC<TranslationExportBarProps> = ({
         try {
             await navigator.clipboard.writeText(translatedText);
             setCopied(true);
-            setTimeout(() => setCopied(false), 2500);
+            setTimeout(() => { setCopied(false); }, 2500);
         } catch {
             setSnackbarMsg('Failed to copy. Please copy manually.');
             setSnackbarOpen(true);
@@ -226,7 +226,7 @@ export const TranslationExportBar: React.FC<TranslationExportBarProps> = ({
                     variant="contained"
                     size="small"
                     startIcon={isExporting ? <CircularProgress size={14} color="inherit" /> : <FileDownloadIcon />}
-                    onClick={(e) => setExportMenuAnchor(e.currentTarget)}
+                    onClick={(e) => { setExportMenuAnchor(e.currentTarget); }}
                     disabled={isExporting}
                 >
                     Export
@@ -234,7 +234,7 @@ export const TranslationExportBar: React.FC<TranslationExportBarProps> = ({
                 <Menu
                     anchorEl={exportMenuAnchor}
                     open={Boolean(exportMenuAnchor)}
-                    onClose={() => setExportMenuAnchor(null)}
+                    onClose={() => { setExportMenuAnchor(null); }}
                     PaperProps={{ sx: { minWidth: 220 } }}
                 >
                     <MenuItem onClick={() => handleMenuItemClick('txt')} dense>
@@ -276,10 +276,10 @@ export const TranslationExportBar: React.FC<TranslationExportBarProps> = ({
             <Snackbar
                 open={snackbarOpen}
                 autoHideDuration={3000}
-                onClose={() => setSnackbarOpen(false)}
+                onClose={() => { setSnackbarOpen(false); }}
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
             >
-                <Alert onClose={() => setSnackbarOpen(false)} severity="success" sx={{ width: '100%' }}>
+                <Alert onClose={() => { setSnackbarOpen(false); }} severity="success" sx={{ width: '100%' }}>
                     {snackbarMsg}
                 </Alert>
             </Snackbar>

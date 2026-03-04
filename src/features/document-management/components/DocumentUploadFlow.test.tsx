@@ -19,7 +19,7 @@ describe('Document Upload Flow', () => {
 
         // Find input and simulate uplaod bypassing strict drop event which requires deep firing
         // The easiest way to trigger react-dropzone is getting the hidden input and uploading via userEvent
-        const uploader = document.querySelector('input[type="file"]') as HTMLInputElement;
+        const uploader = document.querySelector('input[type="file"]')!;
 
         await act(async () => {
             await user.upload(uploader, file);

@@ -1,5 +1,7 @@
+import { Box } from '@mui/material';
 import React from 'react';
-import { Box, BoxProps } from '@mui/material';
+
+import type { BoxProps } from '@mui/material';
 
 export interface OptimizedImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
     src: string;

@@ -14,7 +14,7 @@ describe('useKeyboardShortcuts', () => {
     });
 
     it('adds and removes keydown event listener', () => {
-        const { unmount } = renderHook(() => useKeyboardShortcuts([]));
+        const { unmount } = renderHook(() => { useKeyboardShortcuts([]); });
 
         expect(addEventListenerSpy).toHaveBeenCalledWith('keydown', expect.any(Function));
 
@@ -32,7 +32,7 @@ describe('useKeyboardShortcuts', () => {
             action: actionMock
         }];
 
-        renderHook(() => useKeyboardShortcuts(shortcuts));
+        renderHook(() => { useKeyboardShortcuts(shortcuts); });
 
         // Get the registered handler
         const handler = addEventListenerSpy.mock.calls[0][1];
@@ -66,7 +66,7 @@ describe('useKeyboardShortcuts', () => {
             action: actionMock
         }];
 
-        renderHook(() => useKeyboardShortcuts(shortcuts));
+        renderHook(() => { useKeyboardShortcuts(shortcuts); });
         const handler = addEventListenerSpy.mock.calls[0][1];
 
         // Simulate typing "f" inside an input box

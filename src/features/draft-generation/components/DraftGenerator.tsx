@@ -1,18 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import Stack from '@mui/material/Stack';
-import LinearProgress from '@mui/material/LinearProgress';
 import CircularProgress from '@mui/material/CircularProgress';
-import Alert from '@mui/material/Alert';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import LinearProgress from '@mui/material/LinearProgress';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import React, { useState, useEffect } from 'react';
 
-import { DocumentTemplate } from '../types/template.types';
-import { CaseFactsFormValues } from '../schemas/caseFacts.schema';
-import { Precedent } from '../types/precedent.types';
+import type { CaseFactsFormValues } from '../schemas/caseFacts.schema';
+import type { Precedent } from '../types/precedent.types';
+import type { DocumentTemplate } from '../types/template.types';
 
 interface DraftGeneratorProps {
     template: DocumentTemplate;
@@ -69,7 +69,7 @@ export const DraftGenerator: React.FC<DraftGeneratorProps> = ({
             setEstimatedTimeRemaining((prev) => Math.max(0, prev - (intervalMs / 1000)));
         }, intervalMs);
 
-        return () => clearInterval(interval);
+        return () => { clearInterval(interval); };
     }, [isCompleted, template.name, precedents.length]);
 
     return (

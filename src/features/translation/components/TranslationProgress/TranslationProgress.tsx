@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import CancelIcon from '@mui/icons-material/Cancel';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import {
     Box,
     Card,
@@ -10,11 +11,12 @@ import {
     CircularProgress,
     Chip,
 } from '@mui/material';
-import CancelIcon from '@mui/icons-material/Cancel';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import React, { useEffect, useRef } from 'react';
 
-import { SideBySideView, TextSegment } from '../SideBySideView';
+import { SideBySideView } from '../SideBySideView';
 import { TranslationExportBar } from '../TranslationExportBar';
+
+import type { TextSegment } from '../SideBySideView';
 
 export type TranslationStatus = 'idle' | 'translating' | 'completed' | 'error';
 

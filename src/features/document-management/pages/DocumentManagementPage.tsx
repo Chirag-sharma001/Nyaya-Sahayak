@@ -5,8 +5,8 @@ import React from 'react';
 import type { DocumentData } from '@app/routes/AppRouter';
 
 import { DocumentUpload } from '@shared/components/ui/DocumentUpload';
-import { AppCard } from '../../../components/ui';
 
+import { AppCard } from '../../../components/ui';
 import { DocumentList } from '../components/DocumentList';
 
 interface DocumentManagementPageProps {

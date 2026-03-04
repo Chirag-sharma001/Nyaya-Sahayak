@@ -1,5 +1,6 @@
-import React from 'react';
 import Backdrop from '@mui/material/Backdrop';
+import React from 'react';
+
 import { AppSpinner } from './AppProgress';
 
 export interface AppLoadingOverlayProps {

@@ -1,8 +1,8 @@
-import SearchIcon from '@mui/icons-material/Search';
 import ArticleIcon from '@mui/icons-material/Article';
-import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
+import SearchIcon from '@mui/icons-material/Search';
 import {
     Box,
     Container,
@@ -73,7 +73,7 @@ export const HelpCenterPage = (): JSX.Element => {
                     variant="outlined"
                     placeholder="Search for help..."
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => { setSearchQuery(e.target.value); }}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">

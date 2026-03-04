@@ -1,9 +1,12 @@
-import React from 'react';
-import { useFormContext, Controller, RegisterOptions } from 'react-hook-form';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox, { CheckboxProps } from '@mui/material/Checkbox';
+import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
+import React from 'react';
+import { useFormContext, Controller } from 'react-hook-form';
+
+import type { CheckboxProps } from '@mui/material/Checkbox';
+import type { RegisterOptions } from 'react-hook-form';
 
 export type AppCheckboxProps = CheckboxProps & {
     name: string;

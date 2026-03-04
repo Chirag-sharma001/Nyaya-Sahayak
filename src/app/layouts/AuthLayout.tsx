@@ -4,7 +4,7 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { Outlet } from 'react-router-dom';
 
-export const AuthLayout = (): JSX.Element => {
+export const AuthLayout = (): React.JSX.Element => {
   return (
     <Box
       component="main"

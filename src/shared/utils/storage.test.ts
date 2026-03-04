@@ -1,4 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
+
 import { storage } from './storage';
 
 describe('storage utility', () => {

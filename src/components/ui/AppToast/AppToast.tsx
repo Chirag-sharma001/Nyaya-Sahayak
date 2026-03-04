@@ -1,7 +1,10 @@
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import Snackbar from '@mui/material/Snackbar';
-import Alert, { AlertColor } from '@mui/material/Alert';
+import Alert from '@mui/material/Alert';
 import Slide from '@mui/material/Slide';
+import Snackbar from '@mui/material/Snackbar';
+import React, { createContext, useContext, useState, useCallback } from 'react';
+
+import type { AlertColor } from '@mui/material/Alert';
+import type { ReactNode } from 'react';
 
 export interface ToastMessage {
     id: number;
@@ -63,10 +66,10 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     };
 
     const methods = React.useMemo<ToastContextType>(() => ({
-        success: (m, d) => addToast(m, 'success', d),
-        error: (m, d) => addToast(m, 'error', d),
-        warning: (m, d) => addToast(m, 'warning', d),
-        info: (m, d) => addToast(m, 'info', d),
+        success: (m, d) => { addToast(m, 'success', d); },
+        error: (m, d) => { addToast(m, 'error', d); },
+        warning: (m, d) => { addToast(m, 'warning', d); },
+        info: (m, d) => { addToast(m, 'info', d); },
     }), [addToast]);
 
     return (

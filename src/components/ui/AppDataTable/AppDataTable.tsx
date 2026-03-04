@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import {
     Table,
     TableBody,
@@ -12,6 +11,7 @@ import {
     Box,
     Typography,
 } from '@mui/material';
+import React, { useState } from 'react';
 
 export interface ColumnDef<T> {
     id: keyof T | string;
@@ -147,7 +147,7 @@ export function AppDataTable<T>({
                                         <TableSortLabel
                                             active={orderBy === column.id}
                                             direction={orderBy === column.id ? order : 'asc'}
-                                            onClick={() => handleRequestSort(column.id)}
+                                            onClick={() => { handleRequestSort(column.id); }}
                                         >
                                             {column.label}
                                         </TableSortLabel>

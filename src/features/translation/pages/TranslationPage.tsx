@@ -1,14 +1,17 @@
-import { useState, useRef } from 'react';
+import { Box } from '@mui/material';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { Box } from '@mui/material';
+import { useState, useRef } from 'react';
 
 import { LanguageSelector } from '../components/LanguageSelector';
 import { TranslationInput } from '../components/TranslationInput';
-import { TranslationProgress, TranslationStatus, TranslationResult } from '../components/TranslationProgress';
-import { SupportedLanguageCode, SUPPORTED_LANGUAGES } from '../types/translation.types';
+import { TranslationProgress } from '../components/TranslationProgress';
+import { SUPPORTED_LANGUAGES } from '../types/translation.types';
+
+import type { TranslationStatus, TranslationResult } from '../components/TranslationProgress';
+import type { SupportedLanguageCode} from '../types/translation.types';
 
 const MOCK_TRANSLATION_RESULTS: Record<string, string> = {
   hi: 'यह एक अनुवादित कानूनी दस्तावेज़ का नमूना है। भारतीय कानून के अंतर्गत सभी पक्षों के अधिकार सुरक्षित हैं।',

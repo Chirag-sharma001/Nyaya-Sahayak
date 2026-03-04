@@ -1,10 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import Editor, { useMonaco } from '@monaco-editor/react';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import FormatBoldIcon from '@mui/icons-material/FormatBold';
+import FormatItalicIcon from '@mui/icons-material/FormatItalic';
+import HistoryIcon from '@mui/icons-material/History';
+import TitleIcon from '@mui/icons-material/Title';
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import Grid from '@mui/material/Grid';
@@ -18,25 +22,20 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import CircularProgress from '@mui/material/CircularProgress';
+import Divider from '@mui/material/Divider';
 import Snackbar from '@mui/material/Snackbar';
-import Alert from '@mui/material/Alert';
-
+import Typography from '@mui/material/Typography';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import jsPDF from 'jspdf';
+import React, { useState, useEffect, useRef } from 'react';
 
-import FormatBoldIcon from '@mui/icons-material/FormatBold';
-import FormatItalicIcon from '@mui/icons-material/FormatItalic';
-import TitleIcon from '@mui/icons-material/Title';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import HistoryIcon from '@mui/icons-material/History';
+import CitationPanel from './CitationPanel';
 
-import Editor, { useMonaco } from '@monaco-editor/react';
+import type { Citation } from './CitationPanel';
+import type { CaseFactsFormValues } from '../schemas/caseFacts.schema';
+import type { Precedent } from '../types/precedent.types';
+import type { DocumentTemplate } from '../types/template.types';
 
-import { DocumentTemplate } from '../types/template.types';
-import { CaseFactsFormValues } from '../schemas/caseFacts.schema';
-import { Precedent } from '../types/precedent.types';
-
-import CitationPanel, { Citation } from './CitationPanel';
 
 export interface DraftVersion {
     id: string;
@@ -112,7 +111,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
             setLastSaved(new Date());
         }, 3000); // Auto-save 3 seconds after last edit
 
-        return () => clearTimeout(timer);
+        return () => { clearTimeout(timer); };
     }, [content]);
 
     const handleEditorDidMount = (editor: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -125,7 +124,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
         }
     };
 
-    const insertFormatting = (prefix: string, suffix: string = '') => {
+    const insertFormatting = (prefix: string, suffix = '') => {
         if (!editorRef.current || !monaco) return;
 
         const editor = editorRef.current;
@@ -241,18 +240,18 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
                         <Box sx={{ p: 1, borderBottom: 1, borderColor: 'divider', bgcolor: 'background.paper', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <Stack direction="row" spacing={1}>
                                 <Tooltip title="Bold (**text**)">
-                                    <IconButton aria-label="Format bold" onClick={() => insertFormatting('**', '**')} size="small">
+                                    <IconButton aria-label="Format bold" onClick={() => { insertFormatting('**', '**'); }} size="small">
                                         <FormatBoldIcon />
                                     </IconButton>
                                 </Tooltip>
                                 <Tooltip title="Italic (*text*)">
-                                    <IconButton aria-label="Format italic" onClick={() => insertFormatting('*', '*')} size="small">
+                                    <IconButton aria-label="Format italic" onClick={() => { insertFormatting('*', '*'); }} size="small">
                                         <FormatItalicIcon />
                                     </IconButton>
                                 </Tooltip>
                                 <Divider orientation="vertical" flexItem />
                                 <Tooltip title="Heading (# Header)">
-                                    <IconButton aria-label="Format heading" onClick={() => insertFormatting('# ')} size="small">
+                                    <IconButton aria-label="Format heading" onClick={() => { insertFormatting('# '); }} size="small">
                                         <TitleIcon />
                                     </IconButton>
                                 </Tooltip>
@@ -264,7 +263,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
                                         <IconButton
                                             aria-label="View version history"
                                             color="primary"
-                                            onClick={() => setHistoryDialogOpen(true)}
+                                            onClick={() => { setHistoryDialogOpen(true); }}
                                             disabled={versions.length === 0}
                                             size="small"
                                         >
@@ -339,7 +338,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
             {/* Version History Dialog */}
             <Dialog
                 open={historyDialogOpen}
-                onClose={() => setHistoryDialogOpen(false)}
+                onClose={() => { setHistoryDialogOpen(false); }}
                 fullWidth
                 maxWidth="sm"
             >
@@ -354,7 +353,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
                             {versions.map((v, index) => (
                                 <React.Fragment key={v.id}>
                                     <ListItem disablePadding>
-                                        <ListItemButton onClick={() => handleRestoreVersion(v.content)}>
+                                        <ListItemButton onClick={() => { handleRestoreVersion(v.content); }}>
                                             <ListItemText
                                                 primary={`Version ${versions.length - index}`}
                                                 secondary={`Saved on ${v.timestamp.toLocaleDateString()} at ${v.timestamp.toLocaleTimeString()}`}
@@ -374,7 +373,7 @@ export const DraftEditor: React.FC<DraftEditorProps> = ({ template, caseFacts, p
             <Menu
                 anchorEl={exportAnchorEl}
                 open={Boolean(exportAnchorEl)}
-                onClose={() => setExportAnchorEl(null)}
+                onClose={() => { setExportAnchorEl(null); }}
             >
                 <MenuItem onClick={handleExportPdf}>
                     Export as .PDF

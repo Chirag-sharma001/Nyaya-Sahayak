@@ -5,6 +5,7 @@ import { App } from '@app/App';
 import { configureAmplify } from '@app/config/amplify';
 import { env } from '@app/config/env';
 import { AppProviders } from '@app/providers/AppProviders';
+
 import { GlobalErrorBoundary } from '@shared/components/error';
 
 import '@styles/global.css';

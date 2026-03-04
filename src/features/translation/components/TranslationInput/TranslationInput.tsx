@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import ClearIcon from '@mui/icons-material/Clear';
 import {
     Box,
     Card,
@@ -11,11 +11,14 @@ import {
     Select,
     MenuItem,
     Stack,
-    IconButton,
-    SelectChangeEvent,
+    IconButton
 } from '@mui/material';
-import ClearIcon from '@mui/icons-material/Clear';
+import React, { useState } from 'react';
+
 import { ContextualHelp } from '@shared/components/accessibility';
+
+import type {
+    SelectChangeEvent} from '@mui/material';
 
 // Mock list of existing user documents for the selector
 const MOCK_DOCUMENTS = [
@@ -81,14 +84,14 @@ export const TranslationInput: React.FC<TranslationInputProps> = ({
                         <Button
                             variant={inputType === 'text' ? 'contained' : 'outlined'}
                             size="small"
-                            onClick={() => setInputType('text')}
+                            onClick={() => { setInputType('text'); }}
                         >
                             Paste Text
                         </Button>
                         <Button
                             variant={inputType === 'document' ? 'contained' : 'outlined'}
                             size="small"
-                            onClick={() => setInputType('document')}
+                            onClick={() => { setInputType('document'); }}
                         >
                             Select Document
                         </Button>

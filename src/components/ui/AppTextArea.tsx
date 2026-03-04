@@ -1,7 +1,11 @@
-import React from 'react';
-import { useFormContext, Controller, RegisterOptions } from 'react-hook-form';
-import TextField, { TextFieldProps } from '@mui/material/TextField';
 import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import React from 'react';
+import { useFormContext, Controller } from 'react-hook-form';
+
+import type { TextFieldProps } from '@mui/material/TextField';
+import type { RegisterOptions } from 'react-hook-form';
+
 
 export type AppTextAreaProps = Omit<TextFieldProps, 'name'> & {
     name: string;

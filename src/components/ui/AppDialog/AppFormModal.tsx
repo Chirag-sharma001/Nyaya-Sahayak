@@ -1,11 +1,14 @@
-import React from 'react';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import IconButton from '@mui/material/IconButton';
+import React from 'react';
+
 import { AppButton } from '../AppButton';
+
+import type { DialogProps } from '@mui/material/Dialog';
 
 export interface AppFormModalProps extends Omit<DialogProps, 'onSubmit'> {
     open: boolean;

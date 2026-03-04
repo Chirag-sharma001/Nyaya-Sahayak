@@ -1,6 +1,9 @@
-import React, { ErrorInfo } from 'react';
+import React from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+
 import { DefaultErrorFallback } from './DefaultErrorFallback';
+
+import type { ErrorInfo } from 'react';
 
 interface FeatureErrorBoundaryProps {
     children: React.ReactNode;

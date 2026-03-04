@@ -1,4 +1,4 @@
-import React from 'react';
+import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import {
     Box,
     FormControl,
@@ -7,11 +7,15 @@ import {
     MenuItem,
     IconButton,
     Typography,
-    SelectChangeEvent,
     Tooltip,
 } from '@mui/material';
-import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
-import { SUPPORTED_LANGUAGE_LIST, SupportedLanguageCode } from '../../types/translation.types';
+import React from 'react';
+
+import { SUPPORTED_LANGUAGE_LIST } from '../../types/translation.types';
+
+import type { SupportedLanguageCode } from '../../types/translation.types';
+import type {
+    SelectChangeEvent} from '@mui/material';
 
 export interface LanguageSelectorProps {
     sourceLanguage: SupportedLanguageCode;

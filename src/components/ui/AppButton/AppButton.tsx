@@ -1,7 +1,9 @@
-import React from 'react';
-import Button, { ButtonProps } from '@mui/material/Button';
+import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { SxProps, Theme } from '@mui/material/styles';
+import React from 'react';
+
+import type { ButtonProps } from '@mui/material/Button';
+import type { SxProps, Theme } from '@mui/material/styles';
 
 // ─── Variant mapping ────────────────────────────────────────────────────────
 // We extend MUI's built-in variant with our custom "ghost" and "danger"

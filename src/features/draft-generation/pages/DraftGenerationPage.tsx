@@ -1,16 +1,18 @@
-import { useState } from 'react';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import DocumentTypeSelector from '../components/DocumentTypeSelector';
+import { useState } from 'react';
+
 import CaseFactsForm from '../components/CaseFactsForm';
-import PrecedentSelector from '../components/PrecedentSelector';
-import DraftGenerator from '../components/DraftGenerator';
+import DocumentTypeSelector from '../components/DocumentTypeSelector';
 import DraftEditor from '../components/DraftEditor';
-import { DocumentTemplate } from '../types/template.types';
-import { CaseFactsFormValues } from '../schemas/caseFacts.schema';
-import { Precedent } from '../types/precedent.types';
+import DraftGenerator from '../components/DraftGenerator';
+import PrecedentSelector from '../components/PrecedentSelector';
+
+import type { CaseFactsFormValues } from '../schemas/caseFacts.schema';
+import type { Precedent } from '../types/precedent.types';
+import type { DocumentTemplate } from '../types/template.types';
 
 type DraftingStep = 'template' | 'facts' | 'precedents' | 'generate' | 'review';
 

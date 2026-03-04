@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
+import { BrowserRouter } from 'react-router-dom';
 import { expect, describe, it } from 'vitest';
 
-import { BrowserRouter } from 'react-router-dom';
 import { ContradictionReportViewer } from './ContradictionReportViewer';
 
 import type { ContradictionReport } from '../types/analysis.types';

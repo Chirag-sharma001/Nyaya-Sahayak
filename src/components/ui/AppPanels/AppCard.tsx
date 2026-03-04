@@ -1,9 +1,11 @@
-import React from 'react';
-import Card, { CardProps } from '@mui/material/Card';
-import CardHeader from '@mui/material/CardHeader';
-import CardContent from '@mui/material/CardContent';
-import CardActions from '@mui/material/CardActions';
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import CardHeader from '@mui/material/CardHeader';
+import React from 'react';
+
+import type { CardProps } from '@mui/material/Card';
 
 export interface AppCardProps extends Omit<CardProps, 'title'> {
     title?: React.ReactNode;

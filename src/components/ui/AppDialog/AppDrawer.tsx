@@ -1,10 +1,12 @@
-import React from 'react';
-import Drawer, { DrawerProps } from '@mui/material/Drawer';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
+import Drawer from '@mui/material/Drawer';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import React from 'react';
+
+import type { DrawerProps } from '@mui/material/Drawer';
 
 export interface AppDrawerProps extends DrawerProps {
     title?: string;
