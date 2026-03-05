@@ -58,6 +58,15 @@ export class ApiStack extends cdk.Stack {
     documents.addMethod('GET', new apigateway.LambdaIntegration(props.lambdaFunctions['listDocuments']), {
       authorizer,
     });
+
+    const documentById = documents.addResource('{documentId}');
+    documentById.addMethod(
+      'DELETE',
+      new apigateway.LambdaIntegration(props.lambdaFunctions['deleteDocumentHandler']),
+      {
+        authorizer,
+      },
+    );
     
     const uploadUrl = documents.addResource('upload-url');
     uploadUrl.addMethod('POST', new apigateway.LambdaIntegration(props.lambdaFunctions['getUploadUrl']), {

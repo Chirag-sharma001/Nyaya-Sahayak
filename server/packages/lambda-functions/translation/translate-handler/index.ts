@@ -12,12 +12,11 @@ export const handler = async (event: APIGatewayProxyEvent, context: Context) => 
       targetLanguage: body.targetLanguage 
     });
 
-    // Use AWS Translate with legal terminology
+    // Use AWS Translate
     const command = new TranslateTextCommand({
       Text: body.text || '',
       SourceLanguageCode: body.sourceLanguage || 'en',
       TargetLanguageCode: body.targetLanguage,
-      TerminologyNames: ['legal-terminology'],
     });
 
     const response = await translate.send(command);

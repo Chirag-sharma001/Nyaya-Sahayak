@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, useCallback } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import { AuthLayout } from '@app/layouts/AuthLayout';
@@ -52,7 +52,7 @@ export interface DocumentData {
   fileType: 'pdf' | 'jpeg' | 'png' | string;
   documentType?: 'FIR' | 'witness_statement' | 'police_report' | 'contract' | 'other';
   uploadedAt: string;
-  status: 'uploaded' | 'processing' | 'indexed' | 'failed' | 'pendingDeletion';
+  status: 'uploaded' | 'processing' | 'indexed' | 'completed' | 'failed' | 'pendingDeletion';
   pageCount: number;
   wordCount?: number;
   ownerId: string;
@@ -67,26 +67,30 @@ export interface DocumentData {
 export const AppRouter = (): JSX.Element => {
   const [documents, setDocuments] = useState<DocumentData[]>([]);
 
-  const refreshDocuments = async (): Promise<void> => {
-    const response = await apiClient.get('/documents');
-    const items = (response.data as any)?.data?.items ?? [];
+  const refreshDocuments = useCallback(async (): Promise<void> => {
+    try {
+      const response = await apiClient.get('/documents');
+      const items = (response.data as any)?.data?.items ?? [];
 
-    const mapped: DocumentData[] = items.map((item: any) => ({
-      documentId: item.documentId,
-      fileName: item.fileName,
-      fileType: item.fileType,
-      uploadedAt: item.uploadedAt,
-      status: item.status === 'pending' ? 'uploaded' : item.status,
-      pageCount: 0,
-      ownerId: item.uploadedBy ?? 'unknown',
-      sharedWith: [],
-    }));
+      const mapped: DocumentData[] = items.map((item: any) => ({
+        documentId: item.documentId,
+        fileName: item.fileName,
+        fileType: item.fileType,
+        uploadedAt: item.uploadedAt,
+        status: item.status === 'pending' ? 'uploaded' : item.status,
+        pageCount: 0,
+        ownerId: item.uploadedBy ?? 'unknown',
+        sharedWith: [],
+      }));
 
-    setDocuments(mapped);
-  };
+      setDocuments(mapped);
+    } catch (error) {
+      console.error('Failed to fetch documents:', error);
+    }
+  }, []);
 
   useEffect(() => {
-    void refreshDocuments();
+    // Initial load removed - let each page fetch its own data when mounted
   }, []);
 
   return (

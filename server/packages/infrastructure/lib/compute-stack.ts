@@ -31,6 +31,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/document-processor/upload-handler/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       environment: {
         DOCUMENTS_TABLE: props.documentsTable.tableName,
         DOCUMENT_BUCKET: props.documentBucket.bucketName,
@@ -43,6 +44,23 @@ export class ComputeStack extends cdk.Stack {
     props.documentsTable.grantReadWriteData(uploadHandler);
 
     this.lambdaFunctions['uploadHandler'] = uploadHandler;
+
+    // Delete Document Handler
+    const deleteDocumentHandler = new NodejsFunction(this, 'DeleteDocumentHandler', {
+      runtime: lambda.Runtime.NODEJS_20_X,
+      entry: path.join(__dirname, '../../lambda-functions/document-processor/delete-document/index.ts'),
+      handler: 'handler',
+      depsLockFilePath,
+      bundling: { forceDockerBundling: false },
+      environment: {
+        DOCUMENTS_TABLE: props.documentsTable.tableName,
+      },
+      timeout: cdk.Duration.seconds(30),
+      memorySize: 512,
+    });
+
+    props.documentsTable.grantWriteData(deleteDocumentHandler);
+    this.lambdaFunctions['deleteDocumentHandler'] = deleteDocumentHandler;
 
     // List Documents Handler (Python)
     const listDocuments = new lambda.Function(this, 'ListDocuments', {
@@ -82,6 +100,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/document-processor/textract-processor/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       timeout: cdk.Duration.minutes(5),
       memorySize: 1024,
     });
@@ -95,6 +114,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/contradiction-analyzer/analyze-handler/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       timeout: cdk.Duration.minutes(5),
       memorySize: 2048,
     });
@@ -124,6 +144,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/draft-generator/draft-handler/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       timeout: cdk.Duration.minutes(3),
       memorySize: 2048,
     });
@@ -136,6 +157,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/translation/translate-handler/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       timeout: cdk.Duration.minutes(2),
       memorySize: 1024,
     });
@@ -148,6 +170,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/draft-generator/draft-storage/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       environment: {
         DRAFTS_TABLE: props.draftsTable.tableName,
         DRAFTS_BUCKET: props.documentBucket.bucketName,
@@ -166,6 +189,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/draft-generator/template-manager/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       environment: {
         TEMPLATES_TABLE: props.templatesTable.tableName,
       },
@@ -182,6 +206,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/translation/glossary-manager/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       environment: {
         GLOSSARY_TABLE: props.glossaryTable.tableName,
       },
@@ -198,6 +223,7 @@ export class ComputeStack extends cdk.Stack {
       entry: path.join(__dirname, '../../lambda-functions/document-processor/opensearch-indexer/index.ts'),
       handler: 'handler',
       depsLockFilePath,
+      bundling: { forceDockerBundling: false },
       environment: {
         DOCUMENTS_TABLE: props.documentsTable.tableName,
       },

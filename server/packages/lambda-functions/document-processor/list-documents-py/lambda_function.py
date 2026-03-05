@@ -6,13 +6,29 @@ dynamodb = boto3.client('dynamodb')
 
 def handler(event, context):
     try:
-        result = dynamodb.scan(
-            TableName=os.environ['DOCUMENTS_TABLE'],
-            Limit=50
-        )
+        # Scan all items with pagination
+        all_items = []
+        last_evaluated_key = None
+        
+        while True:
+            if last_evaluated_key:
+                result = dynamodb.scan(
+                    TableName=os.environ['DOCUMENTS_TABLE'],
+                    ExclusiveStartKey=last_evaluated_key
+                )
+            else:
+                result = dynamodb.scan(
+                    TableName=os.environ['DOCUMENTS_TABLE']
+                )
+            
+            all_items.extend(result.get('Items', []))
+            
+            last_evaluated_key = result.get('LastEvaluatedKey')
+            if not last_evaluated_key:
+                break
         
         documents = []
-        for item in result.get('Items', []):
+        for item in all_items:
             documents.append({
                 'documentId': item.get('documentId', {}).get('S'),
                 'fileName': item.get('fileName', {}).get('S'),

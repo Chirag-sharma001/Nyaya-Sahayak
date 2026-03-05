@@ -11,6 +11,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import type { DocumentData } from '@app/routes/AppRouter';
+import { documentService } from '@features/document-management/services/documentService';
 import { AppDataTable, ColumnDef, AppCard } from '../../../../components/ui';
 
 const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) => {
@@ -21,6 +22,8 @@ const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) =
             );
         case 'indexed':
             return <Chip label="Indexed" color="success" size="small" variant="filled" />;
+        case 'completed':
+            return <Chip label="Completed" color="success" size="small" variant="outlined" />;
         case 'failed':
             return <Chip label="Failed" color="error" size="small" variant="filled" />;
         case 'pendingDeletion':
@@ -41,6 +44,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
     const [selected, setSelected] = useState<string[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [statusFilter, setStatusFilter] = useState<string>('all');
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
@@ -55,6 +59,39 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
         setSelected(prev =>
             prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
         );
+    };
+
+    const handleDeleteDocument = async (id: string) => {
+        const confirmed = window.confirm('Are you sure you want to delete this document?');
+        if (!confirmed) return;
+
+        try {
+            setIsDeleting(true);
+            await documentService.delete(id);
+            setDocuments(prev => prev.filter(doc => doc.documentId !== id));
+            setSelected(prev => prev.filter(docId => docId !== id));
+        } catch (error) {
+            console.error('Failed to delete document', error);
+        } finally {
+            setIsDeleting(false);
+        }
+    };
+
+    const handleDeleteSelected = async () => {
+        if (selected.length === 0) return;
+        const confirmed = window.confirm(`Delete ${selected.length} selected document(s)?`);
+        if (!confirmed) return;
+
+        try {
+            setIsDeleting(true);
+            await Promise.all(selected.map(id => documentService.delete(id)));
+            setDocuments(prev => prev.filter(doc => !selected.includes(doc.documentId)));
+            setSelected([]);
+        } catch (error) {
+            console.error('Failed to delete selected documents', error);
+        } finally {
+            setIsDeleting(false);
+        }
     };
 
     const filteredData = useMemo(() => {
@@ -128,7 +165,13 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                         </IconButton>
                     </Tooltip>
                     <Tooltip title="Delete">
-                        <IconButton aria-label="Delete document" size="small" color="error" disabled={row.status === 'pendingDeletion'} onClick={(e) => { e.stopPropagation(); console.log('Delete', row.documentId); }}>
+                        <IconButton
+                            aria-label="Delete document"
+                            size="small"
+                            color="error"
+                            disabled={row.status === 'pendingDeletion' || isDeleting}
+                            onClick={(e) => { e.stopPropagation(); void handleDeleteDocument(row.documentId); }}
+                        >
                             <DeleteIcon fontSize="small" />
                         </IconButton>
                     </Tooltip>
@@ -173,13 +216,19 @@ export const DocumentList: React.FC<DocumentListProps> = ({ documents, setDocume
                         <MenuItem value="all">All Statuses</MenuItem>
                         <MenuItem value="uploaded">Uploaded</MenuItem>
                         <MenuItem value="processing">Processing</MenuItem>
+                        <MenuItem value="completed">Completed</MenuItem>
                         <MenuItem value="indexed">Indexed</MenuItem>
                         <MenuItem value="failed">Failed</MenuItem>
                     </Select>
 
                     {numSelected > 0 && (
                         <Tooltip title="Delete selected">
-                            <IconButton aria-label="delete selected" color="error">
+                            <IconButton
+                                aria-label="delete selected"
+                                color="error"
+                                disabled={isDeleting}
+                                onClick={() => { void handleDeleteSelected(); }}
+                            >
                                 <DeleteIcon />
                             </IconButton>
                         </Tooltip>
