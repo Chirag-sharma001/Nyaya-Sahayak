@@ -21,48 +21,11 @@ import { ROUTE_PATHS } from '../../../app/routes/routePaths';
 
 import type { DocumentData } from '../../../app/routes/AppRouter';
 import type { ContradictionReport } from '../types/analysis.types';
+import { analysisService } from '../services/analysisService';
 
 interface AnalysisRequestFormProps {
     selectedDocs: DocumentData[];
 }
-
-// Temporary internal mock generator
-const generateMockReport = (docs: DocumentData[]): ContradictionReport => {
-    const docIds = docs.map((d) => d.documentId);
-    const count = Math.floor(Math.random() * (7 - 3 + 1)) + 3; // 3 to 7
-
-    const severities: ('critical' | 'moderate' | 'minor')[] = ['critical', 'moderate', 'minor'];
-
-    const contradictions = Array.from({ length: count }).map((_, i) => {
-        return {
-            contradictionId: `c-${i + 1}-${Date.now()}`,
-            severity: severities[Math.floor(Math.random() * severities.length)]!,
-            description: `Inconsistent statement detected regarding timeline of events. The sequence described varies between the selected documents.`,
-            confidence: Math.floor(Math.random() * (98 - 70 + 1)) + 70, // 70 to 98
-            evidence: [
-                {
-                    documentId: docIds[0] || 'doc0',
-                    pageNumber: 2,
-                    text: "The vehicle was seen leaving the premises at 10:45 PM.",
-                    lineNumbers: [14, 15]
-                },
-                {
-                    documentId: docIds[1] || docIds[0] || 'doc1',
-                    pageNumber: 5,
-                    text: "Security logs confirm the main gates were locked at 10:00 PM and no exits occurred after.",
-                    lineNumbers: [42]
-                }
-            ]
-        };
-    });
-
-    return {
-        reportId: `rep-${Date.now()}`,
-        documentIds: docIds,
-        contradictions,
-        generatedAt: new Date().toISOString(),
-    };
-};
 
 export const AnalysisRequestForm: React.FC<AnalysisRequestFormProps> = ({ selectedDocs }) => {
     const navigate = useNavigate();
@@ -101,18 +64,32 @@ export const AnalysisRequestForm: React.FC<AnalysisRequestFormProps> = ({ select
 
         setIsSubmitting(true);
 
-        // Simulate server processing (2-3 seconds)
-        const delay = Math.floor(Math.random() * (3000 - 2000 + 1)) + 2000;
+        try {
+            const documentIds = selectedDocs.map(d => d.documentId);
+            
+            // Call the backend API to start contradiction analysis
+            const result = await analysisService.startContradictionAnalysis(
+                documentIds,
+                analysisType,
+                notes
+            );
 
-        timeoutRef.current = setTimeout(() => {
-            const mockReport = generateMockReport(selectedDocs);
-            setIsSubmitting(false);
-
-            // Navigate to the placeholder report view, passing state
+            // Navigate to the report page with the analysis ID
             navigate(ROUTE_PATHS.contradictionAnalysisReport, {
-                state: { report: mockReport }
+                state: { 
+                    analysisId: result.analysisId,
+                    documentIds,
+                    analysisType,
+                    notes
+                }
             });
-        }, delay);
+} catch (error) {
+            console.error('Failed to start analysis:', error);
+            // Show error to user - API call failed
+            setHasTriedSubmit(false);
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (

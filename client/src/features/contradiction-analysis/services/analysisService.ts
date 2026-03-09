@@ -10,7 +10,8 @@ import { mapUnknownErrorToServiceError, type ServiceError } from '@shared/api/se
 import type { ApiResponse } from '@shared/api/types';
 
 const ANALYSIS_ENDPOINTS = {
-  base: '/analyses'
+  base: '/analysis',
+  contradictions: '/analysis/contradictions'
 } as const;
 
 export class AnalysisServiceError extends Error {
@@ -97,6 +98,48 @@ export const analysisService = {
   cancel: async (analysisId: string): Promise<void> => {
     try {
       await apiClient.post(`${ANALYSIS_ENDPOINTS.base}/${analysisId}/cancel`);
+    } catch (error: unknown) {
+      throw normalizeAnalysisError(error);
+    }
+  },
+
+  /**
+   * Start a contradiction analysis for the selected documents
+   * @param documentIds Array of document IDs to analyze
+   * @param analysisType Type of analysis to perform
+   * @param notes Optional notes for the analysis
+   */
+  startContradictionAnalysis: async (
+    documentIds: string[],
+    analysisType: string,
+    notes?: string
+  ): Promise<{ analysisId: string; status: string }> => {
+    try {
+      const response = await apiClient.post<ApiResponse<{ analysisId: string; status: string }>>(
+        ANALYSIS_ENDPOINTS.contradictions,
+        {
+          documentIds,
+          analysisType,
+          notes
+        }
+      );
+
+      return unwrap(response.data);
+    } catch (error: unknown) {
+      throw normalizeAnalysisError(error);
+    }
+  },
+
+  /**
+   * Get analysis result by ID
+   */
+  getAnalysisResult: async (analysisId: string): Promise<{ reportId: string; status: string; contradictions?: any[] }> => {
+    try {
+      const response = await apiClient.get<ApiResponse<{ reportId: string; status: string; contradictions?: any[] }>>(
+        `${ANALYSIS_ENDPOINTS.contradictions}/${analysisId}`
+      );
+
+      return unwrap(response.data);
     } catch (error: unknown) {
       throw normalizeAnalysisError(error);
     }

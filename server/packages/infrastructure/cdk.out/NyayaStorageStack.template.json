@@ -383,6 +383,69 @@
     "aws:cdk:path": "NyayaStorageStack/GlossaryTable/Resource"
    }
   },
+  "AnalysesTableEF1B1690": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "analysisId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "createdAt",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "byUser",
+      "KeySchema": [
+       {
+        "AttributeName": "userId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "createdAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "analysisId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "createdAt",
+      "KeyType": "RANGE"
+     }
+    ],
+    "SSESpecification": {
+     "KMSMasterKeyId": {
+      "Fn::GetAtt": [
+       "NyayaEncryptionKeyDC0393EA",
+       "Arn"
+      ]
+     },
+     "SSEEnabled": true,
+     "SSEType": "KMS"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "NyayaStorageStack/AnalysesTable/Resource"
+   }
+  },
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
@@ -441,6 +504,25 @@
    },
    "Export": {
     "Name": "NyayaStorageStack:ExportsOutputRefDocumentBucketAE41E5A9880EA18D"
+   }
+  },
+  "ExportsOutputFnGetAttAnalysesTableEF1B1690Arn0A476141": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AnalysesTableEF1B1690",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputFnGetAttAnalysesTableEF1B1690Arn0A476141"
+   }
+  },
+  "ExportsOutputRefAnalysesTableEF1B1690E622C2B0": {
+   "Value": {
+    "Ref": "AnalysesTableEF1B1690"
+   },
+   "Export": {
+    "Name": "NyayaStorageStack:ExportsOutputRefAnalysesTableEF1B1690E622C2B0"
    }
   },
   "ExportsOutputFnGetAttDraftsTable8090DF58ArnB283BA74": {

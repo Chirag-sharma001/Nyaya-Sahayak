@@ -10,6 +10,7 @@ interface ComputeStackProps extends cdk.StackProps {
     draftsTable: dynamodb.Table;
     templatesTable: dynamodb.Table;
     glossaryTable: dynamodb.Table;
+    analysesTable: dynamodb.Table;
 }
 export declare class ComputeStack extends cdk.Stack {
     readonly lambdaFunctions: {

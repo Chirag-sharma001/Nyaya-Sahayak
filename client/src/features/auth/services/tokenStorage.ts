@@ -108,7 +108,18 @@ export const tokenStorage = {
     return persistedTokens;
   },
 
-  getAccessToken: (): string | null => tokenStorage.getTokens()?.accessToken ?? null,
+  getAccessToken: (): string | null => {
+    // Prefer Cognito tokens if present (Amplify/SSO flow)
+    if (typeof window !== 'undefined') {
+      const cognitoKeys = Object.keys(localStorage).filter(k => k.includes('CognitoIdentityServiceProvider'));
+      const tokenKey = cognitoKeys.find(k => k.includes('accessToken'));
+      if (tokenKey) {
+        return localStorage.getItem(tokenKey);
+      }
+    }
+    // Fallback to our own storage
+    return tokenStorage.getTokens()?.accessToken ?? null;
+  },
 
   setTokens: (tokens: AuthTokens, mode: StorageMode): void => {
     memoryTokens = tokens;

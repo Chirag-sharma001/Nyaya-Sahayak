@@ -7,6 +7,8 @@ interface ApiStackProps extends cdk.StackProps {
     lambdaFunctions: {
         [key: string]: lambda.IFunction;
     };
+    existingUserPoolId: string;
+    existingUserPoolArn: string;
 }
 export declare class ApiStack extends cdk.Stack {
     readonly api: apigateway.RestApi;

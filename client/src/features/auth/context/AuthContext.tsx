@@ -115,8 +115,8 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
   useEffect(() => {
     configureApiClientAuth({
       getAccessToken: () =>
-        ((tokens as any)?.idToken as string | undefined) ??
         tokens?.accessToken ??
+        ((tokens as any)?.idToken as string | undefined) ??
         tokenStorage.getAccessToken(),
       refreshAccessToken,
       onAuthFailure: clearSessionState

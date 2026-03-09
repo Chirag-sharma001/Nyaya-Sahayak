@@ -13,6 +13,7 @@ interface ComputeStackProps extends cdk.StackProps {
   draftsTable: dynamodb.Table;
   templatesTable: dynamodb.Table;
   glossaryTable: dynamodb.Table;
+  analysesTable: dynamodb.Table;
 }
 
 export class ComputeStack extends cdk.Stack {
@@ -76,19 +77,6 @@ export class ComputeStack extends cdk.Stack {
     props.documentsTable.grantWriteData(getUploadUrl);
     this.lambdaFunctions['getUploadUrl'] = getUploadUrl;
 
-    // Textract Processor
-    const textractProcessor = new NodejsFunction(this, 'TextractProcessor', {
-      runtime: lambda.Runtime.NODEJS_18_X,
-      entry: path.join(__dirname, '../../lambda-functions/document-processor/textract-processor/index.ts'),
-      handler: 'handler',
-      depsLockFilePath,
-      timeout: cdk.Duration.minutes(5),
-      memorySize: 1024,
-    });
-
-    props.documentBucket.grantRead(textractProcessor);
-    this.lambdaFunctions['textractProcessor'] = textractProcessor;
-
     // Contradiction Analyzer
     const contradictionAnalyzer = new NodejsFunction(this, 'ContradictionAnalyzer', {
       runtime: lambda.Runtime.NODEJS_18_X,
@@ -97,7 +85,30 @@ export class ComputeStack extends cdk.Stack {
       depsLockFilePath,
       timeout: cdk.Duration.minutes(5),
       memorySize: 2048,
+      environment: {
+        BEDROCK_REGION: process.env.BEDROCK_REGION || 'us-east-1',
+        BEDROCK_MODEL_ID: 'anthropic.claude-3-haiku-20240307-v1:0',
+        DOCUMENTS_TABLE_NAME: props.documentsTable.tableName,
+        ANALYSES_TABLE_NAME: props.analysesTable.tableName,
+        OPENSEARCH_ENDPOINT: process.env.OPENSEARCH_ENDPOINT || '',
+        OPENSEARCH_USER: process.env.OPENSEARCH_USER || 'admin',
+        OPENSEARCH_PASSWORD: process.env.OPENSEARCH_PASSWORD || 'admin',
+      },
     });
+
+    // Grant Bedrock permissions
+    contradictionAnalyzer.addToRolePolicy(new cdk.aws_iam.PolicyStatement({
+      actions: [
+        'bedrock:InvokeModel',
+        'aws-marketplace:ViewSubscriptions',
+        'aws-marketplace:Subscribe'
+      ],
+      resources: ['*'],
+    }));
+
+    // Grant DynamoDB permissions
+    props.documentsTable.grantReadData(contradictionAnalyzer);
+    props.analysesTable.grantReadWriteData(contradictionAnalyzer);
 
     this.lambdaFunctions['contradictionAnalyzer'] = contradictionAnalyzer;
 
@@ -191,21 +202,5 @@ export class ComputeStack extends cdk.Stack {
 
     props.glossaryTable.grantReadData(glossaryManagerHandler);
     this.lambdaFunctions['glossaryManagerHandler'] = glossaryManagerHandler;
-
-    // OpenSearch Indexer Handler
-    const opensearchIndexerHandler = new NodejsFunction(this, 'OpenSearchIndexerHandler', {
-      runtime: lambda.Runtime.NODEJS_18_X,
-      entry: path.join(__dirname, '../../lambda-functions/document-processor/opensearch-indexer/index.ts'),
-      handler: 'handler',
-      depsLockFilePath,
-      environment: {
-        DOCUMENTS_TABLE: props.documentsTable.tableName,
-      },
-      timeout: cdk.Duration.minutes(5),
-      memorySize: 512,
-    });
-
-    props.documentsTable.grantReadWriteData(opensearchIndexerHandler);
-    this.lambdaFunctions['opensearchIndexerHandler'] = opensearchIndexerHandler;
   }
 }

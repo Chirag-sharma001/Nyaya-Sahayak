@@ -47,6 +47,8 @@ const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) =
             );
         case 'indexed':
             return <Chip label="Indexed" color="success" size="small" variant="filled" />;
+        case 'completed':
+            return <Chip label="Completed" color="success" size="small" variant="filled" />;
         case 'failed':
             return <Chip label="Failed" color="error" size="small" variant="filled" />;
         case 'pendingDeletion':
@@ -60,7 +62,7 @@ const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) =
             );
         case 'uploaded':
         default:
-            return <Chip label="Uploaded" color="default" size="small" variant="outlined" />;
+            return <Chip label="Uploaded" color="info" size="small" variant="outlined" />;
     }
 };
 
@@ -81,8 +83,10 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
 
     const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
-            // Only select indexed documents
-            const selectableDocs = filteredDocs.filter((doc) => doc.status === 'indexed');
+            // Select uploaded, indexed or completed documents
+            const selectableDocs = filteredDocs.filter((doc) => 
+                doc.status === 'uploaded' || doc.status === 'indexed' || doc.status === 'completed'
+            );
             onSelectionChange(selectableDocs);
             return;
         }
@@ -90,7 +94,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
     };
 
     const handleCheckboxClick = (doc: DocumentData) => {
-        if (doc.status !== 'indexed') return; // Enforce rule: only indexed selectable
+        if (doc.status !== 'uploaded' && doc.status !== 'indexed' && doc.status !== 'completed') return;
 
         const selectedIndex = selectedDocs.findIndex(d => d.documentId === doc.documentId);
         let newSelected: DocumentData[] = [];
@@ -113,7 +117,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
     const isSelected = (documentId: string) => selectedDocs.some(d => d.documentId === documentId);
 
     // Determine if all *selectable* docs are selected
-    const selectableCount = filteredDocs.filter((d) => d.status === 'indexed').length;
+    const selectableCount = filteredDocs.filter((d) => d.status === 'uploaded' || d.status === 'indexed' || d.status === 'completed').length;
     const isAllSelected = selectableCount > 0 && selectedDocs.length === selectableCount;
     const isIndeterminate = selectedDocs.length > 0 && selectedDocs.length < selectableCount;
 
@@ -186,7 +190,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
                             {filteredDocs.length > 0 ? (
                                 filteredDocs.map((doc) => {
                                     const isItemSelected = isSelected(doc.documentId);
-                                    const isSelectable = doc.status === 'indexed';
+                                    const isSelectable = doc.status === 'uploaded' || doc.status === 'indexed' || doc.status === 'completed';
 
                                     return (
                                         <Tooltip

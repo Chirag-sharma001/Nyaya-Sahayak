@@ -13,6 +13,7 @@ export class StorageStack extends cdk.Stack {
   public readonly draftsTable: dynamodb.Table;
   public readonly templatesTable: dynamodb.Table;
   public readonly glossaryTable: dynamodb.Table;
+  public readonly analysesTable: dynamodb.Table;
 
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
@@ -116,6 +117,22 @@ export class StorageStack extends cdk.Stack {
       indexName: 'LanguageIndex',
       partitionKey: { name: 'sourceLanguage', type: dynamodb.AttributeType.STRING },
       sortKey: { name: 'targetLanguage', type: dynamodb.AttributeType.STRING },
+    });
+
+    // Analyses Table
+    this.analysesTable = new dynamodb.Table(this, 'AnalysesTable', {
+      partitionKey: { name: 'analysisId', type: dynamodb.AttributeType.STRING },
+      sortKey: { name: 'createdAt', type: dynamodb.AttributeType.STRING },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      encryption: dynamodb.TableEncryption.CUSTOMER_MANAGED,
+      encryptionKey,
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
+    });
+
+    this.analysesTable.addGlobalSecondaryIndex({
+      indexName: 'byUser',
+      partitionKey: { name: 'userId', type: dynamodb.AttributeType.STRING },
+      sortKey: { name: 'createdAt', type: dynamodb.AttributeType.STRING },
     });
   }
 }

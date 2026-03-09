@@ -26,10 +26,14 @@ const computeStack = new ComputeStack(app, 'NyayaComputeStack', {
   draftsTable: storageStack.draftsTable,
   templatesTable: storageStack.templatesTable,
   glossaryTable: storageStack.glossaryTable,
+  analysesTable: storageStack.analysesTable,
 });
+
 const apiStack = new ApiStack(app, 'NyayaAPIStack', {
   env,
   lambdaFunctions: computeStack.lambdaFunctions,
+  existingUserPoolId: 'us-east-1_qYugAPduv',
+  existingUserPoolArn: 'arn:aws:cognito-idp:us-east-1:185472107623:userpool/us-east-1_qYugAPduv',
 });
 
 app.synth();

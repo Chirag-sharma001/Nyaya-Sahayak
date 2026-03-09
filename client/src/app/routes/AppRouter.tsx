@@ -52,7 +52,7 @@ export interface DocumentData {
   fileType: 'pdf' | 'jpeg' | 'png' | string;
   documentType?: 'FIR' | 'witness_statement' | 'police_report' | 'contract' | 'other';
   uploadedAt: string;
-  status: 'uploaded' | 'processing' | 'indexed' | 'failed' | 'pendingDeletion';
+  status: 'uploaded' | 'processing' | 'indexed' | 'completed' | 'failed' | 'pendingDeletion';
   pageCount: number;
   wordCount?: number;
   ownerId: string;
@@ -133,7 +133,7 @@ export const AppRouter = (): JSX.Element => {
               path={ROUTE_PATHS.contradictionAnalysis}
               element={
                 <FeatureErrorBoundary featureName="Contradiction Analysis">
-                  <ContradictionAnalysisPage documents={documents} />
+                  <ContradictionAnalysisPage documents={documents} refreshDocuments={refreshDocuments} />
                 </FeatureErrorBoundary>
               }
             />
@@ -197,3 +197,4 @@ export const AppRouter = (): JSX.Element => {
     </BrowserRouter>
   );
 };
+

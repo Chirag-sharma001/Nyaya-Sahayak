@@ -1,165 +1,5 @@
 {
  "Resources": {
-  "NyayaUserPoolsmsRoleEBC0822D": {
-   "Type": "AWS::IAM::Role",
-   "Properties": {
-    "AssumeRolePolicyDocument": {
-     "Statement": [
-      {
-       "Action": "sts:AssumeRole",
-       "Condition": {
-        "StringEquals": {
-         "sts:ExternalId": "NyayaAPIStackNyayaUserPool30923759"
-        }
-       },
-       "Effect": "Allow",
-       "Principal": {
-        "Service": "cognito-idp.amazonaws.com"
-       }
-      }
-     ],
-     "Version": "2012-10-17"
-    },
-    "Policies": [
-     {
-      "PolicyDocument": {
-       "Statement": [
-        {
-         "Action": "sns:Publish",
-         "Effect": "Allow",
-         "Resource": "*"
-        }
-       ],
-       "Version": "2012-10-17"
-      },
-      "PolicyName": "sns-publish"
-     }
-    ]
-   },
-   "Metadata": {
-    "aws:cdk:path": "NyayaAPIStack/NyayaUserPool/smsRole/Resource"
-   }
-  },
-  "NyayaUserPoolA5699E9E": {
-   "Type": "AWS::Cognito::UserPool",
-   "Properties": {
-    "AccountRecoverySetting": {
-     "RecoveryMechanisms": [
-      {
-       "Name": "verified_phone_number",
-       "Priority": 1
-      },
-      {
-       "Name": "verified_email",
-       "Priority": 2
-      }
-     ]
-    },
-    "AdminCreateUserConfig": {
-     "AllowAdminCreateUserOnly": false
-    },
-    "AutoVerifiedAttributes": [
-     "email"
-    ],
-    "EmailVerificationMessage": "The verification code to your new account is {####}",
-    "EmailVerificationSubject": "Verify your new account",
-    "EnabledMfas": [
-     "SMS_MFA",
-     "SOFTWARE_TOKEN_MFA"
-    ],
-    "MfaConfiguration": "OPTIONAL",
-    "Policies": {
-     "PasswordPolicy": {
-      "MinimumLength": 8,
-      "RequireLowercase": true,
-      "RequireNumbers": true,
-      "RequireSymbols": true,
-      "RequireUppercase": true
-     }
-    },
-    "SmsConfiguration": {
-     "ExternalId": "NyayaAPIStackNyayaUserPool30923759",
-     "SnsCallerArn": {
-      "Fn::GetAtt": [
-       "NyayaUserPoolsmsRoleEBC0822D",
-       "Arn"
-      ]
-     }
-    },
-    "SmsVerificationMessage": "The verification code to your new account is {####}",
-    "UserPoolName": "nyaya-sahayak-users",
-    "UsernameAttributes": [
-     "email"
-    ],
-    "VerificationMessageTemplate": {
-     "DefaultEmailOption": "CONFIRM_WITH_CODE",
-     "EmailMessage": "The verification code to your new account is {####}",
-     "EmailSubject": "Verify your new account",
-     "SmsMessage": "The verification code to your new account is {####}"
-    }
-   },
-   "UpdateReplacePolicy": "Retain",
-   "DeletionPolicy": "Retain",
-   "Metadata": {
-    "aws:cdk:path": "NyayaAPIStack/NyayaUserPool/Resource"
-   }
-  },
-  "NyayaUserPoolNyayaUserPoolClient5EB25A7E": {
-   "Type": "AWS::Cognito::UserPoolClient",
-   "Properties": {
-    "AllowedOAuthFlows": [
-     "implicit",
-     "code"
-    ],
-    "AllowedOAuthFlowsUserPoolClient": true,
-    "AllowedOAuthScopes": [
-     "profile",
-     "phone",
-     "email",
-     "openid",
-     "aws.cognito.signin.user.admin"
-    ],
-    "CallbackURLs": [
-     "https://example.com"
-    ],
-    "ExplicitAuthFlows": [
-     "ALLOW_USER_PASSWORD_AUTH",
-     "ALLOW_USER_SRP_AUTH",
-     "ALLOW_REFRESH_TOKEN_AUTH"
-    ],
-    "SupportedIdentityProviders": [
-     "COGNITO"
-    ],
-    "UserPoolId": {
-     "Ref": "NyayaUserPoolA5699E9E"
-    }
-   },
-   "Metadata": {
-    "aws:cdk:path": "NyayaAPIStack/NyayaUserPool/NyayaUserPoolClient/Resource"
-   }
-  },
-  "NyayaAuthorizerB4D2D397": {
-   "Type": "AWS::ApiGateway::Authorizer",
-   "Properties": {
-    "IdentitySource": "method.request.header.Authorization",
-    "Name": "NyayaAPIStackNyayaAuthorizerFBD74CC2",
-    "ProviderARNs": [
-     {
-      "Fn::GetAtt": [
-       "NyayaUserPoolA5699E9E",
-       "Arn"
-      ]
-     }
-    ],
-    "RestApiId": {
-     "Ref": "NyayaAPI094A1695"
-    },
-    "Type": "COGNITO_USER_POOLS"
-   },
-   "Metadata": {
-    "aws:cdk:path": "NyayaAPIStack/NyayaAuthorizer/Resource"
-   }
-  },
   "NyayaAPI094A1695": {
    "Type": "AWS::ApiGateway::RestApi",
    "Properties": {
@@ -224,7 +64,7 @@
     "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Account"
    }
   },
-  "NyayaAPIDeployment9CF4E0498cf4b74dbcb8612efdd572e5d0c681c0": {
+  "NyayaAPIDeployment9CF4E049f314cd3379983d50230f0d37e61706df": {
    "Type": "AWS::ApiGateway::Deployment",
    "Properties": {
     "Description": "Automatically created by the RestApi construct",
@@ -233,6 +73,10 @@
     }
    },
    "DependsOn": [
+    "NyayaAPIAccessDeniedWithCors63E56239",
+    "NyayaAPIanalysiscontradictionsidGETAC063426",
+    "NyayaAPIanalysiscontradictionsidOPTIONS8FE75EDF",
+    "NyayaAPIanalysiscontradictionsidAA20815B",
     "NyayaAPIanalysiscontradictionsOPTIONSB6359774",
     "NyayaAPIanalysiscontradictionsPOST03B15243",
     "NyayaAPIanalysiscontradictions1278646D",
@@ -256,7 +100,10 @@
     "NyayaAPIresearch04E77666",
     "NyayaAPItranslateOPTIONSC5D61D51",
     "NyayaAPItranslatePOST8304B207",
-    "NyayaAPItranslateE8381537"
+    "NyayaAPItranslateE8381537",
+    "NyayaAPIDefault4xxWithCors9FFDFA77",
+    "NyayaAPIDefault5xxWithCors48D252BF",
+    "NyayaAPIUnauthorizedWithCors57EEE995"
    ],
    "Metadata": {
     "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Deployment/Resource",
@@ -267,7 +114,7 @@
    "Type": "AWS::ApiGateway::Stage",
    "Properties": {
     "DeploymentId": {
-     "Ref": "NyayaAPIDeployment9CF4E0498cf4b74dbcb8612efdd572e5d0c681c0"
+     "Ref": "NyayaAPIDeployment9CF4E049f314cd3379983d50230f0d37e61706df"
     },
     "RestApiId": {
      "Ref": "NyayaAPI094A1695"
@@ -291,7 +138,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -355,7 +202,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -453,10 +300,7 @@
   "NyayaAPIdocumentsPOSTECBDCF11": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -554,10 +398,7 @@
   "NyayaAPIdocumentsGET8BDA47B9": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "GET",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -615,7 +456,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -713,10 +554,7 @@
   "NyayaAPIdocumentsuploadurlPOSTA4417A89": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -777,7 +615,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -835,7 +673,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -933,10 +771,7 @@
   "NyayaAPIanalysiscontradictionsPOST03B15243": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -969,6 +804,162 @@
     "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/analysis/contradictions/POST/Resource"
    }
   },
+  "NyayaAPIanalysiscontradictionsidAA20815B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "NyayaAPIanalysiscontradictions1278646D"
+    },
+    "PathPart": "{id}",
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/analysis/contradictions/{id}/Resource"
+   }
+  },
+  "NyayaAPIanalysiscontradictionsidOPTIONS8FE75EDF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "NyayaAPIanalysiscontradictionsidAA20815B"
+    },
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/analysis/contradictions/{id}/OPTIONS/Resource"
+   }
+  },
+  "NyayaAPIanalysiscontradictionsidGETApiPermissionNyayaAPIStackNyayaAPI1F660DA0GETanalysiscontradictionsidA567E2D8": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttContradictionAnalyzer8ECA4235ArnB9C2FE52"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:185472107623:",
+       {
+        "Ref": "NyayaAPI094A1695"
+       },
+       "/",
+       {
+        "Ref": "NyayaAPIDeploymentStageprodFCF7179C"
+       },
+       "/GET/analysis/contradictions/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/analysis/contradictions/{id}/GET/ApiPermission.NyayaAPIStackNyayaAPI1F660DA0.GET..analysis.contradictions.{id}"
+   }
+  },
+  "NyayaAPIanalysiscontradictionsidGETApiPermissionTestNyayaAPIStackNyayaAPI1F660DA0GETanalysiscontradictionsid769A5D32": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttContradictionAnalyzer8ECA4235ArnB9C2FE52"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:185472107623:",
+       {
+        "Ref": "NyayaAPI094A1695"
+       },
+       "/test-invoke-stage/GET/analysis/contradictions/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/analysis/contradictions/{id}/GET/ApiPermission.Test.NyayaAPIStackNyayaAPI1F660DA0.GET..analysis.contradictions.{id}"
+   }
+  },
+  "NyayaAPIanalysiscontradictionsidGETAC063426": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::ImportValue": "NyayaComputeStack:ExportsOutputFnGetAttContradictionAnalyzer8ECA4235ArnB9C2FE52"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "NyayaAPIanalysiscontradictionsidAA20815B"
+    },
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/analysis/contradictions/{id}/GET/Resource"
+   }
+  },
   "NyayaAPIresearchF0F0D689": {
    "Type": "AWS::ApiGateway::Resource",
    "Properties": {
@@ -997,7 +988,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -1055,7 +1046,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -1153,10 +1144,7 @@
   "NyayaAPIresearchPOST69DCCF1A": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -1217,7 +1205,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -1315,10 +1303,7 @@
   "NyayaAPIdraftsPOST256BB189": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -1379,7 +1364,7 @@
      "IntegrationResponses": [
       {
        "ResponseParameters": {
-        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,Authorization'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
         "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
        },
@@ -1477,10 +1462,7 @@
   "NyayaAPItranslatePOST8304B207": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "AuthorizationType": "COGNITO_USER_POOLS",
-    "AuthorizerId": {
-     "Ref": "NyayaAuthorizerB4D2D397"
-    },
+    "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
      "IntegrationHttpMethod": "POST",
@@ -1513,10 +1495,78 @@
     "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default/translate/POST/Resource"
    }
   },
+  "NyayaAPIDefault4xxWithCors9FFDFA77": {
+   "Type": "AWS::ApiGateway::GatewayResponse",
+   "Properties": {
+    "ResponseParameters": {
+     "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+     "gatewayresponse.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key,X-Amz-Security-Token'",
+     "gatewayresponse.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'"
+    },
+    "ResponseType": "DEFAULT_4XX",
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default4xxWithCors/Resource"
+   }
+  },
+  "NyayaAPIDefault5xxWithCors48D252BF": {
+   "Type": "AWS::ApiGateway::GatewayResponse",
+   "Properties": {
+    "ResponseParameters": {
+     "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+     "gatewayresponse.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key,X-Amz-Security-Token'",
+     "gatewayresponse.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'"
+    },
+    "ResponseType": "DEFAULT_5XX",
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/Default5xxWithCors/Resource"
+   }
+  },
+  "NyayaAPIUnauthorizedWithCors57EEE995": {
+   "Type": "AWS::ApiGateway::GatewayResponse",
+   "Properties": {
+    "ResponseParameters": {
+     "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+     "gatewayresponse.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key,X-Amz-Security-Token'",
+     "gatewayresponse.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'"
+    },
+    "ResponseType": "UNAUTHORIZED",
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/UnauthorizedWithCors/Resource"
+   }
+  },
+  "NyayaAPIAccessDeniedWithCors63E56239": {
+   "Type": "AWS::ApiGateway::GatewayResponse",
+   "Properties": {
+    "ResponseParameters": {
+     "gatewayresponse.header.Access-Control-Allow-Origin": "'*'",
+     "gatewayresponse.header.Access-Control-Allow-Headers": "'Content-Type,Authorization,X-Amz-Date,X-Api-Key,X-Amz-Security-Token'",
+     "gatewayresponse.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS'"
+    },
+    "ResponseType": "ACCESS_DENIED",
+    "RestApiId": {
+     "Ref": "NyayaAPI094A1695"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NyayaAPIStack/NyayaAPI/AccessDeniedWithCors/Resource"
+   }
+  },
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02O3U7DMAyFn2X3aWAVPEApt2hTJ65RlnqdtzSuYodqRH131D/olb/jc/yT6/xlr593pufM1vfM4Vmnkxh7V6bnr2Sp8Sik0ydDOBI5VV78H69QOgQvW2vuDApNq1NFDkZzrIMyHTZGoDcPncp5/TrFRZQrBfyBMOY3qgKWosNpyz8W1lL0ot6hc/Rolx826iSmmU7PUAFTDBbeDIP6ALlSPZoLre5yZOJBOdOea6PLiz9CaJEZyQ9j5BClizIoTzXoGz9956861/vdjRGzEL1gC7qa6y87je6aZwEAAA=="
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/12OXW7CQAyEz8L7xpSoPQClUp9Qq+UAldkYatg/xd5GKMrdUVhaoT7584zsmRba5xU8LXCQxnXnxvMexp2iOxtLkkrvyOAgXyNmPqLSgBcYLYmuM5vNIT7g2rlUopo3yj5dAkWd1Ydtp3ikWavw+/8VhcyW9Dt1s3mnv/QaUvm9NrAkOUW5ef+kyTAGGG3y9TJ5mozHsO8QNof4SX1gEU5xmu2PornoZGLqCE6y/GlfoIXV4iTMTV+iciCwdV4BjxR/aCoBAAA="
    },
    "Metadata": {
     "aws:cdk:path": "NyayaAPIStack/CDKMetadata/Default"
@@ -1566,16 +1616,6 @@
       "/"
      ]
     ]
-   }
-  },
-  "UserPoolId": {
-   "Value": {
-    "Ref": "NyayaUserPoolA5699E9E"
-   }
-  },
-  "UserPoolClientId": {
-   "Value": {
-    "Ref": "NyayaUserPoolNyayaUserPoolClient5EB25A7E"
    }
   }
  },

@@ -1,8 +1,6 @@
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { DocumentData } from '@app/routes/AppRouter';
 
@@ -11,10 +9,15 @@ import { DocumentSelector } from '../components/DocumentSelector';
 
 interface ContradictionAnalysisPageProps {
   documents: DocumentData[];
+  refreshDocuments?: () => Promise<void>;
 }
 
-const ContradictionAnalysisPage = ({ documents }: ContradictionAnalysisPageProps): JSX.Element => {
+const ContradictionAnalysisPage = ({ documents, refreshDocuments }: ContradictionAnalysisPageProps): JSX.Element => {
   const [selectedDocs, setSelectedDocs] = useState<DocumentData[]>([]);
+
+  useEffect(() => {
+    void refreshDocuments?.();
+  }, [refreshDocuments]);
 
   return (
     <Stack spacing={4}>

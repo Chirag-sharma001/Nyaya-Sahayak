@@ -10,5 +10,6 @@ export declare class StorageStack extends cdk.Stack {
     readonly draftsTable: dynamodb.Table;
     readonly templatesTable: dynamodb.Table;
     readonly glossaryTable: dynamodb.Table;
+    readonly analysesTable: dynamodb.Table;
     constructor(scope: Construct, id: string, props?: cdk.StackProps);
 }

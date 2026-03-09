@@ -1,14 +1,39 @@
 import json
 import os
 import boto3
+import base64
 
 dynamodb = boto3.client('dynamodb')
 
 def handler(event, context):
     try:
-        result = dynamodb.scan(
+        # Extract user ID from Cognito token
+        headers = event.get('headers', {})
+        auth_header = headers.get('Authorization') or headers.get('authorization')
+        
+        user_id = 'unknown'
+        if auth_header and auth_header.startswith('Bearer '):
+            token = auth_header.split(' ')[1]
+            try:
+                # Decode JWT payload (without verification)
+                payload_part = token.split('.')[1]
+                payload_part += '=' * (-len(payload_part) % 4)
+                decoded_payload = base64.b64decode(payload_part).decode('utf-8')
+                payload_data = json.loads(decoded_payload)
+                user_id = payload_data.get('sub', payload_data.get('cognito:username', 'unknown'))
+            except:
+                pass
+        
+        # Query documents by ownerId using GSI
+        result = dynamodb.query(
             TableName=os.environ['DOCUMENTS_TABLE'],
-            Limit=50
+            IndexName='OwnerIndex',
+            KeyConditionExpression='ownerId = :ownerId',
+            ExpressionAttributeValues={
+                ':ownerId': {'S': user_id}
+            },
+            Limit=50,
+            ScanIndexForward=False  # Sort by uploadedAt descending
         )
         
         documents = []
