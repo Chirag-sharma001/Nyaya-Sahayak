@@ -16,6 +16,10 @@ interface DocumentManagementPageProps {
 }
 
 const DocumentManagementPage = ({ documents, setDocuments, refreshDocuments }: DocumentManagementPageProps): JSX.Element => {
+  React.useEffect(() => {
+    void refreshDocuments();
+  }, [refreshDocuments]);
+
   return (
     <Stack spacing={4}>
       <Stack spacing={1}>

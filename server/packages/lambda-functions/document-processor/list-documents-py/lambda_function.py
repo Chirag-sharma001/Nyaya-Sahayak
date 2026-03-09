@@ -7,37 +7,29 @@ dynamodb = boto3.client('dynamodb')
 
 def handler(event, context):
     try:
-        # Extract user ID from Cognito token
-        headers = event.get('headers', {})
-        auth_header = headers.get('Authorization') or headers.get('authorization')
+        # Scan all items with pagination
+        all_items = []
+        last_evaluated_key = None
         
-        user_id = 'unknown'
-        if auth_header and auth_header.startswith('Bearer '):
-            token = auth_header.split(' ')[1]
-            try:
-                # Decode JWT payload (without verification)
-                payload_part = token.split('.')[1]
-                payload_part += '=' * (-len(payload_part) % 4)
-                decoded_payload = base64.b64decode(payload_part).decode('utf-8')
-                payload_data = json.loads(decoded_payload)
-                user_id = payload_data.get('sub', payload_data.get('cognito:username', 'unknown'))
-            except:
-                pass
-        
-        # Query documents by ownerId using GSI
-        result = dynamodb.query(
-            TableName=os.environ['DOCUMENTS_TABLE'],
-            IndexName='OwnerIndex',
-            KeyConditionExpression='ownerId = :ownerId',
-            ExpressionAttributeValues={
-                ':ownerId': {'S': user_id}
-            },
-            Limit=50,
-            ScanIndexForward=False  # Sort by uploadedAt descending
-        )
+        while True:
+            if last_evaluated_key:
+                result = dynamodb.scan(
+                    TableName=os.environ['DOCUMENTS_TABLE'],
+                    ExclusiveStartKey=last_evaluated_key
+                )
+            else:
+                result = dynamodb.scan(
+                    TableName=os.environ['DOCUMENTS_TABLE']
+                )
+            
+            all_items.extend(result.get('Items', []))
+            
+            last_evaluated_key = result.get('LastEvaluatedKey')
+            if not last_evaluated_key:
+                break
         
         documents = []
-        for item in result.get('Items', []):
+        for item in all_items:
             documents.append({
                 'documentId': item.get('documentId', {}).get('S'),
                 'fileName': item.get('fileName', {}).get('S'),

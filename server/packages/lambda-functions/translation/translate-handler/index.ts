@@ -1,28 +1,27 @@
 import { APIGatewayProxyEvent, Context } from 'aws-lambda';
 import { TranslateClient, TranslateTextCommand } from '@aws-sdk/client-translate';
-import { TranslationRequest, TranslatedDocument, formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
+import { formatSuccessResponse, formatErrorResponse, logger } from '../../../shared/src';
 
 const translate = new TranslateClient({ region: process.env.AWS_REGION || 'ap-south-1' });
 
 export const handler = async (event: APIGatewayProxyEvent, context: Context) => {
   try {
-    const body: TranslationRequest = event.body ? JSON.parse(event.body) : ({} as TranslationRequest);
-    logger.info('Translating document', { 
-      documentId: body.documentId, 
-      targetLanguage: body.targetLanguage 
+    const body = event.body ? JSON.parse(event.body) : {};
+    logger.info('Translating document', {
+      documentId: body.documentId,
+      targetLanguage: body.targetLanguage,
     });
 
-    // Use AWS Translate with legal terminology
+    // Use AWS Translate
     const command = new TranslateTextCommand({
       Text: body.text || '',
       SourceLanguageCode: body.sourceLanguage || 'en',
       TargetLanguageCode: body.targetLanguage,
-      TerminologyNames: ['legal-terminology'],
     });
 
     const response = await translate.send(command);
 
-    const translatedDoc: TranslatedDocument = {
+    const translatedDoc = {
       translationId: context.awsRequestId,
       documentId: body.documentId,
       sourceLanguage: body.sourceLanguage ?? 'en',

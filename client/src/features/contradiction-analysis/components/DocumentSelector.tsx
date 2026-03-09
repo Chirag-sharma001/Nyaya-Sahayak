@@ -48,7 +48,7 @@ const StatusBadge: React.FC<{ status: DocumentData['status'] }> = ({ status }) =
         case 'indexed':
             return <Chip label="Indexed" color="success" size="small" variant="filled" />;
         case 'completed':
-            return <Chip label="Completed" color="success" size="small" variant="filled" />;
+            return <Chip label="Completed" color="success" size="small" variant="outlined" />;
         case 'failed':
             return <Chip label="Failed" color="error" size="small" variant="filled" />;
         case 'pendingDeletion':
@@ -70,9 +70,8 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
     const [typeFilter, setTypeFilter] = useState<string>('all');
     const [hasTriedProceeding, setHasTriedProceeding] = useState(false);
 
-    // Filter out any documents that aren't inherently "selectable" for the UI overall view if necessary,
-    // but requirements state: "Only documents with status === 'indexed' can be selected."
-    // We will display all user docs, but disable checkboxes for non-indexed ones.
+    // Filter documents by type
+    // Documents are selectable for analysis unless they are failed or pending deletion
     const filteredDocs = useMemo(() => {
         let result = [...documents];
         if (typeFilter !== 'all') {
@@ -83,9 +82,9 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
 
     const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
-            // Select uploaded, indexed or completed documents
-            const selectableDocs = filteredDocs.filter((doc) => 
-                doc.status === 'uploaded' || doc.status === 'indexed' || doc.status === 'completed'
+            // Select all valid documents (exclude failed or pending deletion)
+            const selectableDocs = filteredDocs.filter(
+                (doc) => doc.status !== 'failed' && doc.status !== 'pendingDeletion'
             );
             onSelectionChange(selectableDocs);
             return;
@@ -94,7 +93,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
     };
 
     const handleCheckboxClick = (doc: DocumentData) => {
-        if (doc.status !== 'uploaded' && doc.status !== 'indexed' && doc.status !== 'completed') return;
+        if (doc.status === 'failed' || doc.status === 'pendingDeletion') return; // Skip invalid documents
 
         const selectedIndex = selectedDocs.findIndex(d => d.documentId === doc.documentId);
         let newSelected: DocumentData[] = [];
@@ -117,7 +116,9 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
     const isSelected = (documentId: string) => selectedDocs.some(d => d.documentId === documentId);
 
     // Determine if all *selectable* docs are selected
-    const selectableCount = filteredDocs.filter((d) => d.status === 'uploaded' || d.status === 'indexed' || d.status === 'completed').length;
+    const selectableCount = filteredDocs.filter(
+        (d) => d.status !== 'failed' && d.status !== 'pendingDeletion'
+    ).length;
     const isAllSelected = selectableCount > 0 && selectedDocs.length === selectableCount;
     const isIndeterminate = selectedDocs.length > 0 && selectedDocs.length < selectableCount;
 
@@ -190,7 +191,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
                             {filteredDocs.length > 0 ? (
                                 filteredDocs.map((doc) => {
                                     const isItemSelected = isSelected(doc.documentId);
-                                    const isSelectable = doc.status === 'uploaded' || doc.status === 'indexed' || doc.status === 'completed';
+                                    const isSelectable = doc.status !== 'failed' && doc.status !== 'pendingDeletion';
 
                                     return (
                                         <Tooltip
@@ -269,7 +270,7 @@ export const DocumentSelector: React.FC<DocumentSelectorProps> = ({ documents, s
 
                 {hasTriedProceeding && !validSelection && (
                     <Alert severity="error" sx={{ mt: 2 }}>
-                        You must select at least two indexed documents to perform a contradiction analysis.
+                        You must select at least two valid documents to perform a contradiction analysis.
                     </Alert>
                 )}
 

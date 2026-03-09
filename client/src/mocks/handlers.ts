@@ -1,38 +1,47 @@
-import { delay, http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from "msw";
 
-import { Role, type AuthTokens, type LoginRequest, type RegisterRequest, type User } from '@features/auth/types/auth.types';
+import {
+  Role,
+  type AuthTokens,
+  type LoginRequest,
+  type RegisterRequest,
+  type User,
+} from "@features/auth/types/auth.types";
 
 const LATENCY_MS = 400;
 
 const TOKEN_EXPIRY_SECONDS = 60 * 15;
 
-const createExpiry = (): string => new Date(Date.now() + TOKEN_EXPIRY_SECONDS * 1000).toISOString();
+const createExpiry = (): string =>
+  new Date(Date.now() + TOKEN_EXPIRY_SECONDS * 1000).toISOString();
 
-let activeAccessToken = 'mock-access-token';
-let activeRefreshToken = 'mock-refresh-token';
+let activeAccessToken = "mock-access-token";
+let activeRefreshToken = "mock-refresh-token";
 
 const mockUser: User = {
-  id: 'user-1',
-  email: 'admin@nyaya-sahayak.ai',
-  firstName: 'Nyaya',
-  lastName: 'Admin',
+  id: "user-1",
+  email: "admin@nyaya-sahayak.ai",
+  firstName: "Nyaya",
+  lastName: "Admin",
   role: Role.Admin,
-  organization: 'Nyaya-Sahayak'
+  organization: "Nyaya-Sahayak",
 };
 
 const createTokens = (): AuthTokens => ({
   accessToken: activeAccessToken,
   refreshToken: activeRefreshToken,
-  tokenType: 'Bearer',
-  expiresAt: createExpiry()
+  tokenType: "Bearer",
+  expiresAt: createExpiry(),
 });
 
 const isValidCredentials = (payload: LoginRequest): boolean => {
-  return payload.email === mockUser.email && payload.password === 'Password@123';
+  return (
+    payload.email === mockUser.email && payload.password === "Password@123"
+  );
 };
 
 export const handlers = [
-  http.post('*/auth/login', async ({ request }) => {
+  http.post("*/auth/login", async ({ request }) => {
     await delay(LATENCY_MS);
 
     const payload = (await request.json()) as LoginRequest;
@@ -40,46 +49,46 @@ export const handlers = [
     if (!isValidCredentials(payload)) {
       return HttpResponse.json(
         {
-          code: 'INVALID_CREDENTIALS',
-          message: 'Invalid email or password.'
+          code: "INVALID_CREDENTIALS",
+          message: "Invalid email or password.",
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     return HttpResponse.json({
       data: {
         user: mockUser,
-        tokens: createTokens()
+        tokens: createTokens(),
       },
-      message: 'Login successful.'
+      message: "Login successful.",
     });
   }),
 
-  http.post('*/auth/register', async ({ request }) => {
+  http.post("*/auth/register", async ({ request }) => {
     await delay(LATENCY_MS);
 
     const payload = (await request.json()) as RegisterRequest;
 
     const nextUser: User = {
-      id: 'user-2',
+      id: "user-2",
       email: payload.email,
       firstName: payload.firstName,
       lastName: payload.lastName,
       role: payload.role,
-      organization: payload.organization ?? ''
+      organization: payload.organization ?? "",
     };
 
     return HttpResponse.json({
       data: {
         user: nextUser,
-        tokens: createTokens()
+        tokens: createTokens(),
       },
-      message: 'Registration successful.'
+      message: "Registration successful.",
     });
   }),
 
-  http.post('*/auth/refresh-token', async ({ request }) => {
+  http.post("*/auth/refresh-token", async ({ request }) => {
     await delay(LATENCY_MS / 2);
 
     const payload = (await request.json()) as { refreshToken: string };
@@ -87,10 +96,10 @@ export const handlers = [
     if (payload.refreshToken !== activeRefreshToken) {
       return HttpResponse.json(
         {
-          code: 'INVALID_REFRESH_TOKEN',
-          message: 'Refresh token is invalid.'
+          code: "INVALID_REFRESH_TOKEN",
+          message: "Refresh token is invalid.",
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -99,69 +108,120 @@ export const handlers = [
 
     return HttpResponse.json({
       data: {
-        tokens: createTokens()
+        tokens: createTokens(),
       },
-      message: 'Token refreshed.'
+      message: "Token refreshed.",
     });
   }),
 
-  http.get('*/auth/me', async ({ request }) => {
+  http.get("*/auth/me", async ({ request }) => {
     await delay(LATENCY_MS / 2);
-    const authHeader = request.headers.get('Authorization');
+    const authHeader = request.headers.get("Authorization");
 
     if (authHeader !== `Bearer ${activeAccessToken}`) {
       return HttpResponse.json(
         {
-          code: 'UNAUTHORIZED',
-          message: 'Authentication required.'
+          code: "UNAUTHORIZED",
+          message: "Authentication required.",
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     return HttpResponse.json({
       data: {
-        user: mockUser
-      }
+        user: mockUser,
+      },
     });
   }),
 
-  http.post('*/auth/logout', async () => {
+  http.post("*/auth/logout", async () => {
     await delay(200);
     return new HttpResponse(null, { status: 204 });
   }),
 
-  http.post('*/auth/forgot-password', async () => {
+  http.post("*/auth/forgot-password", async () => {
     await delay(LATENCY_MS);
     return HttpResponse.json({
-      message: 'Password reset instructions sent.'
+      message: "Password reset instructions sent.",
     });
   }),
 
-  http.post('*/auth/reset-password', async () => {
+  http.post("*/auth/reset-password", async () => {
     await delay(LATENCY_MS);
     return HttpResponse.json({
-      message: 'Password reset successfully.'
+      message: "Password reset successfully.",
     });
   }),
 
-  http.put('*/auth/profile', async ({ request }) => {
+  http.put("*/auth/profile", async ({ request }) => {
     await delay(LATENCY_MS);
-    const body = await request.json() as Record<string, string>;
+    const body = (await request.json()) as Record<string, string>;
 
     return HttpResponse.json({
-      message: 'Profile updated successfully.',
+      message: "Profile updated successfully.",
       user: {
         ...mockUser,
-        ...body
-      }
+        ...body,
+      },
     });
   }),
 
-  http.post('*/auth/change-password', async () => {
+  http.post("*/auth/change-password", async () => {
     await delay(LATENCY_MS);
     return HttpResponse.json({
-      message: 'Password changed successfully.'
+      message: "Password changed successfully.",
     });
-  })
+  }),
+
+  // Translation API mock handler
+  http.post("*/translate", async ({ request }) => {
+    await delay(LATENCY_MS * 2); // Simulate translation processing time
+
+    const body = (await request.json()) as {
+      text: string;
+      sourceLanguage: string;
+      targetLanguage: string;
+      documentId?: string;
+    };
+
+    // Mock translation responses for different language pairs
+    const mockTranslations: Record<string, string> = {
+      "en-hi": "यह एक परीक्षण दस्तावेज़ अनुवाद है।",
+      "hi-en": "This is a test document translation.",
+      "en-bn": "এটি একটি পরীক্ষা নথি অনুবাদ.",
+      "bn-en": "This is a test document translation.",
+      "en-ta": "இது ஒரு சோதனை ஆவண மொழிபெயர்ப்பு.",
+      "ta-en": "This is a test document translation.",
+    };
+
+    const langPair = `${body.sourceLanguage}-${body.targetLanguage}`;
+    const translatedText =
+      mockTranslations[langPair] ||
+      `[Translated from ${body.sourceLanguage} to ${body.targetLanguage}] ${body.text}`;
+
+    return HttpResponse.json({
+      data: {
+        translatedText,
+        confidence: 0.92,
+        sourceLanguage: body.sourceLanguage,
+        targetLanguage: body.targetLanguage,
+        documentId: body.documentId,
+        translationId: `translation-${Date.now()}`,
+        translatedAt: new Date().toISOString(),
+        wordCount: body.text.split(/\s+/).length,
+        segments: body.text.split("\n").map((line, idx) => ({
+          lineNumber: idx + 1,
+          originalText: line,
+          translatedText: line.trim()
+            ? translatedText.split("\n")[
+                idx % translatedText.split("\n").length
+              ] || line
+            : "",
+          confidence: 0.85 + Math.random() * 0.15,
+        })),
+      },
+      message: "Translation completed successfully.",
+    });
+  }),
 ];
